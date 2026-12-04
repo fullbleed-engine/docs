@@ -20,7 +20,7 @@ With Rust 1.85 or newer and a working native Rust toolchain:
 ```bash
 cargo new invoice-demo
 cd invoice-demo
-cargo add fullbleed@=2.5.51 --features svg_raster
+cargo add fullbleed@=2.5.52 --features svg_raster
 ```
 
 Replace `src/main.rs` with:
@@ -133,7 +133,7 @@ playground font files.
 The `register_font_file` and `register_font_dir` helpers are also available,
 but skip unreadable or invalid files. A glyph report can find missing characters;
 it does not prove that the intended typeface loaded. The
-[API font guide](https://docs.rs/fullbleed/2.5.51/fullbleed/#supply-fonts-explicitly)
+[API font guide](https://docs.rs/fullbleed/2.5.52/fullbleed/#supply-fonts-explicitly)
 explains these choices.
 
 For one PNG per page, preview the PDF you just wrote at your chosen DPI:
@@ -256,10 +256,12 @@ For a Rust web application, [download the Axum PDF starter](../guides/axum-pdf.m
 It turns invoice JSON into a styled download with editable HTML/CSS, bundled
 fonts, a browser form, and bounded rendering work.
 
-Use [the hosted Rust API reference](https://docs.rs/fullbleed/2.5.51/fullbleed/)
+Use [the hosted Rust API reference](https://docs.rs/fullbleed/2.5.52/fullbleed/)
 for the first-PDF program, method selection, fonts, and executable examples of
-fixed-layout and reflowing templates. The quickstart and downloadable designed
-starter both pin 2.5.51 with SVG rendering enabled and match the
+fixed-layout and reflowing templates. The first-PDF quickstart pins 2.5.52 with
+SVG rendering enabled; its [release notes](https://github.com/fullbleed-engine/fullbleed-official/releases/tag/v2.5.52)
+retain the engine's release checks. The downloadable designed starter remains
+on its separately verified 2.5.51 dependency and Cargo lockfile, matching the
 [2.5.51 source](https://github.com/fullbleed-engine/fullbleed-official/blob/v2.5.51/src/lib.rs).
 Check
 [CSS coverage](../css-coverage.md) before adapting a web layout, and inspect

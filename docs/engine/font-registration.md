@@ -1,8 +1,8 @@
-# Registering regular and italic fonts
+# Registering font families and weights
 
 The [Chinese-text guide](../guides/chinese-pdf.md) includes a runnable bilingual invoice, pinned font preparation, and the current variable-font weight and glyph-report limitations. The [Arabic and English invoice](../guides/arabic-pdf.md) includes static regular and bold Noto Sans Arabic files with a font manifest and glyph checks.
 
-Reference imported from [v2.5.48](https://github.com/fullbleed-engine/fullbleed-official/blob/0997487693615434e8f3d45422ab5a89e67f4d71/docs/font-registration.md). Check the installed runtime for your exact version.
+Reference imported from [v2.5.52](https://github.com/fullbleed-engine/fullbleed-official/blob/d08164f42657de0cdc9373adaabd7632795ca301/docs/font-registration.md). Check the installed runtime for your exact version.
 
 Register the font files your document uses with `PdfEngine(font_files=[...])`,
 `font_dirs=[...]`, or an `AssetBundle`. Fullbleed reads these assets directly;
@@ -16,7 +16,7 @@ and typographic family names are recognized.
 
 For example, after registering `DMSerifDisplay-Regular.ttf` and
 `DMSerifDisplay-Italic.ttf` from this repository's
-[`design_showcase/fonts`](https://github.com/fullbleed-engine/fullbleed-official/blob/0997487693615434e8f3d45422ab5a89e67f4d71/examples/design_showcase/fonts):
+[`design_showcase/fonts`](https://github.com/fullbleed-engine/fullbleed-official/blob/d08164f42657de0cdc9373adaabd7632795ca301/examples/design_showcase/fonts):
 
 ```css
 body { font-family: "DM Serif Display"; font-style: normal; }
@@ -53,11 +53,51 @@ default can change appearance and line breaks when the regular face is also
 registered. Review existing PDF baselines when upgrading. To intentionally use
 italics, set `font-style: italic` or map the exact face with `@font-face`.
 
-The installed-wheel [family smoke check](https://github.com/fullbleed-engine/fullbleed-official/blob/0997487693615434e8f3d45422ab5a89e67f4d71/tools/smoke_font_families.py)
+The installed-wheel [family smoke check](https://github.com/fullbleed-engine/fullbleed-official/blob/d08164f42657de0cdc9373adaabd7632795ca301/tools/smoke_font_families.py)
 compares embedded face names, extracted text, and native/PDFium previews against
 explicit-face controls for file, directory, bundle, fixed-template, and reflow
 rendering. This is a focused regression check, not a claim of complete CSS font
 matching conformance.
+
+## Numeric weights and variable fonts
+
+Starting with 2.5.52, Fullbleed selects registered static faces by the requested numeric
+`font-weight`, including 500 and 600, using CSS fallback ordering when an exact
+weight is unavailable. This addresses the static-weight portion of
+[issue #159](https://github.com/fullbleed-engine/fullbleed-official/issues/159);
+2.5.51 can still select the regular face for those weights.
+On that older release, use explicit `@font-face` mappings to the registered PostScript
+names, as in the example above, with a separate mapping for each weight.
+
+Register every static face you need. For example, with Pretendard Regular,
+Medium, SemiBold, and Bold registered, 2.5.52 selects those faces for
+`font-family: Pretendard` with weights 400, 500, 600, and 700 respectively.
+An explicit PostScript name selects that particular face instead of the family.
+
+A variable font file is different: Fullbleed currently uses its default-axis
+outlines. Setting `font-weight` does **not** instantiate its `wght` axis.
+Use the font publisher's static files, or prepare static instances before
+registering them. FontTools is an optional asset-preparation tool; it is not a
+Fullbleed runtime dependency:
+
+```python
+from fontTools.ttLib import TTFont
+from fontTools.varLib.instancer import instantiateVariableFont
+
+with TTFont("NotoSansKR[wght].ttf") as variable:
+    for weight in (400, 500, 600, 700):
+        instance = instantiateVariableFont(
+            variable, {"wght": weight},
+            inplace=False, static=True, updateFontNames=True,
+        )
+        instance.save(f"NotoSansKR-{weight}.ttf")
+        print(weight, instance["name"].getDebugName(6))
+```
+
+The printed PostScript names identify the generated faces for explicit
+`@font-face` mappings. Do not assume a file's name is also its internal font
+name. Use `font-synthesis: none` when checking that the chosen static outlines,
+rather than a synthesized style, provide the requested weight.
 
 ## Fonts in page headers and footers
 
@@ -80,7 +120,7 @@ the page. A family set only on `body` does not set the page's family.
 An inherited alias is matched again when a page or margin box changes
 `font-weight`, so its corresponding registered source can be selected.
 
-The [margin-font check](https://github.com/fullbleed-engine/fullbleed-official/blob/0997487693615434e8f3d45422ab5a89e67f4d71/tools/smoke_page_margin_fonts.py) compares aliases
+The [margin-font check](https://github.com/fullbleed-engine/fullbleed-official/blob/d08164f42657de0cdc9373adaabd7632795ca301/tools/smoke_page_margin_fonts.py) compares aliases
 with explicit-face controls in ordinary, fixed-template and reflow PDFs,
 including fallback lists, named pages and font-face `size-adjust`.
 
@@ -120,7 +160,7 @@ The finalized-PDF preview reader can also omit the synthetic-bold stroke on
 fixed binding slots; inspect the emitted PDF in an independent viewer when
 using that combination.
 
-The [synthesis smoke check](https://github.com/fullbleed-engine/fullbleed-official/blob/0997487693615434e8f3d45422ab5a89e67f4d71/tools/smoke_font_synthesis.py) registers a known
+The [synthesis smoke check](https://github.com/fullbleed-engine/fullbleed-official/blob/d08164f42657de0cdc9373adaabd7632795ca301/tools/smoke_font_synthesis.py) registers a known
 regular font and compares each combination with explicit style controls in
 ordinary, fixed, and reflow output. It retains PDFs, extracted text, and native,
 finalized, and PDFium previews; small-cap positive controls cover ordinary and
