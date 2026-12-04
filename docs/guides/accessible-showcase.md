@@ -5,9 +5,11 @@ description: A designed two-page Common Ground guide with Python component sourc
 
 # An accessible document, authored with components
 
-!!! info "Current component preview: 2.6.0a11"
-    [Get the current showcase source kit and verified PDFs](component-preview-11.md).
+!!! info "Choose your component version"
+    [Check the stable and alpha release status](component-status.md).
     The downloadable kits on this page retain their original version pins and evidence.
+    See the [namespace and migration guide](component-preview-12.md) for
+    `fullbleed.components`.
 
 
 Common Ground is a fictional community-program guide: an illustrated cover,

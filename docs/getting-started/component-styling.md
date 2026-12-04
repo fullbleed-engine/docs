@@ -18,8 +18,9 @@ the content.
     The first cell installs `fullbleed==2.6.0a11`. The API under
     `fullbleed.ui.experimental` remains experimental. Ordinary `pip install
     fullbleed` selects the stable channel. The [matching preview guide](../guides/component-preview-11.md)
-    includes its source kit and release evidence. The [current alpha 12 guide](../guides/component-preview-12.md)
+    includes its source kit and release evidence. The [namespace and migration guide](../guides/component-preview-12.md)
     introduces `fullbleed.components`; the notebook's earlier import path remains supported.
+    See [component release status](../guides/component-status.md) for the current stable and alpha versions.
 
 [![The default Common Ground report, with forest-green typography, a pale metrics panel and a numbered footer.](../assets/styling-notebook-alpha11/default-page-1.png){ width="340" }](../assets/styling-notebook-alpha11/field-notes.pdf)
 [![An edited report with smaller headings, violet labels and metric values, a lavender panel and a teal page number.](../assets/styling-notebook-alpha11/edited-page-1.png){ width="340" }](../assets/styling-notebook-alpha11/edited.pdf)
