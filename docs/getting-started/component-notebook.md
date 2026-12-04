@@ -5,10 +5,12 @@ description: Edit order data and component styles in Colab or Jupyter, then down
 
 # Try Python components in a notebook
 
-!!! info "Current component preview: 2.6.0a11"
-    [Get the current showcase source kit and verified PDFs](../guides/component-preview-11.md).
-    [Try the new page-band notebook](page-band-notebook.md) for reusable headers and final page totals.
+!!! info "Choose your component version"
+    [Check the stable and alpha release status](../guides/component-status.md).
     The downloadable kits on this page retain their original version pins and evidence.
+    See the [namespace and migration guide](../guides/component-preview-12.md) for
+    `fullbleed.components`, or try the [page-band notebook](page-band-notebook.md)
+    for reusable headers and final page totals.
 
 
 Build an order summary from Python values, cards and a data table. Change the
