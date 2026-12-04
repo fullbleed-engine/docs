@@ -7,6 +7,11 @@ hide:
 
 # See what the CSS tests render
 
+!!! info "Newer downloadable evidence: 2.5.52"
+    [Inspect the complete 2.5.52 comparison and its verification](css-corpus.md#published-wheel-comparison-2552).
+    The interactive view below retains its saved 2.5.43 and earlier results.
+    The newer archive includes its own report, original verdicts, images and tested PDFs.
+
 Find a layout or CSS feature, compare the printed pages, and download the actual
 Fullbleed PDF. The default view shows a maintainer-run comparison of the **published Fullbleed
 2.5.43 Linux wheel** against the pinned, independent IronPress corpus.
