@@ -103,8 +103,43 @@ For `fullbleed_verify`, select checks explicitly with `fail_on`, for example
 diagnostics; `fullbleed_inspect` reads an existing PDF. Review the PNG previews
 as well as those results before delivering a document.
 
-The [adapter README](https://github.com/fullbleed-engine/fullbleed-official/tree/master/packages/fullbleed-mcp)
-also covers Docker and registry metadata. Its development checks use the official
+### Create your first PDF through MCP
+
+Ask your agent to call `fullbleed_render_preview` with these arguments:
+
+```json
+{
+  "html": "<main><h1>Invoice INV-1042</h1><p>Consulting: USD 1,200.00</p></main>",
+  "css": "@page { size: A4; margin: 20mm; } body { font-family: Helvetica, sans-serif; font-size: 12pt; } h1 { color: #175c52; }",
+  "output_dir": "invoice-preview"
+}
+```
+
+The tool creates `invoice-preview/preview.pdf` and PNG page images under
+`invoice-preview/pages`, relative to the workspace configured with `--root`.
+Open the PDF and inspect its preview. Then call `fullbleed_inspect` with:
+
+```json
+{"path": "invoice-preview/preview.pdf"}
+```
+
+The inspection should report one page. Call `fullbleed_verify` with the same
+`html` and `css` arguments and `"fail_on": ["overflow", "missing-glyphs"]` to
+check the source for those diagnostics. Keep the resulting PDF, previews, and
+diagnostics together when handing off the document.
+
+This example was checked with the public Fullbleed **2.5.52** and
+`fullbleed-mcp` **0.1.1** packages on Windows, through both entrypoints above.
+
+### Browse tools and deployment options
+
+The [Fullbleed MCP listing on Glama](https://glama.ai/mcp/servers/fullbleed-engine/fullbleed-official)
+provides published tool descriptions, parameter schemas, and directory evaluation
+results. Use `fullbleed_agent_contract` for the capabilities of your installed
+runtime.
+
+The [adapter setup guide](https://github.com/fullbleed-engine/fullbleed-official/tree/master/packages/fullbleed-mcp)
+covers Docker and registry metadata. Its development checks use the official
 MCP TypeScript client to exercise tool discovery, structured results, a rendered
 PDF, and a tool error.
 
