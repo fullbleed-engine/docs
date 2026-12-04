@@ -23,7 +23,7 @@ python -m pip install fullbleed
 ```
 
 Choose one tab and save its complete example as `hello.py`. These examples are
-checked with Fullbleed **2.5.51**.
+checked with Fullbleed **2.5.52**.
 
 === "HTML/CSS"
 

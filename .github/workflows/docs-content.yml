@@ -1,0 +1,85 @@
+name: Publish documentation content
+
+# Intentional manual path for Markdown updates. Native/source/asset changes
+# continue to require docs.yml. Its verified baseline is recorded in the asset manifest.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Check the content boundary
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python tools/test_docs_content_publish.py
+          python tools/check_docs_content_scope.py
+      - name: Install documentation dependencies from wheels
+        run: |
+          python -m pip install --only-binary=:all: -r requirements.txt
+      - name: Restore the published browser assets by checksum
+        run: python tools/restore_published_assets.py
+      - name: Verify introductory examples against the public release
+        run: |
+          python -m venv output/reference-env
+          output/reference-env/bin/python -m pip install --only-binary=:all: fullbleed==2.5.52
+          output/reference-env/bin/python -I tools/verify_quickstarts.py
+      - name: Build and check the complete site
+        run: |
+          mkdocs build --strict
+          python tools/prepare_css_corpus_site.py site
+          python tools/check_site.py site
+      - name: Include search notification ownership file
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: |
+          python - <<'PY'
+          import os
+          import re
+          from pathlib import Path
+          key = os.environ.get("INDEXNOW_KEY", "")
+          if key:
+              if not re.fullmatch(r"[A-Za-z0-9-]{8,128}", key):
+                  raise SystemExit("Invalid IndexNow ownership key format")
+              Path("site", key + ".txt").write_text(key, encoding="utf-8")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: documentation-content-verification
+          path: |
+            output/content-scope.json
+            output/published-assets-verification.json
+            output/quickstart-verification/
+          retention-days: 14
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
