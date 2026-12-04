@@ -1,10 +1,73 @@
 ---
 title: Fullbleed CSS comparison on the IronPress corpus
-description: Browse all 1,662 fixtures tested with the published Fullbleed 2.5.43 wheel. Inspect exact package evidence, source comparisons, PDFs, failures and disputed references.
+description: "Inspect the Fullbleed 2.5.52 CSS comparison evidence: 1,662 fixtures, tested PDFs, original verdicts and a standalone verifier. Earlier browser results remain available."
 ---
 # Inspect the CSS comparison
 
-## Published-wheel comparison: 2.5.43
+## Published-wheel comparison: 2.5.52
+
+The complete **4 December 2026** maintainer-run comparison tests the **published
+Fullbleed 2.5.52 Linux wheel** against all 1,662 fixtures at pinned IronPress
+revision `0d1e53b6d8174d0a5059a8696c24e62759381f6d`. It records
+**1,624 PASS, 20 FAIL and 18 REFERENCE-DISPUTED**.
+The unchanged comparison gate **fails**. The archive retains all tested PDFs,
+reference and candidate images, original verdicts, and diagnostics.
+
+[Download the 2.5.52 report (57.4 MiB)](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.52/fullbleed-2.5.52-published-css-corpus.zip){ .md-button .md-button--primary }
+[Read the verification summary](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.52/fullbleed-2.5.52-published-css-summary.json){ .md-button }
+
+All 1,662 fixture verdicts are unchanged from the published 2.5.43 baseline. The summary also records changes in raster fingerprints and difference metrics.
+
+The [browser explorer](css-explorer.md?version=2.5.43) still serves saved **2.5.43
+and earlier** results. For 2.5.52, extract its archive and open
+`ironpress-evidence/current/reports/index.html`. The upstream report labels its
+candidate “ironpress”; the candidate renderer in this run is Fullbleed.
+
+### How this run was qualified
+
+This run executed a retained comparator binary against the exact public wheel;
+neither engine was rebuilt. Before testing 2.5.52, the same setup reproduced
+the published 2.5.43 baseline: **every fixture record and all 5,523 reference,
+candidate, difference-image and PDF files matched exactly**. Only invocation and
+environment metadata were excluded from the report comparison.
+
+The retained setup carries a different Cargo lockfile from the original CI
+run. Both identities are recorded; the exact baseline reproduction establishes
+the observed equivalence. Across the two new runs, the comparator binary,
+rasterizer, fixture inputs, reference image bytes, adapter and comparison policy
+are unchanged. The tested wheel's SHA-256 matches PyPI's file record.
+The [retained execution wrapper](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.52/corpus_container.py) is included for review;
+its digest matches the archived run record. The record's `runner_commit` identifies
+the core checkout supplying the adapter and report checks, while `runner_sha256`
+identifies this separate wrapper.
+
+### Check the evidence with Python
+
+Download the [original published 2.5.43 archive](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.43/fullbleed-2.5.43-published-css-corpus.zip),
+the [2.5.43 reproduction archive](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.52/fullbleed-2.5.43-prebuilt-reproduction.zip),
+the [2.5.52 archive](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.52/fullbleed-2.5.52-published-css-corpus.zip), and the
+[standalone verifier](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.52/verify_css_evidence.py) into one directory. With Python 3.10 or
+newer, run this single command:
+
+```bash
+python verify_css_evidence.py --published-baseline fullbleed-2.5.43-published-css-corpus.zip --reproduced-baseline fullbleed-2.5.43-prebuilt-reproduction.zip --candidate fullbleed-2.5.52-published-css-corpus.zip --out comparison.json
+```
+
+The verifier uses Python's standard library. It checks archive manifests,
+complete PDF and image inventories, baseline reproduction, unchanged inputs,
+and every fixture's verdict transition. It does not rerender documents or
+replace the original comparison policy. A successful evidence check is separate
+from the reported comparison gate. File hashes are in the summary and GitHub's
+release-asset metadata.
+
+These results cover one pinned CSS corpus and one Linux wheel. They do not
+establish complete CSS support, arbitrary website rendering, PDF standards
+conformance, accessibility, or performance. Historical results below retain
+their original evidence and download URLs.
+
+<span id="published-wheel-comparison-2543"></span>
+
+## Historical published-wheel comparison: 2.5.43
 
 [Browse every fixture](css-explorer.md){ .md-button .md-button--primary }
 
