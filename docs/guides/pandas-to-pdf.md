@@ -1,6 +1,6 @@
 ---
 title: Export a pandas DataFrame to PDF with Python
-description: Turn a pandas DataFrame or CSV into a styled PDF report with Fullbleed. Download a complete example with repeated table headers, charts, fonts, and pagination checks.
+description: Export a pandas DataFrame or CSV to PDF using Python and Fullbleed. Keep every row, apply CSS, repeat table headers, and use the checked report example.
 ---
 
 # Export a pandas DataFrame to PDF
@@ -9,23 +9,17 @@ Use pandas to prepare your data, `DataFrame.to_html()` to create the table, and
 Fullbleed to lay it out on printed pages. Your report can combine a flowing table
 with typography, summary panels, SVG charts, and page numbers.
 
-This example turns 40 product rows into a two-page landscape report. The preview
-comes from its actual PDF, rendered with **Fullbleed 2.5.2 and pandas 3.0.6**.
-The organization and data are fictional.
+This example turns 40 product rows into a two-page landscape report. The commands
+below were checked with **Fullbleed 2.5.52 and pandas 3.0.6** on Windows with
+Python 3.11. The organization and data are fictional.
 
-For an interactive data app, try the [Streamlit report starter](streamlit-pdf.md)
-with CSV input, date/group filters and a prepared PDF download.
-
-Prefer Python component authoring? The [component report starter](pandas-components.md)
-uses this same CSV with reusable metrics, table columns, typed styles, repeated
-page bands, and both HTML export modes. It is separately pinned to **2.6.0a9**,
-the experimental component API.
-
-[Download the two-page PDF](../assets/pandas-report/report.pdf){ .md-button .md-button--primary }
+[Start with a small DataFrame](#start-with-a-small-dataframe){ .md-button .md-button--primary }
+[Download the 2.5.52 report](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.52/fullbleed-2.5.52-pandas-report.pdf){ .md-button }
 [Get the complete source](../assets/pandas-report/source.zip){ .md-button }
 
 [![Gridline product report with a large forest-green headline, summary metrics, orange category bars, and a striped table.](../assets/pandas-report/report-1.png)](../assets/pandas-report/report.pdf)
 
+The preview retains the original **2.5.2** render.
 [Preview page 2](../assets/pandas-report/report-2.png) ·
 [Browse the Python and CSS](https://github.com/fullbleed-engine/fullbleed-official/tree/0e5a8650ac2fee9bbe42e1a60272e8974595c998/examples/pandas_report)
 
@@ -34,7 +28,7 @@ the experimental component API.
 Use a Python 3.11 or newer virtual environment. Install the versions used here:
 
 ```bash
-python -m pip install fullbleed==2.5.2 pandas==3.0.6
+python -m pip install fullbleed==2.5.52 pandas==3.0.6
 ```
 
 Save this as `table_pdf.py`, then run `python table_pdf.py`:
@@ -84,13 +78,27 @@ CSS selector, and `escape=True` keeps `<`, `>`, and `&` in your data as literal
 text. The example normalizes missing values on a copy so nullable integers,
 strings, floats, and dates can use the same em dash. It leaves `df` unchanged.
 
+## Use your existing DataFrame and include every row
+
+Replace the `df = pd.DataFrame(...)` sample with your own DataFrame, or load a
+CSV with `df = pd.read_csv("data.csv")`. Keep the presentation-copy,
+`to_html()`, and rendering steps. Choose the columns you want to print before
+creating `display`; the small example's CSS right-aligns its last column.
+
+The explicit `max_rows=None` and `max_cols=None` arguments include every row and
+column in the HTML table. They avoid the abbreviated display you may see from
+`print(df)` or in a notebook. This controls which data reaches the renderer;
+the page size, column widths, and wrapping still determine whether it fits.
+For a wide DataFrame, select useful columns or change the `@page` rule to
+`size: A4 landscape`. Check the last row and the longest cell in the PDF.
+
 ## Render the complete report
 
 Download and extract the [source ZIP](../assets/pandas-report/source.zip), then
 run these commands from the extracted directory:
 
 ```bash
-python -m pip install -r examples/pandas_report/requirements.txt
+python -m pip install fullbleed==2.5.52 pandas==3.0.6
 python examples/pandas_report/report.py --out output/pandas-report
 ```
 
@@ -98,6 +106,10 @@ The ZIP includes `report.py`, `report.css`, the 40-row CSV, pinned requirements,
 the verifier, and a README. Inter and its license come with the Fullbleed wheel.
 The output directory contains the PDF, HTML/CSS, one PNG per page, and a JSON
 record of the versions, page count, PDF hash, and font hash.
+
+The archive's `requirements.txt` preserves the original **2.5.2** pins. The
+commands above install the **2.5.52** versions checked here without changing
+the report source. Use the archived requirements only to reproduce that older run.
 
 Use another CSV and reporting period:
 
@@ -168,13 +180,27 @@ correct page numbers, totals, Unicode text, missing values, negative amounts,
 literal markup, and identical PDF bytes from separate Python processes. Source
 overflow, missing-glyph, and font-substitution diagnostic gates also run.
 
-The [verification record](../assets/pandas-report/verification.json) retains
-versions, hashes, checks, and validation scope. The example is exercised on
-Windows and Linux with pandas 2.3.3 and 3.0.6 and Fullbleed 2.5.2. All nine pages
-of the sample, edge-case, and long-fixture PDFs were visually reviewed. These
-fixture checks do not establish PDF standards conformance.
+The [2.5.52 verification record](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.52/fullbleed-2.5.52-pandas-report-verification.json)
+retains the public wheel identities, source hashes and checks from **4 December
+2026** on Windows x64, Python 3.11 and pandas 3.0.6. The 40-row sample occupies
+two pages; the 120-row fixture occupies six. The one-page quickstart and all
+nine pages of the sample, edge-case and long fixtures were visually reviewed.
+[Download the PDFs, previews and reproduction commands](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.52/fullbleed-2.5.52-pandas-report-evidence.zip).
+
+The [original verification record](../assets/pandas-report/verification.json)
+retains the separate Windows/Linux checks with pandas 2.3.3 and 3.0.6 and
+Fullbleed 2.5.2. These fixture checks do not establish PDF standards conformance.
 
 For another data workflow, try [JSON and CSV invoices](invoices.md),
 [Matplotlib charts in a report](matplotlib-pdf.md),
 [PDF responses from FastAPI, Flask, or Django](web-frameworks.md), or
 [compiled variable-data documents](bank-statements.md).
+
+For an interactive data app, try the [Streamlit report starter](streamlit-pdf.md)
+with CSV input, date/group filters and a prepared PDF download.
+
+Prefer Python component authoring? The [component report starter](pandas-components.md)
+uses this same CSV with reusable metrics, table columns, typed styles, repeated
+page bands, and both HTML export modes. That historical example is separately
+pinned to **2.6.0a9**; see the [current component preview status](component-status.md)
+before starting a new component project.
