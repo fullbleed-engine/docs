@@ -131,6 +131,37 @@ diagnostics together when handing off the document.
 This example was checked with the public Fullbleed **2.5.52** and
 `fullbleed-mcp` **0.1.1** packages on Windows, through both entrypoints above.
 
+### Retrieve the PDF and preview images
+
+Read `structuredContent.outputs.pdf` for the generated PDF path and
+`structuredContent.outputs.image_paths` for the PNG paths. The tool also returns
+the same JSON in a text content block. These paths refer to files on the computer
+running the MCP server, under its configured `--root` workspace.
+
+Fullbleed 2.5.52 with `fullbleed-mcp` 0.1.1 returns file paths and metadata;
+it does not attach PDF or PNG bytes, emit `resource_link` blocks, or implement
+`resources/read`. A client needs access to the server's files to open, inspect,
+or attach them. A successful render alone does not create a chat attachment.
+
+| Where the server runs | How to retrieve the output |
+| --- | --- |
+| On the same computer as your coding agent | Use the agent's file and image tools to open the returned paths. Use its attachment or download feature to deliver the PDF. |
+| In a container or on another computer | Make the output directory available to the client through a shared directory or an explicit file copy. Use the path visible to the client when opening the files. |
+| With a chat client that cannot access the server's filesystem | Supply a separate file-delivery integration supported by that client. A local path in a tool result does not become a downloadable URL. |
+
+For the example above, the handoff is `invoice-preview/preview.pdf` plus
+`invoice-preview/pages/preview_page1.png` inside the server workspace. Open the
+PNG with an image viewer, inspect the PDF, and confirm that the recipient can
+open the delivered file. If your application copies the PDF, compare its SHA-256
+with `structuredContent.outputs.sha256` to check that the bytes arrived intact.
+
+The verification for the versions above exercised both stdio entrypoints:
+the returned paths opened locally, copied PDFs and PNGs retained their hashes,
+and `resources/read` returned method-not-found (`-32601`). It also checked that
+an out-of-workspace inspection returns `isError: true` and that a subsequent
+valid inspection succeeds. Hosted chat clients and remote transfers were not
+part of that check.
+
 ### Browse tools and deployment options
 
 The [Fullbleed MCP listing on Glama](https://glama.ai/mcp/servers/fullbleed-engine/fullbleed-official)
@@ -150,6 +181,8 @@ PDF, and a tool error.
 | Tool discovery rejects `outputSchema.type` | Upgrade the engine to 2.5.1 or newer in the same Python environment used by the client, then restart the client. |
 | The client cannot find the command or module | Use the absolute Python executable from the installation environment; check that it can run `-m fullbleed_mcp --help`. |
 | A tool rejects an input or output path | Keep the document and its assets inside the configured `--root` workspace. |
+| Rendering succeeds but the chat has no PDF attachment | Retrieve `structuredContent.outputs.pdf` using the client's file-delivery feature; see [Retrieve the PDF and preview images](#retrieve-the-pdf-and-preview-images). |
+| A client tries `resources/read` and gets method-not-found | These versions expose tools and local artifact paths. Open the returned file with a client-side file tool. |
 | A terminal appears to wait after starting the server | This is a stdio process waiting for protocol messages. Configure your MCP client to launch it. |
 
 ## Give the agent a concrete document task
