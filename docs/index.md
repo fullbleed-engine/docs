@@ -280,6 +280,10 @@ Pick your application stack. Generate a PDF locally or download one from the bro
 
 Keep document structure in HTML and design in CSS, then generate PDF bytes in your application. The language guides explain each integration’s fonts, previews, API coverage, and deployment requirements.
 
+Explore [community projects](guides/community-projects.md) for Python task
+receipts, dataset documentation, workflow actions, and Ruby bindings. Each
+listing links to the project's rendering code and dependency declaration.
+
 Using PHP? The [Laravel Blade and queue starter](guides/laravel-pdf.md) connects
 business events to styled PDFs, with retries, private downloads and expiry cleanup.
 
