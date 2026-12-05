@@ -1,6 +1,6 @@
 ---
 title: Export filtered Streamlit data to a designed PDF report
-description: Add PDF downloads to a Streamlit app with Fullbleed. Download a complete sales-report example with CSV input, filters, editable HTML/CSS and an interactive PDF viewer.
+description: Generate and download a PDF in Streamlit with a complete copy-and-run Python example, or build a designed sales report with CSV filters and an interactive PDF viewer.
 ---
 
 # Export Streamlit data to a PDF report
@@ -9,6 +9,9 @@ Turn a filtered data view into a report someone can read, print, or share.
 This Streamlit app accepts a small sales CSV, filters dates and groups, and
 generates a PDF with summary figures, revenue bars, and the selected records.
 Fullbleed runs in Streamlit's Python server; HTML/CSS controls the print design.
+
+[Start with a single Python file](#create-a-pdf-download-in-one-file), or use the
+complete sales-report app below for CSV input, filters, charts and a PDF viewer.
 
 [Download the complete app](../assets/streamlit-report/project.zip){ .md-button .md-button--primary }
 [Open the sample PDF](../assets/streamlit-report/report.pdf){ .md-button }
@@ -19,6 +22,89 @@ The fictional Northstar Supply sample contains **36 records, 2,628 orders and
 USD 222,099.30**. Its two-page PDF includes every source row and exact totals.
 [Preview the ledger](../assets/streamlit-report/page-2.png) or inspect the
 [source and download hashes](../assets/streamlit-report/source.json).
+
+## Create a PDF download in one file
+
+For a small starting point, save the complete code below as `app.py` in an empty
+directory. In a [Python virtual environment](../getting-started/installation.md#use-a-virtual-environment),
+install the two packages and start the local app:
+
+```sh
+python -m pip install fullbleed==2.5.52 streamlit==1.67.0
+python -m streamlit run app.py --server.address 127.0.0.1
+```
+
+```python
+from html import escape
+from importlib.resources import files
+import fullbleed
+import streamlit as st
+
+CSS = """
+@page { size: A4; margin: 20mm; }
+body { font-family: Inter; font-size: 12pt; color: #173b32; }
+h1 { font-size: 30pt; border-bottom: 2pt solid #e77c58; padding-bottom: 12pt; }
+p { overflow-wrap: anywhere; }
+.count { font-size: 42pt; color: #175c52; margin-bottom: 0; }
+"""
+
+st.title("Project brief PDF")
+with st.form("brief"):
+    project = st.text_input("Project", "Northstar launch", max_chars=80)
+    completed = st.number_input(
+        "Completed tasks", min_value=0, max_value=100000, value=12, step=1,
+    )
+    submitted = st.form_submit_button("Prepare PDF")
+
+if submitted:
+    st.session_state.pop("prepared", None)
+    project = project.strip()
+    if not project:
+        st.error("Enter a project name.")
+    else:
+        font = files("fullbleed_assets").joinpath("fonts/Inter-Variable.ttf")
+        engine = fullbleed.PdfEngine(
+            font_files=[str(font)], document_title="Project brief",
+        )
+        html = (
+            "<h1>Project brief</h1>"
+            f"<p>{escape(project)}</p>"
+            f'<p class="count">{completed:,}</p><p>Completed tasks</p>'
+        )
+        pdf, missing = engine.render_pdf_with_glyph_report(html, CSS)
+        if missing:
+            st.error("The bundled font does not cover this text. Register a suitable font.")
+        else:
+            st.session_state["prepared"] = (project, completed, pdf)
+
+if "prepared" in st.session_state:
+    name, count, pdf = st.session_state["prepared"]
+    st.text(f"Prepared: {name} / {count:,} completed tasks")
+    st.caption("Submit the form again to include further edits.")
+    st.download_button(
+        "Download prepared PDF", data=pdf, file_name="project-brief.pdf",
+        mime="application/pdf", on_click="ignore",
+    )
+```
+
+Open `http://127.0.0.1:8501`, select **Prepare PDF**, then **Download prepared PDF**.
+The PDF uses the submitted project name and count. Text resembling HTML is
+escaped, and the font comes from the Fullbleed wheel. Change `CSS` to adjust
+the printed layout; Streamlit's interface styling is separate.
+
+The [form](https://docs.streamlit.io/develop/api-reference/execution-flow/st.form)
+sends its fields together on submission. Edits inside it remain pending until
+you select **Prepare PDF** again; the caption identifies the already prepared
+snapshot. A new submission clears that snapshot before rendering, so an empty
+name or missing glyph leaves no old download. `on_click="ignore"` keeps the
+download itself from rerunning the app.
+
+Prepared bytes live in that session's `st.session_state`, without a shared cache
+or generated file on disk. A reload starts a fresh session. This small example
+was checked with Python 3.11, Fullbleed 2.5.52 and Streamlit 1.67.0; the complete
+sales app below retains its own tested dependency pins. For names needing other
+characters, [register an appropriate project font](../engine/font-registration.md).
+You can also build the document with [stable Python components](python-components.md).
 
 ## Run the app
 
