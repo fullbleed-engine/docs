@@ -1,24 +1,116 @@
 ---
-title: Generate PDF downloads in ASP.NET Core with C#, HTML and CSS
-description: Add an ASP.NET Core PDF download using Fullbleed's NuGet package. Download a .NET 10 starter with a styled invoice, bundled fonts, private responses, and publish-artifact checks.
+title: Generate and return PDFs in ASP.NET Core with C#
+description: Create an ASP.NET Core PDF download with a complete C# Minimal API example. Render HTML/CSS in process, or download a styled invoice starter with fonts and deployment checks.
 ---
-# Generate PDF downloads in ASP.NET Core
+# Generate and return PDFs in ASP.NET Core
 
-Return a designed invoice from a .NET 10 Minimal API using the
-`FullBleed.DotNet` NuGet package. C# calls Fullbleed's native Rust engine
-inside the server process; the application needs no Python installation,
-browser renderer, or external PDF service.
+Generate PDF bytes from HTML/CSS with `FullBleed.DotNet`, then return them from
+an ASP.NET Core endpoint with `Results.File`. Fullbleed's native Rust engine
+runs inside your .NET process. It needs no Python installation, browser renderer,
+or external PDF service.
+
+[Try the complete endpoint](#quick-start-generate-and-return-a-pdf){ .md-button .md-button--primary }
+[Download the styled invoice starter](../assets/aspnet/project.zip){ .md-button }
+
+## Quick start: generate and return a PDF
+
+With the [.NET 10 LTS SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)
+installed, create an empty web application and install the public NuGet package:
+
+```sh
+dotnet new web -n PdfApi --framework net10.0
+cd PdfApi
+dotnet add package FullBleed.DotNet --version 0.2.11
+```
+
+Replace `Program.cs` with this complete endpoint:
+
+```csharp
+using FullBleed.DotNet;
+
+var app = WebApplication.CreateBuilder(args).Build();
+using var renderGate = new SemaphoreSlim(1, 1);
+
+app.MapGet("/invoice.pdf", IResult (HttpContext context) =>
+{
+    context.Response.Headers.CacheControl = "private, no-store";
+    context.Response.Headers.XContentTypeOptions = "nosniff";
+    if (!renderGate.Wait(0))
+    {
+        context.Response.Headers.RetryAfter = "2";
+        return Results.Problem(statusCode: 503, title: "PDF renderer is busy.");
+    }
+    try
+    {
+        using var engine = new FullBleedEngine(new FullBleedEngineOptions
+        {
+            DocumentLanguage = "en-US",
+            DocumentTitle = "Invoice INV-1042",
+        });
+        var result = engine.RenderPdfWithDiagnostics(
+            "<h1>Invoice INV-1042</h1><p>Consulting: USD 1,200.00</p>",
+            "@page { size: A4; margin: 20mm; } h1 { color: #175c52; }");
+        if (result.Diagnostics.MissingGlyphs.Count != 0)
+        {
+            throw new InvalidOperationException("Font coverage failed.");
+        }
+        return Results.File(result.Pdf, "application/pdf", "invoice-INV-1042.pdf");
+    }
+    catch (Exception error)
+    {
+        app.Logger.LogError("PDF generation failed ({ErrorType}).", error.GetType().Name);
+        return Results.Problem(statusCode: 500, title: "The PDF could not be generated.");
+    }
+    finally
+    {
+        renderGate.Release();
+    }
+});
+
+app.Run();
+```
+
+Start it with:
+
+```sh
+dotnet run -c Release --no-launch-profile -- --urls http://127.0.0.1:5080
+```
+
+Open `http://127.0.0.1:5080/invoice.pdf` to download `invoice-INV-1042.pdf`.
+The endpoint creates a disposable engine for each render, checks reported missing glyphs,
+and returns PDF bytes with `Content-Type: application/pdf` and an attachment
+filename. One render runs at a time per process; a busy process returns `503`
+without accumulating a queue.
+
+This first example serves fixed fictional ASCII text and uses standard PDF fonts.
+With standard fonts alone, an empty `MissingGlyphs` list does **not** establish
+character coverage: unsupported characters can be substituted in the PDF. This
+[standard-font limitation is tracked here](https://github.com/fullbleed-engine/fullbleed-official/issues/163).
+For customer names or other non-ASCII content, register appropriate font files and
+inspect both the diagnostics and the rendered pages. The
+[C# font example](../getting-started/dotnet.md#register-fonts-and-inspect-the-result)
+shows font registration; the styled starter below includes its own fonts.
+
+For custom typography, file-based templates and a download page, use the
+designed starter below. Before connecting customer records, add
+[authentication and an account-scoped lookup](#connect-your-applications-records).
+The [rendering and deployment notes](#return-pdf-bytes-as-an-attachment) below
+also apply to this endpoint.
+
+This snippet uses `FullBleed.DotNet` **0.2.11**, which bundles engine **2.5.51**.
+The downloadable designed starter retains its separately verified **0.2.4**
+lockfile; its version and evidence are listed below.
+
+## Run the starter
+
+[![Northstar Studio invoice with green display typography, an itemized table, and a highlighted total of $1,870.00.](../assets/aspnet/invoice.png)](../assets/aspnet/invoice.pdf)
 
 [Download the ASP.NET Core starter](../assets/aspnet/project.zip){ .md-button .md-button--primary }
 [Open the sample PDF](../assets/aspnet/invoice.pdf){ .md-button }
 
-[![Northstar Studio invoice with green display typography, an itemized table, and a highlighted total of $1,870.00.](../assets/aspnet/invoice.png)](../assets/aspnet/invoice.pdf)
-
 The starter serves one fictional Northstar Studio invoice. It includes a
 download page, editable HTML/CSS, explicit font files and their license notices,
 and a package lockfile. It does not contain customer data or implement billing.
-
-## Run the starter
 
 Install the .NET 10 SDK. Extract the ZIP, open its `fullbleed-aspnet` directory,
 and run:
@@ -47,6 +139,17 @@ return Results.File(pdf, "application/pdf", fileDownloadName: "invoice-NS-1042.p
 ASP.NET's [file result](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/minimal-apis/responses?view=aspnetcore-10.0)
 sets the content type, attachment filename, and content length. A controller
 can use its corresponding `File(pdf, "application/pdf", filename)` helper.
+
+To let the browser display the PDF inline, omit the download filename:
+
+```csharp
+return Results.File(pdf, "application/pdf");
+```
+
+For the quick-start endpoint, use `result.Pdf` in place of `pdf`. The filename
+argument requests an attachment; omitting it leaves presentation to the browser.
+Keep `application/pdf` for both cases. Return the bytes directly, rather than a
+JSON object or a base64 string, when the caller expects a PDF response.
 
 The application's middleware sets `Cache-Control: private, no-store` and
 `X-Content-Type-Options: nosniff` on invoice responses, including failures.
@@ -126,7 +229,21 @@ hosting provider.
 
 ## Verification you can inspect
 
-Documentation CI downloads the package from NuGet into a fresh cache, extracts
+### Quick-start endpoint: package 0.2.11
+
+The complete endpoint above was compiled against the public NuGet package and
+tested on Windows x64 with .NET 10.0.15. Download its
+[source, sample PDF, preview and verification files](https://github.com/fullbleed-engine/fullbleed-dotnet/releases/download/v0.2.11/fullbleed-dotnet-0.2.11-aspnet-quickstart-evidence.zip)
+or read the [executed checks](https://github.com/fullbleed-engine/fullbleed-dotnet/releases/download/v0.2.11/fullbleed-dotnet-0.2.11-aspnet-quickstart-verification.json).
+
+The checks cover attachment and inline responses, PDF text and page size,
+concurrent requests and recovery, and a registered-font error case. The public
+package's signature and native payload were verified. This is a synthetic
+Windows integration check, not a capacity benchmark or a platform-wide guarantee.
+
+### Styled invoice starter: package 0.2.4
+
+The starter's documentation CI downloads the package from NuGet into a fresh cache, extracts
 the actual starter ZIP, publishes it, and runs the published assembly outside
 the source project. The checks cover:
 

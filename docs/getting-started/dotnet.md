@@ -12,6 +12,10 @@ and reports from HTML/CSS templates, or compose them with ordinary C# methods,
 named components and reusable styles. Native
 rendering needs neither Python nor a browser.
 
+Building a web application? Start with the
+[complete ASP.NET Core PDF endpoint](../guides/aspnet-pdf.md#quick-start-generate-and-return-a-pdf),
+or download its styled invoice project.
+
 ## Install and render your first PDF
 
 With the .NET 10 SDK installed:
@@ -101,6 +105,10 @@ The package's managed library targets `net8.0`; your application can target
 `net8.0`, `net9.0`, or `net10.0`. It contains native libraries for Windows x64,
 Linux x64, Intel macOS, and Apple Silicon macOS. It pins Fullbleed 2.5.51.
 The managed assembly has no third-party NuGet runtime dependencies.
+
+The examples use .NET 10 LTS. Choose a currently supported runtime for deployed
+applications; managed-library compatibility does not extend Microsoft's
+[.NET support lifecycle](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core).
 
 Version 0.2.11 fixes font selection when concrete `font-family` rules compete
 with values supplied by CSS custom properties. An unresolved winning variable
