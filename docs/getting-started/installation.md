@@ -84,4 +84,5 @@ integration before adapting the renderer to your application.
 | Permission or externally managed environment error | Install inside a virtual environment. |
 | Missing characters | Register a font containing those characters; see [fonts and assets](../engine/assets.md). |
 
-[Create your first PDF →](quickstart.md)
+[Create your first PDF in Python →](quickstart.md) ·
+[Render an invoice from the command line →](../cli/commands.md#render-the-northstar-invoice)

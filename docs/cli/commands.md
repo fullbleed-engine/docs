@@ -1,6 +1,60 @@
-# CLI Reference
+---
+title: "Fullbleed CLI: render HTML/CSS to PDF and inspect output"
+description: "Generate a styled invoice from the command line with a runnable HTML/CSS project, explicit fonts, PNG previews, and JSON inspection. Includes the Fullbleed command reference."
+---
+# Generate and inspect PDFs from the command line
 
-Reference imported from [v2.5.48](https://github.com/fullbleed-engine/fullbleed-official/blob/0997487693615434e8f3d45422ab5a89e67f4d71/docs/cli.md). Check the installed runtime for your exact version.
+The Python wheel includes the `fullbleed` command, print engine and bundled
+fonts. Use the CLI to render local HTML/CSS, emit page previews and inspect the
+resulting PDF from a script or terminal.
+
+## Render the Northstar invoice
+
+[Download the runnable CLI project](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.52/fullbleed-2.5.52-cli-demo.zip){ .md-button .md-button--primary }
+[See the command and output](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.52/fullbleed-2.5.52-cli-preview.png){ .md-button }
+
+Extract the ZIP and open a terminal in the directory containing `invoice.html`.
+In an activated [Python virtual environment](../getting-started/installation.md#use-a-virtual-environment),
+install the release used by this example:
+
+```sh
+python -m pip install --only-binary=:all: fullbleed==2.5.52
+```
+
+Run this command to create the invoice and its page preview:
+
+```sh
+fullbleed render --html invoice.html --css invoice.css --asset fonts/Inter-Variable.ttf --asset fonts/DMSerifDisplay-Regular.ttf --asset fonts/DMSerifDisplay-Italic.ttf --asset fonts/BebasNeue-Regular.ttf --out invoice.pdf --emit-image preview --image-dpi 100 --fail-on overflow --fail-on missing-glyphs
+```
+
+Open `invoice.pdf` or `preview/invoice_page1.png`. The project includes the
+Northstar design, fictional invoice data, font files and their licenses. Edit
+the content in `invoice.html` or the design in `invoice.css`, then rerun the
+command. To rebuild after saves, append `--watch`; stop it with **Ctrl-C**.
+
+Inspect the PDF's page count, version and other metadata as JSON:
+
+```sh
+fullbleed inspect pdf invoice.pdf --json
+```
+
+The unchanged sample produces one A4 page. Its retained Windows x64 run checked
+the invoice text, amounts, embedded fonts and page bounds with independent PDF
+readers; repeated renders produced the same PDF bytes. The ZIP includes those
+checks and file hashes. Review your own final pages after editing the template.
+
+If your shell cannot find `fullbleed`, replace it with `python -m fullbleed`
+using the Python environment where you installed the package. Use `python3`
+where that is your Python command. The renderer uses your local inputs and does
+not execute JavaScript or load a live web page.
+
+For an invoice whose amounts are calculated from application data, continue to
+the [Python invoice starter](../guides/invoices.md). For automatic rebuilds and
+preview-refresh behavior, see the [watch-mode walkthrough](../guides/render-watch.md).
+
+## Command reference
+
+The reference below was imported from [v2.5.48](https://github.com/fullbleed-engine/fullbleed-official/blob/0997487693615434e8f3d45422ab5a89e67f4d71/docs/cli.md). The runnable example above is checked with **2.5.52**. Check the installed runtime for your exact version.
 
 Executable entrypoint:
 
