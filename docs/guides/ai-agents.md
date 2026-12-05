@@ -85,6 +85,30 @@ Both entrypoints use the same engine tools. The optional `fullbleed-mcp` adapter
 also exposes generated files as MCP resources; the direct core entrypoint in
 Fullbleed 2.5.52 returns local paths.
 
+### Optional desktop bundle (preview)
+
+Clients implementing **MCPB 0.4 with the uv runtime** can use the
+[desktop bundle download](https://github.com/fullbleed-engine/fullbleed-official/releases/download/mcp-desktop-v0.2.0/fullbleed-mcp-0.2.0.mcpb)
+instead of configuring a Python command. Use your client's local-extension
+installation control, open the bundle, and select an existing **Document folder**.
+The bundle declares that folder as required and refuses to start with a missing,
+relative, or unavailable folder.
+
+Initial setup downloads managed Python 3.12 and the locked public packages
+**Fullbleed 2.5.52** and **fullbleed-mcp 0.2.0**. The bundle is unsigned; use your
+client's review controls and the [release checksums](https://github.com/fullbleed-engine/fullbleed-official/releases/tag/mcp-desktop-v0.2.0).
+See the [bundle instructions](https://github.com/fullbleed-engine/fullbleed-official/tree/mcp-desktop-v0.2.0/packages/fullbleed-mcp/desktop)
+for requirements and troubleshooting. Clients without this bundle runtime can
+use the Python setup above.
+
+The release checks exercise the packed file's launcher on Linux, Windows, and
+macOS through the official MCPB configuration resolver and MCP SDK. They cover
+file retrieval, folder boundaries, and a subsequent launch in uv's offline mode.
+**Desktop-app installation and chat attachment UIs remain unverified.** This
+preview does not imply approval in any extension directory. Continue with the
+connection check and first-document example below; your client still needs to
+present or save the returned PDF bytes.
+
 ### Check the connection
 
 After restarting the client, ask it to list the Fullbleed tools and call
