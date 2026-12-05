@@ -1,18 +1,41 @@
 ---
 title: Community projects using Fullbleed
-description: Explore independent Ruby bindings, workflow automation, binary-analysis reports, and dataset documentation built around Fullbleed's Rust engine.
+description: Explore Python task receipts, Ruby bindings, workflow automation, binary-analysis reports, and dataset documentation built around Fullbleed's Rust engine.
 ---
 
 # Community projects
 
 Read how other projects connect Fullbleed to their own applications. The links
-below point to public source inspected on **November 1, 2026**, including each
-project's dependency declaration and rendering code.
+below point to specific source revisions inspected on **December 5, 2026**,
+including each project's dependency declaration and rendering code.
 
 These projects are maintained by their respective authors. Source integration
 does not establish production deployment, an endorsement, or compatibility with
 the latest Fullbleed release. Follow each project's own setup, license, and
 support information; these integrations are not part of Fullbleed's release tests.
+
+## Python task cards for a receipt printer
+
+[receipt-task-printer](https://github.com/ukewea/receipt-task-printer) is a
+Python/FastAPI application for task cards, checklists, and quotations. It uses
+Fullbleed's `render_image_pages` to render HTML, Pillow to produce a cropped
+**576-pixel-wide grayscale PNG**, and `python-escpos` to send that image to a
+thermal printer.
+
+Its renderer increases the page height until the content fits on one page,
+up to a 16,384-pixel limit. A shared engine is protected by a lock, and fonts
+are prepared separately and registered explicitly. This makes the rendering,
+image processing, and printer transport easy to inspect as separate steps.
+
+The inspected revision pins **Fullbleed 2.5.51**. Its renderer tests cover long
+checklists, height limits, image attachments, retained files, and API responses
+with the printer call replaced by a test double. This listing records a source
+review, not a physical-printer test or a current-release compatibility check.
+
+- [HTML-to-PNG renderer](https://github.com/ukewea/receipt-task-printer/blob/31bef39d29024ea33943e960d4779e888124b9ba/src/task_card_generator/image_renderer.py)
+- [Python dependencies](https://github.com/ukewea/receipt-task-printer/blob/31bef39d29024ea33943e960d4779e888124b9ba/pyproject.toml)
+- [Renderer and API tests](https://github.com/ukewea/receipt-task-printer/blob/31bef39d29024ea33943e960d4779e888124b9ba/tests/test_renderer.py)
+- [Font preparation](https://github.com/ukewea/receipt-task-printer/blob/31bef39d29024ea33943e960d4779e888124b9ba/scripts/prepare_fonts.py) and [printer transport](https://github.com/ukewea/receipt-task-printer/blob/31bef39d29024ea33943e960d4779e888124b9ba/src/task_card_generator/printer.py)
 
 ## PDF generation in Betty Blocks
 
