@@ -10,8 +10,9 @@ Fullbleed's optional Node package renders static HTML/CSS into PDFs using a
 bundled WebAssembly build of the Rust engine. It includes fonts and runs locally;
 you do not need Python, Rust, or a browser to use the installed package.
 
-The quickstart and downloadable invoice use **Node package 0.9.0**, powered by
-**Fullbleed 2.5.46**. The integration and core engine have separate versions.
+The quickstart below uses **Node package 0.9.5**, powered by **Fullbleed 2.5.51**.
+The integration and core engine have separate versions. The older invoice and
+report downloads retain their tested 0.9.0 dependency pins.
 
 Already have an HTML template? [Try the static HTML migration project](../guides/node-html-to-pdf.md),
 including local fonts, a flowing table and an optional Puppeteer reference.
@@ -21,11 +22,11 @@ including local fonts, a flowing table and an optional Puppeteer reference.
 With Node.js 22 or newer, install the [npm package](https://www.npmjs.com/package/fullbleed):
 
 ```bash
-npm install fullbleed
+npm install --save-exact fullbleed@0.9.5
 ```
 
-To pin this guide's version, use `npm install --save-exact fullbleed@0.9.0`.
-The npm package contains the same verified bytes as the GitHub release.
+This pins the version used below. The npm tarball contains the same verified
+bytes as the [0.9.5 GitHub release](https://github.com/fullbleed-engine/fullbleed-node/releases/tag/v0.9.5).
 
 Save this as `invoice.mjs` and run `node invoice.mjs`:
 
@@ -51,12 +52,51 @@ from an HTTP handler or write to your storage.
 CommonJS applications can use `const { renderPdf } = require('fullbleed')`.
 TypeScript declarations are included for both module styles.
 
-You can also author documents with [JavaScript components and JSX](../guides/javascript-components.md)
-and [export HTML with or without styles](../guides/javascript-components.md#export-html-with-or-without-styles).
+??? example "Prefer JavaScript components? Generate the same invoice"
+
+    Save this alternative as `invoice.mjs` and run it with the same installation.
+    It produces the same PDF and PNG as the HTML/CSS example above; React and a
+    JSX compiler are not required.
+
+    ```javascript
+    import { writeFile } from 'node:fs/promises';
+    import { renderPdf } from 'fullbleed';
+    import { Document, Heading, Paragraph, StyleSheet } from 'fullbleed/ui';
+
+    const styles = new StyleSheet({
+      '@page': { size: 'A4', margin: '20mm' },
+      '.invoice-title': { color: '#175c52' },
+    });
+    const invoice = Document(
+      {
+        title: 'Invoice NS-1042', page: 'A4', margin: '20mm',
+        styles, includeComponentStyles: false,
+      },
+      Heading({ level: 1, className: 'invoice-title' }, 'Invoice NS-1042'),
+      Paragraph('Consulting: USD 1,200.00'),
+    );
+    const result = await invoice.renderPdf(renderPdf, { previewDpi: 96 });
+
+    await writeFile('invoice.pdf', result.pdf);
+    await writeFile('invoice.png', result.previews[0]);
+    console.log(`${result.pages} page; engine ${result.engineVersion}`);
+    ```
+
+    `className` adds a CSS class; it does not create styling by itself. The
+    `.invoice-title` rule lives in the `StyleSheet` attached to `Document.styles`.
+    `includeComponentStyles: false` omits the component library's default CSS so
+    this example keeps the HTML/CSS version's layout. Rendering still uses the
+    package's normal document defaults, including Inter.
+
+    For standalone HTML, use `invoice.toHtml({ includeStyles: true })` to embed
+    styles or `invoice.toHtml({ includeStyles: false })` to export without them.
+    Component text is escaped automatically. See
+    [JavaScript components and JSX](../guides/javascript-components.md) for
+    reusable functions, tables, layouts and the HTML export options.
 
 For rendering inside a web page, [use the browser entry and starter](../guides/browser-pdf.md).
 For Cloudflare Workers, [use the Workers adapter and invoice endpoint](../guides/cloudflare-pdf.md)
-introduced in package 0.8.0 and included in the same 0.9.0 package.
+introduced in package 0.8.0 and included in 0.9.5.
 
 For many records sharing one design, [generate a combined PDF batch](../guides/node-pdf-batches.md).
 That guide uses package 0.9.0 and covers variable page counts and per-record reports.
@@ -76,7 +116,7 @@ npm run render
 
 Open `output/document.pdf` and the previews in `output/preview/`. Edit
 `input.html` or `style.css` and run the renderer again. These playground exports
-use **Node package 0.9.5** with the same **2.5.51** engine. Their renderer sets
+use **Node package 0.9.5** with the **2.5.51** engine. Their renderer sets
 [`defaultStyles: false`](https://github.com/fullbleed-engine/fullbleed-node/blob/v0.9.5/docs/default-styles.md)
 to preserve font inheritance and CSS layers exactly as entered in the playground.
 
@@ -134,7 +174,7 @@ in CSS. Pass images through `assets`, mapping relative names to `Buffer` or
 
 The engine uses an in-memory filesystem for the supplied inputs and does not
 fetch remote URLs. Data URIs also work for document images. The
-[package API reference](https://github.com/fullbleed-engine/fullbleed-node/tree/v0.9.0#fonts-and-assets)
+[package API reference](https://github.com/fullbleed-engine/fullbleed-node/tree/v0.9.5#fonts-and-assets)
 includes a complete font and asset example.
 
 With **package 0.8.5 or newer**, you can preserve the filename used by a CSS
@@ -158,11 +198,12 @@ names automatically.
 
 ### Fonts in page headers and footers
 
-Use **Node package 0.9.1 or newer** (engine **2.5.48**) when a page header or
-footer uses a custom `@font-face` alias such as `Brand`:
+Custom `@font-face` aliases in page headers and footers require **Node package
+0.9.1 or newer** (first included with engine **2.5.48**). The **0.9.5** installation
+above includes that fix. When upgrading an older project, use:
 
 ```sh
-npm install --save-exact fullbleed@0.9.1
+npm install --save-exact fullbleed@0.9.5
 ```
 
 Register the named font bytes as above, then use `font-family: Brand` in a
@@ -254,10 +295,16 @@ are rejected. For JavaScript execution or live website behavior, use a browser.
 
 ## Verification and source
 
-The package checks real document output, failure recovery, ESM/CommonJS, and
-TypeScript. Its release evidence compares retained native and WebAssembly
-fixtures and installs the same tarball across Node 22, 24, and 26 on Windows,
-Linux, and macOS. These are scoped engineering checks, not PDF standards certification.
+The quickstart's HTML/CSS and component examples were executed from this page
+with public package **0.9.5**, engine **2.5.51**, and Node **26.10.0** on Windows.
+Their PDFs and PNG previews matched byte for byte. CommonJS, named-font and
+process-isolation examples were also checked. This is a check of these specific
+examples, not general equivalence between authoring paths.
+
+The older 0.9.0 release evidence checks real document output, failure recovery,
+ESM/CommonJS, and TypeScript. It compares retained native and WebAssembly fixtures
+and installs the same tarball across Node 22, 24, and 26 on Windows, Linux, and
+macOS. These are scoped engineering checks, not PDF standards certification.
 
 Version 0.8.7 fixes radial gradients that change color or opacity at the final
 stop. Earlier long-code wrapping and `pre-line` whitespace fixes remain included,
@@ -274,13 +321,14 @@ page bounds and footnote placement, with the previous release as a failing contr
 
 The invoice and report on this page were rendered with package 0.8.7 / engine
 2.5.43. The [download manifest](../assets/node/project.json) records the public
-package integrity and exact PDF/preview hashes. The downloadable projects and
-this guide's runnable snippets are checked against the installed public package;
-see the [current guide verification](../assets/node/guide-verification.json).
+package integrity and exact PDF/preview hashes. The downloadable projects retain
+their **0.9.0 / 2.5.46** pins; see their
+[0.9.0 guide verification](../assets/node/guide-verification.json). These older
+assets are separate from the 0.9.5 quickstart and current playground exports.
 
 [Package source and API](https://github.com/fullbleed-engine/fullbleed-node) ·
 [npm package](https://www.npmjs.com/package/fullbleed) ·
-[Versioned release and evidence](https://github.com/fullbleed-engine/fullbleed-node/releases/tag/v0.9.0) ·
+[Versioned release and evidence](https://github.com/fullbleed-engine/fullbleed-node/releases/tag/v0.9.5) ·
 [CSS coverage](../css-coverage.md) · [Examples](../examples.md)
 
 Ask a question or share a document in [GitHub Discussions](https://github.com/fullbleed-engine/fullbleed-official/discussions/6).
