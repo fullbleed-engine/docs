@@ -12,10 +12,11 @@ renderer; you do not need to write HTML strings or install React. You can also
 export the same tree as [static HTML](#export-html-with-or-without-styles), with
 its CSS included or with classes ready for a host application stylesheet.
 
-The downloadable invoice and guide use **fullbleed 0.8.2**, wrapping engine
-**2.5.37**, including the stable SVG stylesheet, inset-shadow and saved-PDF preview fixes.
-[HTML export](#export-html-with-or-without-styles) works with or without styles.
-The linked React demo uses the same package and engine versions.
+The snippets below use **fullbleed 0.9.6**, wrapping engine **2.5.51**.
+Use `pageStyle` for paper size and margins, and export
+[HTML with or without styles](#export-html-with-or-without-styles).
+The downloadable invoice project and linked React demo retain their tested
+**0.8.2 / engine 2.5.37** dependency pins.
 
 [Try the component invoice in React](../assets/react-demo/index.html){ .md-button .md-button--primary }
 
@@ -36,12 +37,13 @@ import { Document, Heading, Paragraph, Strong, Stack, StyleSheet } from 'fullble
 
 const Line = ({ label, amount }) => Paragraph(Strong(label), ': ', amount);
 const styles = new StyleSheet({
-  '@page': { size: 'A4', margin: '18mm' },
   body: { fontFamily: 'Inter', color: '#233c36' },
   h1: { fontSize: '32pt', letterSpacing: '-1pt' },
   p: { margin: 0 },
 });
-const Invoice = ({ customer, items }) => Document({ title: 'Invoice', styles },
+const Invoice = ({ customer, items }) => Document({
+  title: 'Invoice', pageStyle: { size: 'A4', margin: '18mm' }, styles,
+},
   Stack({ gap: '12pt' }, Heading({ level: 1 }, 'Made for ', customer),
     items.map(item => Line(item))));
 
@@ -54,7 +56,7 @@ await writeFile('invoice.pdf', result.pdf);
 await writeFile('invoice.png', result.previews[0]);
 ```
 
-Save this as `invoice.mjs`, install `fullbleed@0.8.2`, and run `node invoice.mjs`
+Save this as `invoice.mjs`, install `fullbleed@0.9.6`, and run `node invoice.mjs`
 with Node 22 or newer. Functions need no special wrapper. The optional
 `component(fn)` identity helper preserves the function and its types.
 
@@ -73,7 +75,7 @@ function Line({ label, amount }: { label: string; amount: string }) {
   return <Paragraph><Strong>{label}</Strong>: {amount}</Paragraph>;
 }
 function Invoice({ customer }: { customer: string }) {
-  return <Document title="Invoice" styles={{ '@page': { size: 'A4', margin: '18mm' } }}>
+  return <Document title="Invoice" pageStyle={{ size: 'A4', margin: '18mm' }}>
     <Stack gap="12pt">
       <Heading level={1}>Made for {customer}</Heading>
       <Line label="Design" amount="$120.00" />
@@ -152,6 +154,7 @@ to the outer `Document` through its `styles` prop.
 | `className="notice is-paid"` | Space-separated class names, without dots | The element returned by a built-in component |
 | `style={{ color: '#a64232' }}` | Inline declarations, without a selector | That element |
 | `<Document styles={sheet}>` | A stylesheet containing selectors and declarations | Matching elements throughout this document |
+| `<Document pageStyle={{ size: 'A4', margin: '18mm' }}>` | Page declarations, without a selector | The document's print pages |
 
 This example prints **Paid in full** in blue at 18 pt:
 
@@ -255,22 +258,53 @@ unit: use `'12pt'`, `'4mm'`, or `'1.5em'` where a length needs a unit. Custom pr
 names preserve case. `StyleSheet` accepts ordered rule maps, raw CSS and other
 stylesheets; use raw CSS for nested at-rules.
 
-`document.toCss(...overrides)` returns layout defaults, document styles and then
+`document.toCss(...overrides)` returns layout defaults, page styles, document styles and then
 overrides in cascade order. `document.toHtml()` leaves that generated stylesheet
 separate. When calling the underlying API yourself, pass both:
 `renderPdf({ html: doc.toHtml(), css: doc.toCss() })`.
 To carry the stylesheet inside the HTML, use
 `document.toHtml({ includeStyles: true })`, as shown below. Remote CSS is not fetched.
 
-The document's `title` and `lang` describe its HTML. `page` and `margin` are
-authoring metadata; set actual PDF page geometry in `@page` CSS. They do not set
-PDF metadata or imply a standards profile. The renderer's existing
+### Paper size and margins
+
+Starting with 0.9.6, `pageStyle` accepts the same declaration objects and ordered
+style fragments as an element's `style` prop. It creates the document's `@page` rule:
+
+```javascript
+import { writeFile } from 'node:fs/promises';
+import { renderPdf } from 'fullbleed';
+import { Document, Heading, Paragraph } from 'fullbleed/ui';
+
+const stationeryPage = { size: 'A5', margin: '12mm' };
+const report = Document({
+  title: 'Account summary',
+  pageStyle: [stationeryPage, { marginBottom: '18mm' }],
+}, Heading({ level: 1 }, 'Account summary'), Paragraph('Prepared for Northstar Studio'));
+
+const { pdf } = await report.renderPdf(renderPdf);
+await writeFile('report.pdf', pdf);
+await writeFile('report.html', report.toHtml({ includeStyles: true }));
+```
+
+Use `size: 'A4 landscape'` for orientation or `size: '148mm 210mm'` for custom
+dimensions. Lengths require units. Inputs are captured when the document is
+created, so later changes to shared style objects do not alter an existing document.
+
+`pageStyle` still applies with `includeComponentStyles: false`. Use `Document.styles`
+for selectors such as `styles: { '@page :first': { marginTop: '30mm' } }`.
+Document styles and render/export overrides follow the generated page rule in
+the CSS cascade. Styled HTML includes the page rule; unstyled HTML omits it.
+
+The document's `title` and `lang` describe its HTML. The older `page` and `margin`
+options are deprecated authoring metadata; use `pageStyle` or explicit `@page`
+CSS to set paper geometry. These options do not set PDF metadata or imply a
+standards profile. The renderer's existing
 `defaultStyles` option is preserved; use `false` when your stylesheet owns all
 font defaults.
 
 ## Export HTML with or without styles
 
-Install `fullbleed@0.8.2` for explicit HTML export options. Save the example as
+Install `fullbleed@0.9.6` for the examples below. Save this example as
 `export.mjs` and run `node export.mjs` to write both HTML documents. Import only `fullbleed/ui` to use
 the authoring layer without starting the PDF engine, a worker, or a browser.
 

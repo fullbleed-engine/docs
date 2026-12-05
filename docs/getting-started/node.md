@@ -10,7 +10,7 @@ Fullbleed's optional Node package renders static HTML/CSS into PDFs using a
 bundled WebAssembly build of the Rust engine. It includes fonts and runs locally;
 you do not need Python, Rust, or a browser to use the installed package.
 
-The quickstart below uses **Node package 0.9.5**, powered by **Fullbleed 2.5.51**.
+The quickstart below uses **Node package 0.9.6**, powered by **Fullbleed 2.5.51**.
 The integration and core engine have separate versions. The older invoice and
 report downloads retain their tested 0.9.0 dependency pins.
 
@@ -22,11 +22,11 @@ including local fonts, a flowing table and an optional Puppeteer reference.
 With Node.js 22 or newer, install the [npm package](https://www.npmjs.com/package/fullbleed):
 
 ```bash
-npm install --save-exact fullbleed@0.9.5
+npm install --save-exact fullbleed@0.9.6
 ```
 
 This pins the version used below. The npm tarball contains the same verified
-bytes as the [0.9.5 GitHub release](https://github.com/fullbleed-engine/fullbleed-node/releases/tag/v0.9.5).
+bytes as the [0.9.6 GitHub release](https://github.com/fullbleed-engine/fullbleed-node/releases/tag/v0.9.6).
 
 Save this as `invoice.mjs` and run `node invoice.mjs`:
 
@@ -64,12 +64,12 @@ TypeScript declarations are included for both module styles.
     import { Document, Heading, Paragraph, StyleSheet } from 'fullbleed/ui';
 
     const styles = new StyleSheet({
-      '@page': { size: 'A4', margin: '20mm' },
       '.invoice-title': { color: '#175c52' },
     });
     const invoice = Document(
       {
-        title: 'Invoice NS-1042', page: 'A4', margin: '20mm',
+        title: 'Invoice NS-1042',
+        pageStyle: { size: 'A4', margin: '20mm' },
         styles, includeComponentStyles: false,
       },
       Heading({ level: 1, className: 'invoice-title' }, 'Invoice NS-1042'),
@@ -84,6 +84,7 @@ TypeScript declarations are included for both module styles.
 
     `className` adds a CSS class; it does not create styling by itself. The
     `.invoice-title` rule lives in the `StyleSheet` attached to `Document.styles`.
+    `pageStyle` supplies the `@page` rule for paper size and margins.
     `includeComponentStyles: false` omits the component library's default CSS so
     this example keeps the HTML/CSS version's layout. Rendering still uses the
     package's normal document defaults, including Inter.
@@ -96,7 +97,7 @@ TypeScript declarations are included for both module styles.
 
 For rendering inside a web page, [use the browser entry and starter](../guides/browser-pdf.md).
 For Cloudflare Workers, [use the Workers adapter and invoice endpoint](../guides/cloudflare-pdf.md)
-introduced in package 0.8.0 and included in 0.9.5.
+introduced in package 0.8.0 and included in 0.9.6.
 
 For many records sharing one design, [generate a combined PDF batch](../guides/node-pdf-batches.md).
 That guide uses package 0.9.0 and covers variable page counts and per-record reports.
@@ -174,7 +175,7 @@ in CSS. Pass images through `assets`, mapping relative names to `Buffer` or
 
 The engine uses an in-memory filesystem for the supplied inputs and does not
 fetch remote URLs. Data URIs also work for document images. The
-[package API reference](https://github.com/fullbleed-engine/fullbleed-node/tree/v0.9.5#fonts-and-assets)
+[package API reference](https://github.com/fullbleed-engine/fullbleed-node/tree/v0.9.6#fonts-and-assets)
 includes a complete font and asset example.
 
 With **package 0.8.5 or newer**, you can preserve the filename used by a CSS
@@ -199,11 +200,11 @@ names automatically.
 ### Fonts in page headers and footers
 
 Custom `@font-face` aliases in page headers and footers require **Node package
-0.9.1 or newer** (first included with engine **2.5.48**). The **0.9.5** installation
+0.9.1 or newer** (first included with engine **2.5.48**). The **0.9.6** installation
 above includes that fix. When upgrading an older project, use:
 
 ```sh
-npm install --save-exact fullbleed@0.9.5
+npm install --save-exact fullbleed@0.9.6
 ```
 
 Register the named font bytes as above, then use `font-family: Brand` in a
@@ -296,7 +297,7 @@ are rejected. For JavaScript execution or live website behavior, use a browser.
 ## Verification and source
 
 The quickstart's HTML/CSS and component examples were executed from this page
-with public package **0.9.5**, engine **2.5.51**, and Node **26.10.0** on Windows.
+with public package **0.9.6**, engine **2.5.51**, and Node **26.10.0** on Windows.
 Their PDFs and PNG previews matched byte for byte. CommonJS, named-font and
 process-isolation examples were also checked. This is a check of these specific
 examples, not general equivalence between authoring paths.
@@ -324,11 +325,11 @@ The invoice and report on this page were rendered with package 0.8.7 / engine
 package integrity and exact PDF/preview hashes. The downloadable projects retain
 their **0.9.0 / 2.5.46** pins; see their
 [0.9.0 guide verification](../assets/node/guide-verification.json). These older
-assets are separate from the 0.9.5 quickstart and current playground exports.
+assets are separate from the 0.9.6 quickstart and the 0.9.5 playground exports.
 
 [Package source and API](https://github.com/fullbleed-engine/fullbleed-node) ·
 [npm package](https://www.npmjs.com/package/fullbleed) ·
-[Versioned release and evidence](https://github.com/fullbleed-engine/fullbleed-node/releases/tag/v0.9.5) ·
+[Versioned release and evidence](https://github.com/fullbleed-engine/fullbleed-node/releases/tag/v0.9.6) ·
 [CSS coverage](../css-coverage.md) · [Examples](../examples.md)
 
 Ask a question or share a document in [GitHub Discussions](https://github.com/fullbleed-engine/fullbleed-official/discussions/6).
