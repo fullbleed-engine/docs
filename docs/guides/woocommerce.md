@@ -13,7 +13,7 @@ browser; it needs no Fullbleed account, quota, watermark or server renderer.
 sales, update subscriptions and marketplace listings are not live.
 
 [Try a sample store](https://playground.wordpress.net/?storage=temp&blueprint-url=https://raw.githubusercontent.com/fullbleed-engine/fullbleed-commerce/main/playground/blueprint.json){ .md-button .md-button--primary }
-[Download the free preview](https://github.com/fullbleed-engine/fullbleed-commerce/releases/download/v0.1.7/fullbleed-commerce-0.1.7.zip){ .md-button }
+[Download the free preview](https://github.com/fullbleed-engine/fullbleed-commerce/releases/download/v0.1.8/fullbleed-commerce-0.1.8.zip){ .md-button }
 
 ## Make your first document
 
@@ -80,7 +80,7 @@ retains the actual PDF, template and preview hashes. Sample names and orders are
 
 ## Upgrade from an earlier preview
 
-Back up your staging store and export your templates. Upload the 0.1.7 free
+Back up your staging store and export your templates. Upload the 0.1.8 free
 ZIP through **Plugins → Add New → Upload Plugin** and choose **Replace current
 with uploaded**. This release pairs with the unchanged Pro 0.1.2 add-on; keep that
 version if it is already installed. Saved templates, revisions and automation settings are retained;
@@ -88,13 +88,21 @@ there is no automatic updater in this preview.
 
 An enabled workflow stays enabled. Check the renderer connection and a fictional
 order after updating. Administrator failure alerts are a separate opt-in.
-The [release evidence](https://github.com/fullbleed-engine/fullbleed-commerce/releases/tag/v0.1.7)
-covers replacement of the actual free 0.1.6 and Pro 0.1.2 packages in HPOS and legacy storage.
+The [release evidence](https://github.com/fullbleed-engine/fullbleed-commerce/releases/tag/v0.1.8)
+covers replacement of the actual free 0.1.7 and Pro 0.1.2 packages in HPOS and legacy storage.
+
+Version 0.1.8 updates the browser and server renderer to Fullbleed 2.5.51
+through the published Node 0.9.6 package. Saved HTML/CSS and Pro 0.1.2 are retained.
+All 181 PDFs in the retained comparison match the previous engine byte for byte;
+this covers those fixtures, so preview your own templates after updating.
+The release also checks queued email attachments, customer downloads and
+renderer outage/recovery using synthetic orders and a private SMTP inbox.
+See the [renderer update and automation checks](https://github.com/fullbleed-engine/fullbleed-commerce/blob/main/docs/engine-2551.md).
 
 Version 0.1.7 makes the selected element's typography visible in the style controls:
 font family, size in points, weight and color. Clearing an override restores the
 original print CSS; switching between visual and source editing keeps element
-selection working. The renderer and Pro add-on are unchanged. Chrome, Firefox and
+selection working. That release kept the renderer and Pro add-on unchanged. Chrome, Firefox and
 WebKit generation and downloads are checked in the linked release evidence.
 
 Version 0.1.6 updates the browser and server engine to Fullbleed 2.5.22. Custom
@@ -205,7 +213,7 @@ Order summaries are not fiscal invoices. The preview rejects refunded orders
 and unsupported glyphs, preserves the platform's amounts and does not recalculate
 tax. Validate your own order shapes and language coverage on staging.
 
-The [release](https://github.com/fullbleed-engine/fullbleed-commerce/releases/tag/v0.1.7)
+The [release](https://github.com/fullbleed-engine/fullbleed-commerce/releases/tag/v0.1.8)
 includes checksums, readable source and license notices. WordPress plugin code
 is GPL-compatible; Fullbleed core remains MIT. The
 [verification record](https://github.com/fullbleed-engine/fullbleed-commerce/blob/main/docs/verification.md)
