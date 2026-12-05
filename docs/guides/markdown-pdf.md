@@ -1,14 +1,92 @@
 ---
-title: Markdown to PDF in Python with editable print CSS
-description: Turn Markdown into a styled PDF with Fullbleed and markdown-it-py. Download the runnable project, customize its CSS, register local images, and review PDF previews.
+title: Markdown to PDF in Python with custom CSS and embedded fonts
+description: Print a Markdown file to PDF with a short Python example and editable CSS. Set paper size, embed fonts, style tables, or download the complete project with local images and previews.
 ---
 
 # Markdown to PDF
 
 Keep release notes, project briefs, and internal guides in Markdown. Add a print
 stylesheet to give the PDF its own typography, page margins, tables, and code
-treatment. This starter uses `markdown-it-py` to parse the content and Fullbleed
+treatment. These examples use `markdown-it-py` to parse the content and Fullbleed
 to lay out the resulting HTML and CSS.
+
+## Convert a Markdown file with custom CSS
+
+Start in a Python 3.10 or newer virtual environment:
+
+```sh
+python -m pip install "fullbleed==2.5.52" "markdown-it-py==4.2.0"
+```
+
+Save your content as `notes.md`:
+
+```markdown
+# Release notes
+
+Keep **content** in Markdown and the page design in CSS.
+
+## Ready to share
+
+- Review the wording.
+- Check the printed page.
+
+| Deliverable | Status |
+| --- | --- |
+| Project brief | Ready |
+| Release checklist | Reviewed |
+```
+
+Save the print design as `print.css`. Page size and margins belong to `@page`;
+ordinary CSS selectors style the HTML produced by the Markdown parser.
+
+```css
+@page { size: A4; margin: 20mm; }
+html, body { font-family: Inter; font-size: 11pt; color: #18372e; }
+h1 { color: #18372e; font-size: 30pt; margin: 0 0 12pt; }
+h2 { color: #18372e; font-size: 16pt; margin: 20pt 0 8pt; }
+p, li { line-height: 1.5; }
+p { margin: 8pt 0; }
+table { width: 100%; border-collapse: collapse; margin: 16pt 0; }
+th, td { padding: 8pt; border: 1px solid #c7cdc4; text-align: left; }
+strong, th { color: #18372e; }
+th { background: #e9efe9; }
+```
+
+Save this as `render_notes.py` beside those files:
+
+```python
+from importlib.resources import files
+from pathlib import Path
+
+import fullbleed
+from markdown_it import MarkdownIt
+
+source = Path("notes.md").read_text(encoding="utf-8")
+css = Path("print.css").read_text(encoding="utf-8")
+body = MarkdownIt("js-default").render(source)
+html = f'<!doctype html><html lang="en"><body>{body}</body></html>'
+font = files("fullbleed_assets").joinpath("fonts/Inter-Variable.ttf")
+engine = fullbleed.PdfEngine(font_files=[str(font)])
+Path("notes.pdf").write_bytes(engine.render_pdf(html, css))
+```
+
+Run it from that directory and open `notes.pdf`:
+
+```sh
+python render_notes.py
+```
+
+Edit `notes.md` or `print.css`, then rerun the same command. For US Letter paper,
+change the first rule to `@page { size: Letter; margin: 0.75in; }`.
+The Inter font comes from the installed Fullbleed wheel and is embedded in the
+PDF; no system-font installation is needed.
+
+The parser's `js-default` preset enables pipe tables and strikethrough and escapes
+raw HTML. Markdown is an optional authoring layer; it is not a required dependency
+of `fullbleed`. For local images, a dedicated monospace code font, and PNG previews,
+use the complete project below.
+
+## Download the designed starter
 
 [Download the PDF](../assets/markdown-starter/document.pdf){ .md-button .md-button--primary }
 [Get the runnable project](../assets/markdown-starter/project.zip){ .md-button }
