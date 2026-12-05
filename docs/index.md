@@ -285,6 +285,10 @@ business events to styled PDFs, with retries, private downloads and expiry clean
 
 For command-line document workflows, the Python wheel includes the engine, CLI, and fonts with no required third-party Python runtime packages. Use it to render, preview, inspect, and verify your output.
 
+[Render the Northstar invoice from your terminal](cli/commands.md#render-the-northstar-invoice)
+with a complete HTML/CSS project, font files and copyable commands. The example
+writes both a PDF and a PNG preview, then shows how to inspect the result as JSON.
+
 While editing HTML and CSS, [watch mode](guides/render-watch.md) rebuilds your
 PDF and PNG previews after saves. It is available in Fullbleed 2.5.0 and newer.
 Use the [PDF regression starter](guides/pdf-regression-ci.md) to compare a new
