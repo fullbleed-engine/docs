@@ -62,7 +62,7 @@ included. Install in your
 [virtual environment](../getting-started/installation.md#use-a-virtual-environment):
 
 ```bash
-python -m pip install --upgrade "fullbleed>=2.5.2,<3" fullbleed-mcp
+python -m pip install --upgrade "fullbleed>=2.5.2,<3" "fullbleed-mcp>=0.2"
 python -m fullbleed --version
 python -c "import sys; print(sys.executable)"
 ```
@@ -81,7 +81,9 @@ paths passed to tools are confined to this workspace.
 
 If your client launches the core package directly, use arguments
 `["-m", "fullbleed", "mcp", "--root", "/absolute/path/to/documents"]` instead.
-Both entrypoints share the runtime implementation.
+Both entrypoints use the same engine tools. The optional `fullbleed-mcp` adapter
+also exposes generated files as MCP resources; the direct core entrypoint in
+Fullbleed 2.5.52 returns local paths.
 
 ### Check the connection
 
@@ -129,25 +131,44 @@ check the source for those diagnostics. Keep the resulting PDF, previews, and
 diagnostics together when handing off the document.
 
 This example was checked with the public Fullbleed **2.5.52** and
-`fullbleed-mcp` **0.1.1** packages on Windows, through both entrypoints above.
+`fullbleed-mcp` **0.2.0** packages on Windows. The direct core entrypoint was
+also checked separately with Fullbleed 2.5.52.
 
 ### Retrieve the PDF and preview images
 
-Read `structuredContent.outputs.pdf` for the generated PDF path and
-`structuredContent.outputs.image_paths` for the PNG paths. The tool also returns
-the same JSON in a text content block. These paths refer to files on the computer
-running the MCP server, under its configured `--root` workspace.
+With **fullbleed-mcp 0.2.0**, clients can retrieve the generated PDF and PNG
+bytes through the MCP connection. After a successful render, find the
+`resource_link` entries in the result's `content` array. Each includes a `uri`,
+`name`, `mimeType`, and byte `size`. Pass the returned URI unchanged to
+`resources/read`; its `contents` array includes a base64 `blob` and MIME type.
+The client's file-delivery feature can save or attach those decoded bytes.
 
-Fullbleed 2.5.52 with `fullbleed-mcp` 0.1.1 returns file paths and metadata;
-it does not attach PDF or PNG bytes, emit `resource_link` blocks, or implement
-`resources/read`. A client needs access to the server's files to open, inspect,
-or attach them. A successful render alone does not create a chat attachment.
+Use `resources/list` to discover the available artifacts. The list supports
+cursor pagination. Clients negotiating MCP 2025-06-18 or newer receive resource
+links; older negotiated protocols receive a text hint and can use resource
+discovery and reads. See the [adapter's complete client example](https://github.com/fullbleed-engine/fullbleed-official/tree/mcp-v0.2.0/packages/fullbleed-mcp#retrieve-generated-pdfs-and-previews).
 
-| Where the server runs | How to retrieve the output |
+The adapter exposes only generated PDFs and PNGs, up to **16 MiB per file** and
+**128 artifacts per server session**. The oldest entries expire at the limit,
+and all URIs expire when the server exits. Reads reject deleted or changed
+files and workspace escapes. These limits appear in the adapter's
+`fullbleed_agent_contract` response under `tool_adapter.artifact_resources`.
+An output that cannot be exposed as a resource retains its local output path.
+
+The original JSON results remain available: read `structuredContent.outputs.pdf`
+for the PDF path and `structuredContent.outputs.image_paths` for the PNG paths.
+The same JSON is the first text content block. Paths refer to the computer
+running the server, under its configured `--root` workspace.
+
+The direct core entrypoint in Fullbleed 2.5.52 and the older `fullbleed-mcp`
+0.1.1 adapter return paths without resource delivery. For these versions, or
+outputs exceeding the resource limits:
+
+| Where the server runs | How to retrieve a local-path output |
 | --- | --- |
 | On the same computer as your coding agent | Use the agent's file and image tools to open the returned paths. Use its attachment or download feature to deliver the PDF. |
 | In a container or on another computer | Make the output directory available to the client through a shared directory or an explicit file copy. Use the path visible to the client when opening the files. |
-| With a chat client that cannot access the server's filesystem | Supply a separate file-delivery integration supported by that client. A local path in a tool result does not become a downloadable URL. |
+| With a chat client that cannot access the server's filesystem | Use the 0.2.0 adapter with a client that supports MCP resources, or supply a separate file-delivery integration. A local path does not become a downloadable URL. |
 
 For the example above, the handoff is `invoice-preview/preview.pdf` plus
 `invoice-preview/pages/preview_page1.png` inside the server workspace. Open the
@@ -155,12 +176,13 @@ PNG with an image viewer, inspect the PDF, and confirm that the recipient can
 open the delivered file. If your application copies the PDF, compare its SHA-256
 with `structuredContent.outputs.sha256` to check that the bytes arrived intact.
 
-The verification for the versions above exercised both stdio entrypoints:
-the returned paths opened locally, copied PDFs and PNGs retained their hashes,
-and `resources/read` returned method-not-found (`-32601`). It also checked that
-an out-of-workspace inspection returns `isError: true` and that a subsequent
-valid inspection succeeds. Hosted chat clients and remote transfers were not
-part of that check.
+The 0.2.0 adapter was checked with the official MCP TypeScript SDK 1.31.0:
+PDF and PNG bytes retrieved through `resources/read` matched the generated
+files. Its [release checks](https://github.com/fullbleed-engine/fullbleed-official/pull/164)
+cover Linux, Windows, macOS, and the minimum Fullbleed 2.5.2 engine. They also
+exercise changed files, arbitrary file URIs, workspace escapes, resource limits,
+and server recovery after errors. A host still needs a UI or attachment feature
+to present the file; these checks do not establish behavior in every chat client.
 
 ### Browse tools and deployment options
 
@@ -181,8 +203,9 @@ PDF, and a tool error.
 | Tool discovery rejects `outputSchema.type` | Upgrade the engine to 2.5.1 or newer in the same Python environment used by the client, then restart the client. |
 | The client cannot find the command or module | Use the absolute Python executable from the installation environment; check that it can run `-m fullbleed_mcp --help`. |
 | A tool rejects an input or output path | Keep the document and its assets inside the configured `--root` workspace. |
-| Rendering succeeds but the chat has no PDF attachment | Retrieve `structuredContent.outputs.pdf` using the client's file-delivery feature; see [Retrieve the PDF and preview images](#retrieve-the-pdf-and-preview-images). |
-| A client tries `resources/read` and gets method-not-found | These versions expose tools and local artifact paths. Open the returned file with a client-side file tool. |
+| Rendering succeeds but the chat has no PDF attachment | Retrieve the resource bytes or local output path, then use the client's file-delivery feature; see [Retrieve the PDF and preview images](#retrieve-the-pdf-and-preview-images). |
+| A client tries `resources/read` and gets method-not-found | Use `fullbleed-mcp` 0.2.0 or newer and restart the client. The direct core entrypoint in 2.5.52 and the 0.1.1 adapter expose local paths only. |
+| A resource is unavailable or changed | Render again and use the newly returned URI. Resources last for one server session and must still match their generated bytes. |
 | A terminal appears to wait after starting the server | This is a stdio process waiting for protocol messages. Configure your MCP client to launch it. |
 
 ## Give the agent a concrete document task
