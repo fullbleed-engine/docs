@@ -64,6 +64,9 @@ search:
 
 ## Try your own document
 
+Starting with a `.md` file? The [Markdown editor](https://fullbleed-engine.github.io/fullbleed-node/)
+opens Markdown directly and lets you export a PDF or a Node.js project.
+
 On smaller screens, use **Edit source** and **PDF preview** to switch views.
 **Render PDF** opens the preview; **Ctrl/⌘ + Enter** renders while keeping you in
 the editor. Switching views preserves your edits.

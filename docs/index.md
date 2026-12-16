@@ -262,6 +262,12 @@ Pick your application stack. Generate a PDF locally or download one from the bro
 
     [DataFrame to PDF →](guides/pandas-to-pdf.md) · [Matplotlib chart reports](guides/matplotlib-pdf.md) · [See the illustrated report →](examples.md#business-report)
 
+- **Markdown to PDF**
+
+    Open a Markdown file, adjust the type and page size, then download a PDF or a runnable Node.js project.
+
+    [Open the editor →](https://fullbleed-engine.github.io/fullbleed-node/) · [Python and Node.js guide](guides/markdown-pdf.md)
+
 - **One template, many records**
 
     Bind stable fields or let changing content reflow through a compiled template.
