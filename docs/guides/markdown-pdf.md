@@ -1,16 +1,60 @@
 ---
-title: Markdown to PDF in Python with custom CSS and embedded fonts
-description: Print a Markdown file to PDF with a short Python example and editable CSS. Set paper size, embed fonts, style tables, or download the complete project with local images and previews.
+title: Markdown to PDF online or in Python with custom CSS and fonts
+description: Open a Markdown file, edit print CSS, add a font, and download a PDF in your browser. No upload or account. Export a Node.js project or run the Python example.
 ---
 
 # Markdown to PDF
 
-Keep release notes, project briefs, and internal guides in Markdown. Add a print
-stylesheet to give the PDF its own typography, page margins, tables, and code
-treatment. These examples use `markdown-it-py` to parse the content and Fullbleed
-to lay out the resulting HTML and CSS.
+Open a `.md` file or paste release notes, a brief, or a project guide. Pick a
+design, check each printed page, and download the PDF. The browser fetches
+the editor, engine, and bundled fonts. Your document stays on your device.
+
+[Open the Markdown editor](https://fullbleed-engine.github.io/fullbleed-node/){ .md-button .md-button--primary }
+[Use Python](#convert-a-markdown-file-with-custom-css){ .md-button }
+
+## Print a Markdown file in your browser
+
+1. Select **Open .md** and choose a UTF-8 file, or replace the sample text.
+2. Pick **A4** or **US Letter**. Try **Field notes**, **Studio**, or **Black ink**.
+3. Use **Print CSS** for your own rules. For example, paste
+   `h2 { color: #1743c2; }`. **Save CSS** downloads the complete stylesheet.
+4. Select **PDF preview** on a phone. Use the page arrows and **Zoom in** to
+   check long tables and code. Choose **Download PDF** once the preview is ready.
+
+Use **Body font** to select a local TTF or OTF file. The design still controls
+the headings. Use **Image** to attach a PNG or JPEG. If the document already
+contains `![Lake](lake.png)`, select `lake.png` to fill that spot. Use bare
+filenames. Missing and remote pictures print as labels. Markdown links print
+their text, and raw HTML appears literally.
+
+The editor supports up to 20 pages, 200 KiB of Markdown and 32 KiB of custom
+CSS. You can attach up to 12 pictures and 20 MiB of assets including the font.
+Save your work before leaving the tab.
+
+## Generate the next PDF in Node.js
+
+Choose **Export project** in the [editor](https://fullbleed-engine.github.io/fullbleed-node/). Extract the ZIP,
+open a terminal in the extracted folder, and run these commands with Node.js 22
+or later.
+
+```sh
+npm install --ignore-scripts
+npm run render
+```
+
+Open `document.pdf`. Edit `document.md` or `print.css`, then rerun
+`npm run render`. The ZIP includes the selected font and referenced images.
+Check their licenses before sharing the project.
+
+The [editor and exported script](https://github.com/fullbleed-engine/fullbleed-node/tree/main/examples/markdown)
+use the same Markdown converter with `markdown-it` 15.1.0 and Fullbleed Node
+0.9.6 (engine 2.5.51). For an existing application, see the
+[Node.js guide](../getting-started/node.md).
 
 ## Convert a Markdown file with custom CSS
+
+For a Python workflow, use `markdown-it-py` to convert the Markdown and
+Fullbleed to lay out the resulting HTML and CSS.
 
 Start in a Python 3.10 or newer virtual environment:
 

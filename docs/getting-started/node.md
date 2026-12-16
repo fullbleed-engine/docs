@@ -104,6 +104,11 @@ That guide uses package 0.9.0 and covers variable page counts and per-record rep
 
 ## Export a design from the playground
 
+For Markdown, [open the Markdown editor](https://fullbleed-engine.github.io/fullbleed-node/).
+Choose **Export project** and follow the
+[Node.js instructions for that ZIP](../guides/markdown-pdf.md#generate-the-next-pdf-in-nodejs).
+The steps below apply to the HTML/CSS playground.
+
 [Open the playground](../playground.md), edit an example or open your own HTML,
 CSS, images, and fonts. Choose **Node.js** under **Project language**, then select
 **Download project**. The ZIP contains your current source, selected assets,

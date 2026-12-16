@@ -548,6 +548,7 @@ fictional.
 <p class="example-label">Python · Markdown</p>
 
 An engineering brief with code, tables and local illustrations.
+[Try your own Markdown in the browser](https://fullbleed-engine.github.io/fullbleed-node/).
 
 <div class="example-actions" markdown="1">
 [Open PDF](assets/markdown-starter/document.pdf){ .md-button .example-pdf }
@@ -562,7 +563,7 @@ An engineering brief with code, tables and local illustrations.
 Keep the source in Markdown and give the PDF its own page design. This fictional
 brief combines headings, emphasis, strikethrough, a table, lists, code, and a
 local SVG. The project includes its stylesheet, monospace font and license,
-glyph checks, and finalized-PDF previews. Rendered with Fullbleed **2.5.10**.
+glyph checks, and finalized-PDF previews. Rendered with Fullbleed **2.5.41**.
 
 [Open the PDF](assets/markdown-starter/document.pdf) ·
 [Build this brief](guides/markdown-pdf.md) ·
@@ -654,7 +655,7 @@ Every preview comes from the actual downloadable PDF. The Northstar invoice,
 Common Ground report, Riverton notice, and Hillside statements were generated
 with the public **Fullbleed 2.4.0** wheel; the pandas report below
 uses **2.5.2**, the bilingual invoice uses **2.5.8**, and the Markdown brief uses
-**2.5.10**. The numbered report uses **2.5.18**, and the Streamlit report uses
+**2.5.41**. The numbered report uses **2.5.18**, and the Streamlit report uses
 **2.5.23**. The linked project handoff uses the opt-in **2.6.0a14**
 prerelease. All sample data and organizations are fictional.
 
