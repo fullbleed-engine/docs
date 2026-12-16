@@ -49,6 +49,9 @@ bytes, which you can also return from an HTTP handler or write to your own
 storage. For a file directly, use
 `engine.render_to_file(html, css, "invoice.pdf")?`.
 
+For documents with large photos, [size images for print and measure image time](../engine/assets.md#size-photos-for-print)
+with the builder's `perf_log` option.
+
 For unoptimized builds on Windows, use 2.5.19 or newer. Versions 2.5.17 and
 2.5.18 can overflow the default main-thread stack on small table layouts;
 the [2.5.19 release](https://github.com/fullbleed-engine/fullbleed-official/releases/tag/v2.5.19)
