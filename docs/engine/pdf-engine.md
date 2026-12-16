@@ -91,7 +91,7 @@ Common constructor options:
 - diagnostics: `jit_mode`, `debug/debug_out`, `perf/perf_out`
 - paginated substitutions: `paginated_context={"key": "op"}`
 
-For a working `perf_out` example, see [Measure image time](assets.md#measure-image-time).
+For a working `perf_out` example, see [Measure image time](../guides/photos-to-pdf.md#measure-image-time).
 
 Key methods:
 
