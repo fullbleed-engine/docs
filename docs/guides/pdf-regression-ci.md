@@ -17,6 +17,10 @@ Actions workflow.
 [Download the complete project](../assets/pdf-regression/project.zip){ .md-button .md-button--primary }
 [View the baseline PDF](../assets/pdf-regression/invoice.pdf){ .md-button }
 
+Changing renderers? [Check which lines moved between pages](weasyprint-to-fullbleed.md)
+before you approve a new baseline. The separate offline viewer accepts any two
+trusted PDFs with extractable text.
+
 ## Run the check locally
 
 Extract the ZIP. In a Python 3.10 or newer virtual environment, run these commands
