@@ -9,6 +9,9 @@ Keep a reviewed PDF alongside your template, then check each new render against
 it. A change to the inputs or PDF bytes fails the check and leaves the current
 PDF and page previews available for review.
 
+If you just need a PDF for reviewers, [add a PDF step to GitHub Actions](markdown-pdf.md#print-on-github-actions).
+That workflow attaches a new PDF to the run without requiring a baseline.
+
 This starter uses the Northstar invoice from the [playground](../playground.md),
 with local fonts and **Fullbleed 2.5.3**. The business and invoice data are fictional.
 It includes the HTML/CSS, both baseline files, a Python runner, and a GitHub
