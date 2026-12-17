@@ -268,6 +268,12 @@ Pick your application stack. Generate a PDF locally or download one from the bro
 
     [Open the editor →](https://fullbleed-engine.github.io/fullbleed-node/) · [Python and Node.js guide](guides/markdown-pdf.md)
 
+- **Photos to PDF**
+
+    Arrange JPGs and PNGs on a contact sheet. Keep your photos on your device and download the PDF or a Python and Node.js project.
+
+    [Make a contact sheet →](https://fullbleed-engine.github.io/fullbleed-node/photos/) · [Photo sizing for print](guides/photos-to-pdf.md#size-photos-for-print)
+
 - **One template, many records**
 
     Bind stable fields or let changing content reflow through a compiled template.
