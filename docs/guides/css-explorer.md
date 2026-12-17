@@ -7,10 +7,10 @@ hide:
 
 # See what the CSS tests render
 
-!!! info "Newer downloadable evidence: 2.5.52"
-    [Inspect the complete 2.5.52 comparison and its verification](css-corpus.md#published-wheel-comparison-2552).
+!!! info "Download the 2.5.53 evidence"
+    [Inspect the complete 2.5.53 comparison and its verification](css-corpus.md#published-wheel-comparison-2553).
     The interactive view below retains its saved 2.5.43 and earlier results.
-    The newer archive includes its own report, original verdicts, images and tested PDFs.
+    [Open all 38 failed or disputed cases offline](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.53/fullbleed-2.5.53-css-review.zip) by extracting the ZIP and opening `review.html`.
 
 Find a layout or CSS feature, compare the printed pages, and download the actual
 Fullbleed PDF. The default view shows a maintainer-run comparison of the **published Fullbleed

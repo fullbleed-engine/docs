@@ -92,7 +92,7 @@ template or the ordinary rendering API.
 | <code style="white-space: nowrap">record_index</code> | Zero-based index into the input columns. |
 | <code style="white-space: nowrap">page_offset</code> | Zero-based first page in the combined PDF. |
 | <code style="white-space: nowrap">page_count</code> | Number of pages produced for this record. |
-| <code style="white-space: nowrap">missing_glyphs</code> | Characters absent from the registered fonts selected for its final text. |
+| <code style="white-space: nowrap">missing_glyphs</code> | Characters missing from selected registered fonts, plus standard PDF font substitutions from 2.5.53 onward. |
 
 `report["page_count"]` is the combined PDF's page count. Missing-character entries
 include `codepoint`, `char`, `count`, and `fonts_tried`. The last field identifies
@@ -118,9 +118,11 @@ large jobs into batches sized for your worker's memory budget.
 
 ## What the character check does not establish
 
-Register fonts explicitly when using these checks. Base-14 fonts and text already
-converted to images are outside the report's coverage. An empty `missing_glyphs`
-list does not establish correct shaping, layout, accessibility, or PDF conformance.
+The pinned 2.5.46 example checks registered fonts. In **2.5.53** both fixed and
+reflowing reports also flag [standard PDF font substitutions](../engine/pdf-engine.md#check-for-substitutions-before-saving).
+Text converted to images remains outside the report's coverage. An empty
+`missing_glyphs` list cannot establish correct shaping, layout, accessibility or
+PDF conformance.
 Unembedded Base-14 fonts can also look different across PDF readers, even when
 the PDF bytes are identical.
 

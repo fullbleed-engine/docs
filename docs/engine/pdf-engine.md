@@ -119,6 +119,29 @@ Key methods:
 
 `deterministic_hash` writes SHA-256 of the produced PDF bytes to the given file path.
 
+### Check for substitutions before saving
+
+In **2.5.53**, `render_pdf_with_glyph_report` also reports substitutions made
+by standard PDF fonts when you have supplied no font files. Try this check
+with a literal question mark and one character Helvetica cannot encode.
+
+```python
+import fullbleed
+
+engine = fullbleed.PdfEngine()
+html = "<p>Room ? · 中</p>"
+pdf, missing = engine.render_pdf_with_glyph_report(html, "")
+for item in missing:
+    print(f"U+{item['codepoint']:04X}", item["count"], item["fonts_tried"])
+# U+4E2D 1 ['Helvetica']
+```
+
+The PDF contains a question mark in place of `中`. The literal `?` needs no
+substitution. To preserve the text, [register a font that covers it](font-registration.md#use-one-file-for-several-weights),
+select its family in CSS and render again. Check the report **before** saving
+or sending the returned bytes. The method returns the PDF even when it
+reports a substitution.
+
 ## `CompiledDocument`
 
 `PdfEngine.compile_pdf(html, css)` now lowers one template into two complementary programs:
@@ -293,7 +316,7 @@ compiled = engine.compile_pdf(template_html, css)
 pdf, report = compiled.render_pdf_reflow_bindings_with_report(records)
 bad_rows = [row["record_index"] for row in report["records"] if row["missing_glyphs"]]
 if bad_rows:
-    raise ValueError(f"Registered-font coverage failed for rows: {bad_rows}")
+    raise ValueError(f"Missing glyphs or substitutions in rows: {bad_rows}")
 Path("invoices.pdf").write_bytes(pdf)
 ```
 
@@ -303,15 +326,16 @@ input order; each entry contains a zero-based `record_index`, zero-based
 `codepoint`, `char`, `count`, and `fonts_tried`. Counts accumulate observations of
 that character; `fonts_tried` identifies the first selected font where it was absent.
 
-Coverage checks the registered fonts **actually selected for the output**. A fixed
-template compiled in a Latin font can therefore report missing Japanese characters
-even when a Japanese fallback is registered: fixed bindings preserve their fonts.
-Reflow bindings resolve fonts again when the bound text requires it.
+Compiled reports check the fonts **selected for each record's final text**.
+A fixed template compiled with a Latin font can report missing Japanese
+characters even when you registered a Japanese fallback. Fixed bindings
+preserve the selected fonts. Reflow bindings resolve them again when needed.
 
-Base-14 fonts and text already converted into images are outside this check. An empty
-report does not establish correct shaping, layout, accessibility, or PDF conformance.
-The ordinary renderer's glyph report checks the available fallback stack during
-layout; its observation counts need not match this report of final compiled text.
+Starting with 2.5.53, compiled reports also include substitutions made by
+standard PDF fonts. Older releases skip those fonts. Text converted to images
+remains outside this check. An empty report cannot establish correct shaping,
+layout, accessibility or PDF conformance. The [ordinary glyph report](#check-for-substitutions-before-saving)
+and the compiled report can count observations differently.
 
 Use `render_pdf_bindings` for validated paint-only fields where hundreds of thousands of pages per
 second matter and geometry is fixed. Use `render_pdf_reflow_bindings` for compiled template reuse

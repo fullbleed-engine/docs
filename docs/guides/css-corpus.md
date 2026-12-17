@@ -1,8 +1,56 @@
 ---
 title: Fullbleed CSS comparison on the IronPress corpus
-description: "Inspect the Fullbleed 2.5.52 CSS comparison evidence: 1,662 fixtures, tested PDFs, original verdicts and a standalone verifier. Earlier browser results remain available."
+description: "Inspect the Fullbleed 2.5.53 CSS comparison evidence: 1,662 fixtures, tested PDFs, original verdicts and a standalone verifier. Earlier browser results remain available."
 ---
 # Inspect the CSS comparison
+
+## Published-wheel comparison 2.5.53
+
+The [2.5.53 Linux wheel](https://github.com/fullbleed-engine/fullbleed-official/actions/runs/49936607205) rendered
+1,662 fixtures at 300 dpi. **1,624 passed, 20 failed and 18 had disputed
+references.** The upstream comparison gate still fails.
+
+[Review the 38 open cases offline](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.53/fullbleed-2.5.53-css-review.zip){ .md-button .md-button--primary }
+[Download all PDFs and images](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.53/fullbleed-2.5.53-published-css-corpus.zip){ .md-button }
+
+Extract the smaller ZIP and open `review.html` in a browser. Search for a
+feature, compare the pages side by side, drag the divider or highlight every
+changed pixel. The viewer covers all 53 page positions in the 38 cases. It
+flags pages where one side has no corresponding image.
+
+For example, search for `grid-display-contents` and select page 3. The
+grid spans three pages and ends with a verification link. All eight row end
+markers occur exactly once in the extracted text. The final marker is on
+page 3. The images still differ. See `INSPECT.md` in the ZIP to repeat
+the text check on this and five other examples.
+
+The complete download includes the tested wheel and all 1,662 cases.
+Open `ironpress-evidence/current/reports/index.html` after extraction.
+The report calls the candidate “ironpress”. Fullbleed rendered the PDFs.
+The [online explorer](css-explorer.md) retains 2.5.43 and earlier results.
+
+### Verify the two releases
+
+[2.5.52 archive](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.52/fullbleed-2.5.52-published-css-corpus.zip) · [2.5.53 archive](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.53/fullbleed-2.5.53-published-css-corpus.zip) · [Comparison summary](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.53/fullbleed-2.5.53-published-css-summary.json) · [Python verifier](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.53/verify_css_comparison.py)
+
+Both runs use IronPress revision `0d1e53b6d8174d0a5059a8696c24e62759381f6d`,
+the same adapter and the same rasterizer. The wheel hashes match PyPI.
+All fixture inputs, verdicts and semantic difference values agree.
+All 5,523 primary files match byte for byte, including 1,662 PDFs,
+1,914 candidate images, 1,913 reference images and 34 difference images.
+
+Download the 2.5.52 and 2.5.53 archives, the 2.5.53 JSON summary and the
+Python verifier above into one directory. Use Python 3.11 or later to compare
+them locally.
+
+```sh
+python verify_css_comparison.py fullbleed-2.5.53-published-css-summary.json fullbleed-2.5.52-published-css-corpus.zip fullbleed-2.5.53-published-css-corpus.zip
+```
+
+The verifier uses the Python standard library. It checks the two archive and
+wheel digests, fixture inputs, outcomes and rendered files. A successful
+verification means the archives agree. The [remaining CSS differences](https://github.com/fullbleed-engine/fullbleed-official/issues/54)
+still need investigation.
 
 ## Published-wheel comparison: 2.5.52
 

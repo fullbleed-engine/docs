@@ -1,8 +1,8 @@
 # Registering font families and weights
 
-The [Chinese-text guide](../guides/chinese-pdf.md) includes a runnable bilingual invoice, pinned font preparation, and the current variable-font weight and glyph-report limitations. The [Arabic and English invoice](../guides/arabic-pdf.md) includes static regular and bold Noto Sans Arabic files with a font manifest and glyph checks.
+The [Chinese-text guide](../guides/chinese-pdf.md) includes a runnable bilingual invoice with a pinned static font. The [Arabic and English invoice](../guides/arabic-pdf.md) includes regular and bold Noto Sans Arabic files with a font manifest and glyph checks.
 
-Reference imported from [v2.5.52](https://github.com/fullbleed-engine/fullbleed-official/blob/d08164f42657de0cdc9373adaabd7632795ca301/docs/font-registration.md). Check the installed runtime for your exact version.
+This guide covers [Fullbleed 2.5.53](https://github.com/fullbleed-engine/fullbleed-official/blob/v2.5.53/docs/font-registration.md). Check the installed runtime for your exact version.
 
 Register the font files your document uses with `PdfEngine(font_files=[...])`,
 `font_dirs=[...]`, or an `AssetBundle`. Fullbleed reads these assets directly;
@@ -74,11 +74,46 @@ Medium, SemiBold, and Bold registered, 2.5.52 selects those faces for
 `font-family: Pretendard` with weights 400, 500, 600, and 700 respectively.
 An explicit PostScript name selects that particular face instead of the family.
 
-A variable font file is different: Fullbleed currently uses its default-axis
-outlines. Setting `font-weight` does **not** instantiate its `wght` axis.
-Use the font publisher's static files, or prepare static instances before
-registering them. FontTools is an optional asset-preparation tool; it is not a
-Fullbleed runtime dependency:
+### Use one file for several weights
+
+In **2.5.53**, register [Noto Sans KR](https://github.com/google/fonts/tree/4efc2774c63917927efe769ca845def6bd6debae/ofl/notosanskr)
+once. Download `NotoSansKR[wght].ttf` into the working directory, install
+the package with `python -m pip install fullbleed==2.5.53` and run this example.
+
+```python
+from pathlib import Path
+import fullbleed
+
+engine = fullbleed.PdfEngine(font_files=["NotoSansKR[wght].ttf"])
+html = "".join(
+    f'<p style="font-weight:{w}">서울에서 보낸 편지 · {w}</p>'
+    for w in (400, 500, 600, 700)
+)
+css = """
+@page { size: A5; margin: 18mm }
+body { font-family: "Noto Sans KR"; font-size: 16pt; font-synthesis: none }
+"""
+pdf, missing = engine.render_pdf_with_glyph_report(html, css)
+if missing:
+    raise ValueError(missing)
+Path("weights.pdf").write_bytes(pdf)
+```
+
+Select the family in CSS. On first use, the engine creates a static face for
+each requested weight. Reuse the engine across documents to reuse those faces.
+An exact match from a registered static face takes priority.
+
+This works for a **single** `wght` axis, simple TrueType outlines and `gvar` data
+at weights 100 through 900 in steps of 100 within the font's range. With
+composite glyphs, CFF2 outlines, multiple axes, other weight steps or older
+versions of Fullbleed, prepare static faces for predictable results. Inspect
+the embedded fonts in your PDF when you switch families.
+
+### Prepare static faces
+
+Use the publisher's static files or prepare them once with the optional
+FontTools package. For example, to pin the same four weights ahead of time,
+run the following in the directory containing the variable font.
 
 ```python
 from fontTools.ttLib import TTFont

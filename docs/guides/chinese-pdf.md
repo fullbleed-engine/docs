@@ -97,8 +97,11 @@ For a different weight, prepare its actual static face and use
 
 The renderer saves `glyph-report.json` and stops before writing a new PDF when
 the registered font lacks a character. Its hash check also catches an absent
-or changed font file. An empty glyph report is **not sufficient when no font
-was registered**: the current engine skips coverage reporting in that case.
+or changed font file. The 2.5.8 renderer used here skips coverage reporting
+when you register no font. Starting with 2.5.53, the
+[standard PDF font check](../engine/pdf-engine.md#check-for-substitutions-before-saving)
+also flags substitutions such as `中` becoming `?`. Keep the font and hash
+checks to ensure the intended typeface is available.
 
 Coverage is one check. Open the PDF, inspect every preview, and check extracted
 text too. This catches different problems: a font can contain every character
