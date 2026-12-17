@@ -49,8 +49,9 @@ bytes, which you can also return from an HTTP handler or write to your own
 storage. For a file directly, use
 `engine.render_to_file(html, css, "invoice.pdf")?`.
 
-For documents with large photos, [size images for print and measure image time](../guides/photos-to-pdf.md)
-with the builder's `perf_log` option.
+This example pins 2.5.52. For photo-heavy documents, use
+`cargo add fullbleed@=2.5.53 --features svg_raster` for the updated JPEG
+embedding path. See [how to measure image time and choose image settings](../guides/photos-to-pdf.md#rust-image-settings).
 
 For unoptimized builds on Windows, use 2.5.19 or newer. Versions 2.5.17 and
 2.5.18 can overflow the default main-thread stack on small table layouts;

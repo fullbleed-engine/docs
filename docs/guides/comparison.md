@@ -143,10 +143,10 @@ Start with the integration closest to your application:
 - [Docker deployment](python-docker.md) or [AWS Lambda](aws-lambda-pdf.md), with explicit runtime requirements.
 - [Variable-data documents](bank-statements.md), for compiled fixed and reflowing workflows.
 
-For the current CSS evidence, [inspect all 1,662 fixtures](css-corpus.md#published-wheel-comparison-2552)
-from the published Fullbleed **2.5.52** Linux wheel. The
+For the current CSS evidence, [inspect all 1,662 fixtures](css-corpus.md#published-wheel-comparison-2553)
+from the published Fullbleed **2.5.53** Linux wheel. The
 [browser explorer](css-explorer.md) retains its **2.5.43** results. Both runs include
-**20 FAIL** and **18 REFERENCE-DISPUTED** cases; the unchanged upstream gate
+**20 FAIL** and **18 REFERENCE-DISPUTED** cases. The unchanged upstream gate
 fails. Inspect the relevant cases and test your own templates. A CSS comparison
 does not establish PDF/A, PDF/UA, or PDF/X conformance.
 

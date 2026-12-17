@@ -86,9 +86,11 @@ For Bootstrap icons, use the bundled SVG assets as demonstrated by the scaffold.
 
 ## Size photos for print
 
-A three-inch photo at 300 pixels per inch needs 900 pixels across. CSS
-controls its placement, but Fullbleed 2.5.52 still decodes the source image.
-For large JPEGs and PNGs, see [how to prepare reusable photos and measure image time](../guides/photos-to-pdf.md).
+A three-inch photo at 300 pixels per inch needs 900 pixels across. CSS controls
+its printed size. Since 2.5.53, Fullbleed can validate an uncropped JPEG and
+embed its original compressed data without reconstructing the pixels. A large
+source file can still make the PDF large. See [how to prepare reusable photos
+and measure image time](../guides/photos-to-pdf.md).
 
 ## Inspect what was rendered
 
