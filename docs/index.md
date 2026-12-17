@@ -268,6 +268,12 @@ Pick your application stack. Generate a PDF locally or download one from the bro
 
     [Open the editor →](https://fullbleed-engine.github.io/fullbleed-node/) · [Python and Node.js guide](guides/markdown-pdf.md)
 
+- **CSV to PDF**
+
+    Paste spreadsheet cells and choose which columns to print. Download the PDF and a project that can run next month’s report.
+
+    [Print a table →](https://fullbleed-engine.github.io/fullbleed-node/csv/) · [Reuse the report in Python or Node.js](guides/pandas-to-pdf.md#print-a-csv-or-pasted-spreadsheet)
+
 - **Photos to PDF**
 
     Arrange JPGs and PNGs on a contact sheet. Keep your photos on your device and download the PDF or a Python and Node.js project.

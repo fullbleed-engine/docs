@@ -9,6 +9,10 @@ Use pandas to prepare your data, `DataFrame.to_html()` to create the table, and
 Fullbleed to lay it out on printed pages. Your report can combine a flowing table
 with typography, summary panels, SVG charts, and page numbers.
 
+Already have a CSV or a range of spreadsheet cells?
+[Print a table in your browser](#print-a-csv-or-pasted-spreadsheet)
+and take the code with you.
+
 This example turns 40 product rows into a two-page landscape report. The commands
 below were checked with **Fullbleed 2.5.52 and pandas 3.0.6** on Windows with
 Python 3.11. The organization and data are fictional.
@@ -91,6 +95,34 @@ column in the HTML table. They avoid the abbreviated display you may see from
 the page size, column widths, and wrapping still determine whether it fits.
 For a wide DataFrame, select useful columns or change the `@page` rule to
 `size: A4 landscape`. Check the last row and the longest cell in the PDF.
+
+## Print a CSV or pasted spreadsheet
+
+1. [Open the CSV to PDF editor](https://fullbleed-engine.github.io/fullbleed-node/csv/).
+   Drop in a UTF-8 CSV or TSV file, or paste a range from Excel or Google Sheets.
+   Include the header row. Values such as `0007` print as text.
+2. Under **Columns to print**, uncheck any fields you want to leave out.
+   For a packing list, you might keep SKU, product and quantity and omit cost.
+3. Check the preview and choose **Download PDF**. Column headings repeat on
+   new pages. **Automatic** switches to landscape above five columns. Beyond
+   seven, the editor repeats the first selected column in each section so
+   readers can match the rows.
+4. Choose **Export project** to keep the selected values, HTML, print CSS
+   and two scripts. Extract the ZIP and follow `START.md` to install the
+   Python or Node.js package.
+
+For the next packing list, put a fresh UTF-8, comma-separated `next.csv`
+beside the scripts. Run `python render.py next.csv` or `node render.mjs next.csv`.
+The script matches headings exactly and prints the selected columns in their
+original order. Extra fields stay out. Use unique, nonempty headings.
+If a required heading goes missing, the command fails and leaves any earlier
+PDF in place. Check the exit status before sending the report.
+
+The editor processes the table locally. Both downloads include the printed
+values. The browser accepts up to 1 MiB, 200 data rows, 16 columns and 24 pages.
+For larger inputs or custom calculations, use the pandas example below.
+
+[Browse the editor and report scripts](https://github.com/fullbleed-engine/fullbleed-node/tree/main/examples/csv)
 
 ## Render the complete report
 
