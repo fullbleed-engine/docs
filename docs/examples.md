@@ -55,7 +55,8 @@ their own roles. Grid and table layouts keep the page ordered.
 
 [HTML](assets/showcase/invoice.html) · [CSS](assets/showcase/invoice.css) · [Data](assets/showcase/data.json)
 
-Start with the [invoice guide](guides/invoices.md), or
+Make an [editable Northstar invoice with one npx command](getting-started/node.md#try-the-invoice),
+follow the [invoice guide](guides/invoices.md), or
 [serve an invoice from FastAPI, Flask, or Django](guides/web-frameworks.md).
 The Python starter also includes a [tested Docker image](guides/python-docker.md).
 For Node applications, download the [six-invoice queue project](guides/node-render-queue.md)

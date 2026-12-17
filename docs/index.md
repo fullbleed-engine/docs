@@ -20,7 +20,7 @@ Python, Rust, Node.js, C#, and browser JavaScript. One print engine.
 </div>
 <figure markdown>
 [![Northstar Studio invoice with editorial typography, vermilion rules, and a forest-green total panel.](assets/showcase/invoice-1.png)](assets/showcase/invoice.pdf)
-<figcaption>A real generated PDF. <a href="assets/showcase/invoice.pdf">Open it</a> · <a href="guides/showcase-authoring/">Compare HTML and component sources</a> · <a href="examples/">Explore the designed showcase</a></figcaption>
+<figcaption><a href="assets/showcase/invoice.pdf">Open the invoice</a> · <a href="getting-started/node/#try-the-invoice">Make it with npx</a> · <a href="guides/showcase-authoring/">Compare HTML and components</a> · <a href="examples/">Gallery</a></figcaption>
 </figure>
 </div>
 
@@ -113,7 +113,16 @@ Pick your application stack. Generate a PDF locally or download one from the bro
 
 === "Node.js"
 
-    Use Node.js 22 or newer. The npm package includes the WebAssembly engine, fonts, and TypeScript declarations.
+    With Node.js 22 or newer, generate the Northstar invoice and its editable project in one command.
+
+    ```sh
+    npx fullbleed@0.10.0 demo
+    ```
+
+    Open `fullbleed-demo/invoice.pdf`. [Edit the invoice or render your own HTML](getting-started/node.md#try-the-invoice).
+
+    To add PDF output to an application, install the package in that project.
+    It includes the WebAssembly engine, fonts and TypeScript declarations.
 
     ```bash
     npm install fullbleed
