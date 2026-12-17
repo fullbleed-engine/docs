@@ -134,6 +134,31 @@ The printed PostScript names identify the generated faces for explicit
 name. Use `font-synthesis: none` when checking that the chosen static outlines,
 rather than a synthesized style, provide the requested weight.
 
+## Check for synthetic bold
+
+If a heading looks heavier than expected, print the same line twice with
+the same font family. Add `no-synthesis` to the second heading.
+
+```css
+.heading {
+  font-weight: bold;
+}
+.heading.no-synthesis {
+  font-synthesis-weight: none;
+}
+```
+
+If the second line gets lighter, Fullbleed was adding a stroke to simulate
+bold. The second rule turns off that stroke while leaving italic synthesis
+available. To use the type designer's bold shapes, register a bold face
+alongside the regular one and select the family in CSS.
+
+With just the regular face registered in the
+[two-line test](https://github.com/gastongouron/ironpress/blob/0d1e53b6d8174d0a5059a8696c24e62759381f6d/tests/parity/cases/fonts-advanced/fonts-advanced-font-synthesis-none.html),
+the line that disables synthesis printed exactly like `font-weight: 400`.
+The [CSS comparison](../css-coverage.md) still reports a difference on
+the line that allows synthetic bold.
+
 ## Fonts in page headers and footers
 
 Starting with 2.5.48, page-margin text uses registered `@font-face` aliases too:

@@ -122,6 +122,14 @@ The editor processes the table locally. Both downloads include the printed
 values. The browser accepts up to 1 MiB, 200 data rows, 16 columns and 24 pages.
 For larger inputs or custom calculations, use the pandas example below.
 
+**Check what you’re sharing.** Export a sample twice, changing only a value
+in an unchecked column. The PDF and every file inside the project ZIP should
+stay identical. Change a printed quantity as a control to make sure you are
+comparing fresh downloads. Follow the
+[worked example](https://dev.to/fullbleed/how-to-test-a-pdf-export-for-hidden-csv-columns-51g8)
+or run the
+[Python check](https://github.com/fullbleed-engine/fullbleed-node/blob/main/examples/csv/check_hidden_columns.py).
+
 [Browse the editor and report scripts](https://github.com/fullbleed-engine/fullbleed-node/tree/main/examples/csv)
 
 ## Render the complete report
