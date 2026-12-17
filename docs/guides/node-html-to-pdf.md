@@ -5,6 +5,17 @@ description: Move a static HTML document to Fullbleed with local fonts, print CS
 
 # HTML to PDF in Node.js without Puppeteer
 
+Already have a local HTML file? With Node.js 22 or newer, run this in its
+directory to create `order.pdf`.
+
+```sh
+npx fullbleed@0.10.0 render order.html --css print.css
+```
+
+Omit `--css print.css` for a self-contained document. For images and fonts,
+[pass your local assets explicitly](../getting-started/node.md#render-your-own-html).
+The downloadable project below demonstrates the same workflow from JavaScript.
+
 If your Node application already turns records into HTML, you can pass that HTML
 to Fullbleed to generate a PDF. The example below keeps the template, stylesheet,
 two font files and logo together, with a short order and a longer order to check
