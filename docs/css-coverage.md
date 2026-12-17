@@ -14,16 +14,17 @@ and open `review.html` to compare a feature such as grid pagination against
 its reference. The [online explorer](guides/css-explorer.md) shows 2.5.43
 and earlier releases.
 
-Compare the published wheel with the development source at `987666a`.
+Compare the published wheel with the development source at [`dc83ff8`](https://github.com/fullbleed-engine/fullbleed-official/commit/dc83ff852ab087b93c57155a1cfb7778f54835b9).
 
-| Verdict | [2.5.53](https://github.com/fullbleed-engine/fullbleed-official/actions/runs/49936607205) | [Source](https://github.com/fullbleed-engine/fullbleed-official/actions/runs/50003788354) |
+| Verdict | [2.5.53](https://github.com/fullbleed-engine/fullbleed-official/actions/runs/49936607205) | [Source](https://github.com/fullbleed-engine/fullbleed-official/actions/runs/50062304007) |
 | --- | ---: | ---: |
-| Passed | 1,624 | 1,632 |
-| Failed | 20 | 12 |
+| Passed | 1,624 | 1,633 |
+| Failed | 20 | 11 |
 | Disputed | 18 | 18 |
 
-Both runs failed the overall comparison. Nine cases that failed in 2.5.53
+Both runs failed the overall comparison. Ten cases that failed in 2.5.53
 pass in the development build. These include
+[nested counters](https://github.com/fullbleed-engine/fullbleed-official/issues/54#issuecomment-7808933141),
 [generated labels, page margins and clipped content](https://github.com/fullbleed-engine/fullbleed-official/issues/54#issuecomment-7795130196).
 One running header changed from pass to fail. The same 18 references
 remain disputed.
@@ -33,6 +34,20 @@ now passes. The PDF gives the tips of angled strokes more room. A separate
 two-line example still fails. Its regular line matches the reference and
 its simulated bold line differs. See how to
 [check for synthetic bold](engine/font-registration.md#check-for-synthetic-bold).
+
+**Does a shadow spill into the page margin?** In the
+[three-page example](https://github.com/fullbleed-engine/fullbleed-official/issues/54#issuecomment-7810949918),
+the body follows the available width on each page. Apply the following rule
+if you want the shadow to stop at that boundary.
+
+```css
+body { overflow: clip; }
+```
+
+On the wider first page, the shadow extends beyond its card and stays visible.
+On the narrower second page, it stops at the margin. Clipping the card's
+container cuts off part of the first shadow too. Check other content near the
+body edges before using this rule throughout a document.
 
 **Printing a single full-width header?** The
 [running header example](https://github.com/gastongouron/ironpress/blob/0d1e53b6d8174d0a5059a8696c24e62759381f6d/tests/parity/cases/paged-media/paged-gcpm-string-element-last.html)
