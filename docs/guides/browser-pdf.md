@@ -18,12 +18,18 @@ Change the customer, reference, and ink color, or open **Edit the HTML & CSS** t
 paste your own template. Generate a preview, then download the actual PDF.
 Use **Save HTML** and **Save CSS** beneath the editor to keep your template edits.
 
-For a working example with local files, [make a photo contact sheet](https://fullbleed-engine.github.io/fullbleed-node/photos/).
+The **Download starter** link in the demo opens the complete application project.
+All sample names, organizations, and amounts are fictional.
+
+To print a spreadsheet, [open the CSV editor](https://fullbleed-engine.github.io/fullbleed-node/csv/)
+and paste a range from Excel or Google Sheets. Choose columns and page orientation,
+then [export the report](pandas-to-pdf.md#print-a-csv-or-pasted-spreadsheet)
+to rerun with a new CSV in Python or Node.js.
+
+For an example with local images, [make a photo contact sheet](https://fullbleed-engine.github.io/fullbleed-node/photos/).
 The editor rotates and sizes JPEGs and PNGs before handing them to the worker.
 [Export the layout and images](photos-to-pdf.md#reuse-the-layout-with-python-or-nodejs)
 to render the sheet again from Python or Node.js.
-The **Download starter** link in the demo opens the complete application project.
-All sample names, organizations, and amounts are fictional.
 
 The downloadable starter uses **npm package 0.8.4**, wrapping **Fullbleed engine 2.5.40**.
 The browser and Node entries share the pinned engine and bundled fonts.

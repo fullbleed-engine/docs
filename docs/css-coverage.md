@@ -1,22 +1,47 @@
 ---
 title: CSS support for HTML-to-PDF
-description: Evaluate Fullbleed's CSS support for print documents with 1,662 tested fixtures, generated PDFs, reference images, and known limitations for the published 2.5.43 wheel.
+description: Check CSS support for PDF documents against 1,662 examples. Inspect the Fullbleed 2.5.53 PDFs, reference images, known differences and fixes tested in development.
 ---
 # CSS support for PDF documents
 
 Fullbleed lays out static HTML/CSS as paged documents. Use the tested examples
 below to evaluate the styling and page layout your invoices and reports need.
 
-The [published-wheel comparison](guides/css-corpus.md#published-wheel-comparison-2543)
-tests **Fullbleed 2.5.43** and reports **1,624 PASS, 20 FAIL and 18 REFERENCE-DISPUTED** across 1,662 fixtures.
-Its overall conclusion remains **failure**. The exact PyPI wheel, report,
-PDFs, images, and manifest verification are retained.
+For the **2.5.53 Python package**, start with the
+[published wheel and its 1,662 test cases](guides/css-corpus.md#published-wheel-comparison-2553).
+[Download the 38 open cases](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.53/fullbleed-2.5.53-css-review.zip)
+and open `review.html` to compare a feature such as grid pagination against
+its reference. The [online explorer](guides/css-explorer.md) shows 2.5.43
+and earlier releases.
 
-[Browse the actual results](guides/css-explorer.md), or read the
-[method, package identity, and historical comparisons](guides/css-corpus.md).
-The [navigation alpha source result](guides/css-corpus.md#navigation-alpha-source-comparison-260a14)
-is recorded separately and has different verdict totals. Earlier zero-failure
-reports below are historical; none establishes complete CSS conformance.
+Compare the published wheel with the development source at `00bd5cc`.
+
+| Verdict | [2.5.53](https://github.com/fullbleed-engine/fullbleed-official/actions/runs/49936607205) | [Source](https://github.com/fullbleed-engine/fullbleed-official/actions/runs/49970536548) |
+| --- | ---: | ---: |
+| Passed | 1,624 | 1,631 |
+| Failed | 20 | 13 |
+| Disputed | 18 | 18 |
+
+Both runs failed the overall comparison. Eight cases that failed in 2.5.53
+pass in the development build, including generated labels in table cells,
+text in page margins and clipped content. One running header changed from
+pass to fail. The same 18 references remain disputed.
+[Issue #54](https://github.com/fullbleed-engine/fullbleed-official/issues/54#issuecomment-7795130196)
+links the individual cases and before-and-after measurements.
+
+**Printing a single full-width header?** The
+[running header example](https://github.com/gastongouron/ironpress/blob/0d1e53b6d8174d0a5059a8696c24e62759381f6d/tests/parity/cases/paged-media/paged-gcpm-string-element-last.html)
+prints the last heading twice. It requests the heading text on the left
+and the whole heading element on the right. The element spans the page.
+Both PDFs contain two copies of the heading, even when one covers the other.
+To print just the element, keep `@top-right { content: element(head, last) }`
+and remove the `@top-left` rule or set its `content` to `none`.
+With that change, text extraction returned one heading in both builds.
+The results above use the original example.
+
+Use the [method and historical comparisons](guides/css-corpus.md) to check
+which build produced a result. A passing fixture establishes only the
+behavior that example tests.
 
 Reference imported from [v2.5.48](https://github.com/fullbleed-engine/fullbleed-official/blob/0997487693615434e8f3d45422ab5a89e67f4d71/docs/css-coverage.md). Check the installed runtime for your exact version.
 
