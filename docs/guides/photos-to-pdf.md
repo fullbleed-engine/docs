@@ -1,9 +1,50 @@
 ---
-title: Embed JPEG and PNG photos in PDFs with Python and Rust
-description: Size photos for print, preserve original JPEG data, choose Rust image settings, and measure PDF rendering time with Fullbleed.
+title: JPG and PNG to PDF | Contact sheets and photo sizing for print
+description: Make a PDF contact sheet in your browser without uploading photos. Export a Python or Node.js project, size images for print and embed original JPEGs in Python or Rust.
 ---
 
-# Size photos for print
+# Turn photos into a PDF
+
+Arrange up to 12 JPEG or PNG files on A4 or US Letter paper. Start with the
+six sample paintings or choose your own photos. The editor runs in your
+browser. It downloads the engine, fonts and sample files from the same site
+and keeps your photos on your device.
+
+[Make a free contact sheet](https://fullbleed-engine.github.io/fullbleed-node/photos/){ .md-button .md-button--primary }
+
+## Make a contact sheet or print one photo per page
+
+1. Select **Choose photos**. Your first selection replaces the sample.
+   Each file can be up to 16 MiB and 32 megapixels, with a maximum of
+   12,000 pixels on either side.
+2. Choose one, two, four or six photos per page. **Fit whole image** keeps
+   the edges. **Crop to fill** centers the photo and trims the edges.
+3. Move or rotate the photos and edit the captions. For images alone,
+   clear the title and set **Labels** to **None**.
+4. Review each page and choose **Download PDF**. Save your work before
+   closing the tab.
+
+The editor prepares new JPEGs at 150 ppi for print or 96 ppi for smaller
+files. It flattens transparent areas onto the page color. Keep the originals
+for larger prints, transparency or a different crop.
+
+## Reuse the layout with Python or Node.js
+
+Choose **Export project** and unzip it. Open `START.md` and follow either
+set of instructions. The project includes the prepared images, DM Serif
+Display, HTML, CSS and two render scripts. Fullbleed supplies Inter.
+
+| Runtime | Run after installation | Output |
+| --- | --- | --- |
+| Python 3.10+ with Fullbleed 2.5.53 | `python render.py` | `sheet-python.pdf` |
+| Node.js 22+ with fullbleed 0.9.6 | `npm run render` | `sheet-node.pdf` |
+
+For a weekly progress report, replace the JPEGs in `assets/` with new
+photos of the same names and aspect ratios. Update the captions in
+`sheet.html` and rerun the script. The browser and Node.js use engine
+2.5.51. Python uses a newer engine, so review the output when switching.
+
+## Size photos for print
 
 For a catalog or inspection report with large photos, start with the originals.
 In **Fullbleed 2.5.53**, the default PDF writer can validate an uncropped JPEG

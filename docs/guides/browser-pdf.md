@@ -17,6 +17,11 @@ The starter includes a designed invoice and a three-page community report.
 Change the customer, reference, and ink color, or open **Edit the HTML & CSS** to
 paste your own template. Generate a preview, then download the actual PDF.
 Use **Save HTML** and **Save CSS** beneath the editor to keep your template edits.
+
+For a working example with local files, [make a photo contact sheet](https://fullbleed-engine.github.io/fullbleed-node/photos/).
+The editor rotates and sizes JPEGs and PNGs before handing them to the worker.
+[Export the layout and images](photos-to-pdf.md#reuse-the-layout-with-python-or-nodejs)
+to render the sheet again from Python or Node.js.
 The **Download starter** link in the demo opens the complete application project.
 All sample names, organizations, and amounts are fictional.
 
