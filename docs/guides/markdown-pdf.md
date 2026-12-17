@@ -12,6 +12,8 @@ the editor, engine, and bundled fonts. Your document stays on your device.
 [Open the Markdown editor](https://fullbleed-engine.github.io/fullbleed-node/){ .md-button .md-button--primary }
 [Use Python](#convert-a-markdown-file-with-custom-css){ .md-button }
 
+Already writing in a repository? [Attach a PDF to each GitHub Actions run](#print-on-github-actions).
+
 ## Print a Markdown file in your browser
 
 1. Select **Open .md** and choose a UTF-8 file, or replace the sample text.
@@ -50,6 +52,44 @@ The [editor and exported script](https://github.com/fullbleed-engine/fullbleed-n
 use the same Markdown converter with `markdown-it` 15.1.0 and Fullbleed Node
 0.9.6 (engine 2.5.51). For an existing application, see the
 [Node.js guide](../getting-started/node.md).
+
+## Print on GitHub Actions
+
+Give reviewers a PDF each time a pull request updates your project. Add
+`.github/workflows/print.yml` and replace `guide.md` with your file's path.
+For a first run, save the [sample field notes](https://raw.githubusercontent.com/fullbleed-engine/fullbleed-node/e9e53c72bda87838175566a3fcf2ba62bce87dc0/pdf/examples/notes.md)
+as `guide.md` in the repository root.
+
+```yaml
+name: Print the guide
+on: [workflow_dispatch, pull_request]
+permissions:
+  contents: read
+jobs:
+  print:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: fullbleed-engine/fullbleed-node/pdf@e9e53c72bda87838175566a3fcf2ba62bce87dc0
+        id: print
+        with:
+          source: guide.md
+          output: build/guide.pdf
+          artifact: guide
+```
+
+Open **Actions → Print the guide**, select the run and download **guide**
+under **Artifacts**. The ZIP contains `guide.pdf`. Anyone with access to
+the run's artifacts can download it. Set `artifact: ''` to keep the PDF
+in the workspace without uploading it.
+
+Try `theme: studio`, `paper: Letter` or `css: print.css` under `with`.
+The action installs its own dependencies in a temporary folder. It also
+accepts HTML, including the [Northstar invoice example](https://github.com/fullbleed-engine/fullbleed-node/blob/main/docs/github-actions.md#print-an-existing-html-design).
+See [all inputs and outputs](https://github.com/fullbleed-engine/fullbleed-node/blob/main/docs/github-actions.md#choose-the-layout-and-assets)
+for local images, fonts, page limits and the PDF hash.
 
 ## Convert a Markdown file with custom CSS
 

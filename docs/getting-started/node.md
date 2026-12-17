@@ -57,6 +57,10 @@ See [the CLI options](https://github.com/fullbleed-engine/fullbleed-node/blob/v0
 for pipes and [the HTML migration guide](../guides/node-html-to-pdf.md)
 for a long table and a Puppeteer comparison.
 
+For a downloadable PDF on pull requests, use the
+[GitHub Actions workflow](../guides/markdown-pdf.md#print-on-github-actions).
+It accepts Markdown or HTML and installs the renderer separately from your app.
+
 ## Create your first PDF
 
 To generate PDFs in an application, install the [npm package](https://www.npmjs.com/package/fullbleed) in that project.
