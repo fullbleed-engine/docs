@@ -14,20 +14,25 @@ and open `review.html` to compare a feature such as grid pagination against
 its reference. The [online explorer](guides/css-explorer.md) shows 2.5.43
 and earlier releases.
 
-Compare the published wheel with the development source at `00bd5cc`.
+Compare the published wheel with the development source at `987666a`.
 
-| Verdict | [2.5.53](https://github.com/fullbleed-engine/fullbleed-official/actions/runs/49936607205) | [Source](https://github.com/fullbleed-engine/fullbleed-official/actions/runs/49970536548) |
+| Verdict | [2.5.53](https://github.com/fullbleed-engine/fullbleed-official/actions/runs/49936607205) | [Source](https://github.com/fullbleed-engine/fullbleed-official/actions/runs/50003788354) |
 | --- | ---: | ---: |
-| Passed | 1,624 | 1,631 |
-| Failed | 20 | 13 |
+| Passed | 1,624 | 1,632 |
+| Failed | 20 | 12 |
 | Disputed | 18 | 18 |
 
-Both runs failed the overall comparison. Eight cases that failed in 2.5.53
-pass in the development build, including generated labels in table cells,
-text in page margins and clipped content. One running header changed from
-pass to fail. The same 18 references remain disputed.
-[Issue #54](https://github.com/fullbleed-engine/fullbleed-official/issues/54#issuecomment-7795130196)
-links the individual cases and before-and-after measurements.
+Both runs failed the overall comparison. Nine cases that failed in 2.5.53
+pass in the development build. These include
+[generated labels, page margins and clipped content](https://github.com/fullbleed-engine/fullbleed-official/issues/54#issuecomment-7795130196).
+One running header changed from pass to fail. The same 18 references
+remain disputed.
+
+**Checking bold text?** The [bold weight example](https://github.com/fullbleed-engine/fullbleed-official/issues/54#issuecomment-7800317495)
+now passes. The PDF gives the tips of angled strokes more room. A separate
+two-line example still fails. Its regular line matches the reference and
+its simulated bold line differs. See how to
+[check for synthetic bold](engine/font-registration.md#check-for-synthetic-bold).
 
 **Printing a single full-width header?** The
 [running header example](https://github.com/gastongouron/ironpress/blob/0d1e53b6d8174d0a5059a8696c24e62759381f6d/tests/parity/cases/paged-media/paged-gcpm-string-element-last.html)
