@@ -11,6 +11,10 @@ This maintainer-run comparison measures **Fullbleed 2.5.39**, **WeasyPrint 70.0*
 [Inspect the PDFs](#inspect-the-files){ .md-button .md-button--primary }
 [Download the complete evidence](../assets/renderer-comparison-20261027/measured-evidence.zip){ .md-button }
 
+To test a template from your application, [compare a WeasyPrint PDF with a
+Fullbleed render](weasyprint-to-fullbleed.md). That separate example uses
+Fullbleed 2.5.53 and includes a local viewer for page breaks and pixel changes.
+
 ## Measured latency
 
 [![Median PDF generation time and full observed ranges for three shared document fixtures](../assets/renderer-comparison-20261027/latency.svg)](../assets/renderer-comparison-20261027/latency.svg)

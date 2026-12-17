@@ -1,18 +1,37 @@
 ---
 title: Community projects using Fullbleed
-description: Explore Python task receipts, Ruby bindings, workflow automation, binary-analysis reports, and dataset documentation built around Fullbleed's Rust engine.
+description: Explore a Django PDF generator, Python task receipts, Ruby bindings, workflow automation, binary-analysis reports and dataset documentation built with Fullbleed.
 ---
 
 # Community projects
 
 Read how other projects connect Fullbleed to their own applications. The links
-below point to specific source revisions inspected on **December 5, 2026**,
-including each project's dependency declaration and rendering code.
+below point to specific source revisions, including each project's dependency
+declaration and rendering code. We reviewed the Care plugin on **December 17,
+2026** and the other projects on **December 5, 2026**.
 
 These projects are maintained by their respective authors. Source integration
 does not establish production deployment, an endorsement, or compatibility with
 the latest Fullbleed release. Follow each project's own setup, license, and
-support information; these integrations are not part of Fullbleed's release tests.
+support information. Fullbleed's release tests do not cover these integrations.
+
+## Care report generator
+
+[care_fullbleed_pdf](https://github.com/egovhealthcare/care_fullbleed_pdf)
+is a Django plugin for the Care reporting system. It registers a PDF generator
+that accepts the existing WeasyPrint options. The plugin combines the report
+styles with the populated HTML, applies Care's sanitizer and prepares images
+before calling Fullbleed. The application keeps its report interface while
+the plugin takes responsibility for rendering.
+
+The inspected revision declares `fullbleed>=2.5.52,<3`. We reviewed the
+public code only. We did not run Care or process any records. To try the same
+kind of template comparison independently, [check a synthetic stock transfer
+with both renderers](weasyprint-to-fullbleed.md).
+
+- [Generator registration](https://github.com/egovhealthcare/care_fullbleed_pdf/blob/64d0edbdf9cce2efaa27b2ac6fb060f31199c83b/src/care_fullbleed_pdf/apps.py)
+- [Document preparation and rendering](https://github.com/egovhealthcare/care_fullbleed_pdf/blob/64d0edbdf9cce2efaa27b2ac6fb060f31199c83b/src/care_fullbleed_pdf/generator.py)
+- [Python dependencies](https://github.com/egovhealthcare/care_fullbleed_pdf/blob/64d0edbdf9cce2efaa27b2ac6fb060f31199c83b/pyproject.toml)
 
 ## Python task cards for a receipt printer
 
