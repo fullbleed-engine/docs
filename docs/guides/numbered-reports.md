@@ -1,6 +1,6 @@
 ---
 title: Numbered PDF reports with HTML and CSS in Python
-description: Create a designed PDF report with automatic chapter, section, table-row, and page numbers. Download the editable HTML/CSS and Python project.
+description: Build a PDF report with automatic numbering in Python and CSS. Download the example and learn how to show a logo once or on every page.
 ---
 
 # Numbered reports with print CSS
@@ -176,3 +176,79 @@ the package version, PDF hashes, and scoped checks.
 For data-driven documents, see [invoices](invoices.md) and
 [variable-data documents](bank-statements.md). For a Markdown content workflow,
 start with the [Markdown brief](markdown-pdf.md).
+
+## Show a logo once or on every page
+
+For a section that flows across pages, use `background-repeat: no-repeat`
+and choose how the section breaks. **`box-decoration-break: slice`** treats
+the section as one continuous sheet. A logo at the top appears once.
+**`box-decoration-break: clone`** gives each page fragment its own copy of
+the background and padding. The catalog title still appears only once
+because it is part of the text.
+
+This small print catalog uses the Inter font bundled with the Python package
+and a decorative SVG. It needs no external images. Keep the publisher name
+and the page number in the page margins so they appear on every page.
+
+Install the version used here with `python -m pip install "fullbleed==2.5.53"`.
+Save this as `catalog.py` and run `python catalog.py`.
+
+```python
+from html import escape
+from importlib.resources import files
+from pathlib import Path
+from urllib.parse import quote
+
+import fullbleed
+
+titles = [
+    "Switchback", "Mount Baker", "Cold Creek", "Foxglove",
+    "Daybreak", "Cape Flattery", "Red alder", "Glacier Peak",
+    "Twin Falls", "Cedar River", "Sea stacks", "First snow",
+]
+logo = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+  <circle cx="20" cy="20" r="20" fill="#ff5635"/>
+  <path d="M3 28 L17 9 L23 18 L27 13 L38 28Z" fill="#231b40"/>
+</svg>"""
+rows = "".join(
+    f"<p><b>FP / {i:02}</b>{escape(title)}</p>"
+    for i, title in enumerate(titles, 1)
+)
+html = f"<html><body><section><h1>Field prints</h1>{rows}</section></body></html>"
+css = """
+    @page { size: 360px 460px; margin: 28px 26px 42px;
+        @bottom-left { content: "RIDGE PRESS"; font-family: Inter; font-size: 10px }
+        @bottom-right { content: counter(page) " / " counter(pages);
+                        font-family: Inter; font-size: 10px }
+    }
+    * { margin: 0 }
+    body { font: 16px Inter; color: #231b40 }
+    section { box-decoration-break: slice; background-color: #faf4e8;
+              padding: 22px 74px 22px 18px; background-repeat: no-repeat;
+              background-position: right 16px top 18px; background-size: 40px 40px;
+              background-image: url("data:image/svg+xml,LOGO") }
+    h1 { font-size: 32px; margin-bottom: 20px }
+    p { padding: 16px 0; border-top: 1px solid #c8bdad; break-inside: avoid }
+    b { display: block; font-size: 10px; color: #883622; margin-bottom: 3px }
+""".replace("LOGO", quote(logo))
+
+font = files("fullbleed_assets").joinpath("fonts/Inter-Variable.ttf")
+engine = fullbleed.PdfEngine(font_files=[str(font)])
+Path("catalog.pdf").write_bytes(engine.render_pdf(html, css))
+```
+
+Open `catalog.pdf`, then change `box-decoration-break: slice` to
+`box-decoration-break: clone` and run the script again. The second run
+replaces the first PDF. In this example, both versions have three pages.
+
+| Setting | Pages with a logo | First print on page 3 |
+| --- | --- | --- |
+| `slice` | 1 | Sea stacks |
+| `clone` | 1, 2, 3 | Cedar River |
+
+The extra top and bottom padding in `clone` moves Cedar River to the third
+page. Leave the right padding wide enough for the logo. Use
+`break-inside: avoid` to keep each print number with its title.
+
+To reuse finished PDF artwork as a background, see
+[personalizing an existing PDF template](pdf-template.md).
