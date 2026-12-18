@@ -9,7 +9,7 @@ Already have a local HTML file? With Node.js 22 or newer, run this in its
 directory to create `order.pdf`.
 
 ```sh
-npx fullbleed@0.10.0 render order.html --css print.css
+npx fullbleed@0.11.0 render order.html --css print.css
 ```
 
 Omit `--css print.css` for a self-contained document. For images and fonts,
