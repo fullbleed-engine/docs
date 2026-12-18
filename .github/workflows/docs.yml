@@ -1330,7 +1330,7 @@ jobs:
         run: |
           node --test tools/test_invoice_generator.mjs
           python -m venv output/invoice-env
-          output/invoice-env/bin/python -m pip install --only-binary=:all: fullbleed==2.5.53
+          output/invoice-env/bin/python -m pip install --only-binary=:all: -r docs/assets/invoice-generator/python/requirements.txt
           python tools/check_invoice_generator.py --site site --out output/invoice-generator/chrome --python output/invoice-env/bin/python
           python tools/check_invoice_generator.py --site site --out output/invoice-generator/firefox --browser firefox
           python tools/check_invoice_generator.py --site site --out output/invoice-generator/webkit --browser webkit

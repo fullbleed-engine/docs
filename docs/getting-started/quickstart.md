@@ -9,7 +9,7 @@ search:
 Prefer to try it before setting up Python? [Open the browser playground](../playground.md)
 to edit HTML/CSS and download a PDF or runnable project. Use the
 [invoice notebook](notebook.md) to work with Python data in Colab, or
-[make an invoice and save its data](../invoice-generator.md) for the Python starter.
+[make an invoice](../invoice-generator.md) and download its Python project.
 
 Choose **HTML/CSS** to bring a template, or **Python components** to compose
 a document with functions. Both examples below use the stable API, embed

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Shared by the editor and the downloaded Node project. All money math is
+// The editor and both project downloads share this layout. All money math is
 // integer based. Match the Python invoice scaffold's Decimal ROUND_HALF_UP.
 export const maxRows = 24;
 export const maxBytes = 64 * 1024;
@@ -104,7 +104,17 @@ export function calculate(input) {
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
   .replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;').replaceAll('\n', '<br>');
 
-export function invoiceHTML({ data, lines, percent, subtotal, tax, total }) {
+function itemHTML(line) {
+  return `<tr><td>${escape(line.description)}</td>
+      <td>${line.quantity}</td><td>${line.price}</td><td>${line.amount}</td></tr>`;
+}
+
+function paymentHTML(payment_note) {
+  return `<p class="note-title">Payment</p>
+    <p class="note">${escape(payment_note)}</p>`;
+}
+
+function pageHTML({ data, percent, subtotal, tax, total }, items, payment) {
   const party = (label, name, address) => `<div><p class="label">${label}</p>
     <h2>${escape(name)}</h2><p class="address">${escape(address)}</p></div>`;
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Invoice</title></head>
@@ -118,15 +128,31 @@ export function invoiceHTML({ data, lines, percent, subtotal, tax, total }) {
     ${party('Bill to', data.customer_name, data.customer_address)}</section>
   <table>
     <thead><tr><th>Description</th><th>Qty</th><th>Unit price</th><th>Amount (${data.currency})</th></tr></thead>
-    <tbody>${lines.map(line => `<tr><td>${escape(line.description)}</td>
-      <td>${line.quantity}</td><td>${line.price}</td><td>${line.amount}</td></tr>`).join('\n')}</tbody>
+    <tbody>${items}</tbody>
   </table>
-  <section class="closing"><div>${data.payment_note ? `<p class="note-title">Payment</p>
-    <p class="note">${escape(data.payment_note)}</p>` : ''}</div>
+  <section class="closing"><div>${payment}</div>
     <div><div class="sum"><span>Subtotal</span><span>${subtotal}</span></div>
     <div class="sum"><span>Tax (${percent}%)</span><span>${tax}</span></div>
     <div class="total"><p class="label">Amount due / ${data.currency}</p>
     <p class="value">${total}</p></div></div>
   </section>
 </body></html>`;
+}
+
+export function invoiceHTML(invoice) {
+  const rows = invoice.lines.map(itemHTML).join('\n');
+  const note = invoice.data.payment_note;
+  return pageHTML(invoice, rows, note ? paymentHTML(note) : '');
+}
+
+// Use the same markup to make editable string.Template files. Only fixed
+// field names go into these files. The customer's input stays in data.json.
+export function pythonTemplates() {
+  const slots = names => Object.fromEntries(names.map(key => [key, '$' + key]));
+  const data = slots(keys);
+  return {
+    'invoice.html': pageHTML({ data, ...slots(['percent', 'subtotal', 'tax', 'total']) }, '$items', '$payment'),
+    'item.html': itemHTML(slots(['description', 'quantity', 'price', 'amount'])),
+    'payment.html': paymentHTML('$payment_note'),
+  };
 }

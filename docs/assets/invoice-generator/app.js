@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-import { calculate, currencies, invoiceHTML, maxBytes, maxRows, taxFraction } from './invoice.js';
+import { calculate, currencies, invoiceHTML, maxBytes, maxRows, pythonTemplates, taxFraction } from './invoice.js';
 import { storeZip } from '../playground/zip-store.js';
 
 const root = document.querySelector('#invoice-app');
@@ -25,7 +25,13 @@ const sample = {
 let dirty = false;
 let revision = 0;
 let pending, worker, timeout, invoice, pdf, pages = [], index = 0;
-let css, projectFiles;
+let css;
+const projectFiles = new Map();
+const projectButtons = [$('#python-project'), $('#node-project')];
+
+function disableProjects(disabled) {
+  for (const button of projectButtons) button.disabled = disabled;
+}
 const encoder = new TextEncoder();
 const bytes = text => encoder.encode(text);
 const json = () => bytes(JSON.stringify(invoice.data, null, 2) + '\n');
@@ -151,7 +157,8 @@ async function render(id) {
       pdf = data.pdf;
       pages = data.pages.map(png => URL.createObjectURL(new Blob([png], { type: 'image/png' })));
       showPage(Math.min(index, pages.length - 1));
-      $('#download').disabled = $('#zoom').disabled = $('#node-project').disabled = false;
+      $('#download').disabled = $('#zoom').disabled = false;
+      disableProjects(false);
       message('#render-message', 'PDF ready');
     };
     task.postMessage({ html: invoiceHTML(invoice), css: new TextDecoder().decode(css) });
@@ -167,7 +174,8 @@ function update(modified = true) {
   message('#input-message', '');
   message('#import-message', '');
   message('#export-error', '');
-  $('#download').disabled = $('#zoom').disabled = $('#node-project').disabled = $('#save-data').disabled = true;
+  $('#download').disabled = $('#zoom').disabled = $('#save-data').disabled = true;
+  disableProjects(true);
   $('#retry').hidden = $('#page-image').hidden = $('#page-controls').hidden = true;
   $('#page-image').removeAttribute('src');
   pages.forEach(url => URL.revokeObjectURL(url));
@@ -215,26 +223,52 @@ $('#data-file').onchange = async event => {
     message('#import-message', 'Invoice unchanged. ' + reason);
   }
 };
-$('#node-project').onclick = async () => {
+async function sources(language) {
+  if (projectFiles.has(language)) return projectFiles.get(language);
+  const paths = ['../playground/project/LICENSE.txt'];
+  const files = [];
+  if (language === 'python') {
+    paths.push('python/render.py', 'python/requirements.txt', 'python/README.txt');
+    for (const name of ['Inter-Variable.ttf', 'DMSerifDisplay-Regular.ttf',
+      'DMSerifDisplay-Italic.ttf', 'BebasNeue-Regular.ttf', 'Inter-OFL.txt',
+      'DMSerifDisplay-OFL.txt', 'BebasNeue-OFL.txt']) {
+      paths.push('../playground/fonts/' + name);
+    }
+    for (const [name, text] of Object.entries(pythonTemplates())) files.push({ name, bytes: bytes(text) });
+  } else {
+    paths.push('invoice.js', 'project/render.mjs', 'project/package.json',
+      'project/package-lock.json', 'project/README.txt');
+  }
+  const sourceFiles = await Promise.all(paths.map(async path => ({
+    name: path.includes('/fonts/') ? 'fonts/' + path.split('/').at(-1) : path.split('/').at(-1),
+    bytes: await asset(path),
+  })));
+  files.push(...sourceFiles);
+  projectFiles.set(language, files);
+  return files;
+}
+
+async function exportProject(language) {
   const id = revision;
-  $('#node-project').disabled = true;
+  disableProjects(true);
   message('#export-error', '');
   try {
-    const paths = ['invoice.js', 'project/render.mjs', 'project/package.json',
-      'project/package-lock.json', 'project/README.txt', '../playground/project/LICENSE.txt'];
-    projectFiles ??= await Promise.all(paths.map(async path =>
-      ({ name: path.split('/').at(-1), bytes: await asset(path) })));
+    const assets = await sources(language);
     if (revision !== id) return;
-    const files = [...projectFiles, { name: 'invoice.css', bytes: css }, { name: 'data.json', bytes: json() },
-      { name: '.gitignore', bytes: bytes('node_modules/\noutput/\ndata.json\n') }];
-    const zip = storeZip(files.map(file => ({ ...file, name: 'fullbleed-invoice/' + file.name })));
-    download('fullbleed-invoice.zip', 'application/zip', zip);
+    const folder = language === 'python' ? 'fullbleed-invoice-python' : 'fullbleed-invoice';
+    const ignore = language === 'python' ? '.venv/\n__pycache__/\n*.pdf\n' : 'node_modules/\n';
+    const files = [...assets, { name: 'invoice.css', bytes: css }, { name: 'data.json', bytes: json() },
+      { name: '.gitignore', bytes: bytes(ignore + 'output/\ndata.json\n') }];
+    const zip = storeZip(files.map(file => ({ ...file, name: folder + '/' + file.name })));
+    download(folder + '.zip', 'application/zip', zip);
   } catch {
     if (revision === id) message('#export-error', 'Could not prepare the project. Check your connection and try again.');
   } finally {
-    if (revision === id) $('#node-project').disabled = false;
+    if (revision === id) disableProjects(false);
   }
-};
+}
+$('#python-project').onclick = () => exportProject('python');
+$('#node-project').onclick = () => exportProject('node');
 $('#clear-invoice').onclick = () => {
   if (!replaceDraft()) return;
   const today = new Date();

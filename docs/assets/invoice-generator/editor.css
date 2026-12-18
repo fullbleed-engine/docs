@@ -27,7 +27,7 @@
 #invoice-app :is(p, h1, h2) { margin: 0; color: inherit; }
 #invoice-app h1 { font-size: clamp(1.45rem, 3.6vw, 2.1rem); letter-spacing: -.04em; font-weight: 720; }
 #invoice-app h2 { font-weight: 680; font-size: .93rem; letter-spacing: -.02em; margin-right: auto; }
-#invoice-app :is(.inv-header, .inv-actions, .inv-bar, .inv-export) {
+#invoice-app :is(.inv-header, .inv-actions, .inv-bar) {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -134,13 +134,15 @@
 }
 #invoice-app .inv-feedback { font-size: .69rem; color: var(--muted); justify-content: space-between; min-height: 2.1rem; }
 #invoice-app .inv-export {
-  justify-content: space-between;
+  scroll-margin-top: 4rem;
   border-top: 1px solid var(--edge);
   margin-top: .45rem;
   padding-top: .7rem;
   font-size: .65rem;
 }
 #invoice-app a { color: var(--ink); text-decoration: underline; text-underline-offset: .16rem; }
+#invoice-app .inv-export .inv-actions { margin-top: .5rem; }
+#invoice-app .inv-export button { flex: 1 1 10rem; }
 #invoice-app dialog { border: 0; padding: .6rem; max-width: 97vw; max-height: 94vh; background: var(--paper); }
 #invoice-app dialog::backdrop { background: #051713ac; }
 #invoice-app dialog button { position: sticky; top: 0; margin-bottom: .4rem; }

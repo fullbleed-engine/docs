@@ -1,6 +1,6 @@
 ---
 title: Free invoice generator
-description: Create a PDF invoice with calculated line items and tax. No signup or invoice upload. Download the PDF, save the data, or run the template in Node.js.
+description: Create a PDF invoice with calculated line items and tax. No signup or invoice upload. Download the PDF, save the data, or download the template for Python or Node.js.
 hide:
   - navigation
   - toc
@@ -14,7 +14,7 @@ search:
   <div class="inv-header">
     <div>
       <h1>Free invoice generator</h1>
-      <p>Edit the sample and download your PDF. Your invoice stays in this tab until you save it.</p>
+      <p>Edit the sample and download a PDF or a <a href="#invoice-projects">Python or Node.js project</a>. Your data stays in this tab until you save it.</p>
     </div>
     <div class="inv-actions">
       <button id="open-data" disabled>Open JSON</button>
@@ -91,9 +91,15 @@ search:
           <button id="next" aria-label="Next page">→</button>
         </div>
       </div>
-      <div class="inv-export">
-        <button id="node-project" disabled>Download Node.js project</button>
-        <a href="#reuse">How to reuse this invoice</a>
+      <div class="inv-export" id="invoice-projects" tabindex="-1">
+        <div class="inv-bar">
+          <h2>Take the code with you</h2>
+          <a href="#reuse">How to run it</a>
+        </div>
+        <div class="inv-actions">
+          <button id="python-project" disabled>Download Python project</button>
+          <button id="node-project" disabled>Download Node.js project</button>
+        </div>
       </div>
       <p id="export-error" role="alert" hidden></p>
     </div>
@@ -122,6 +128,35 @@ places for quantities, prices and the tax percentage. Each line rounds to
 the nearest cent before addition. Tax rounds once on the subtotal. Both
 steps round half cents up. The currency selector changes the label only.
 
+### Run the same template in Python
+
+Choose **Download Python project** and extract the ZIP. In the
+`fullbleed-invoice-python` folder, use a fresh [Python environment](getting-started/quickstart.md).
+
+```sh
+python -m pip install -r requirements.txt
+python render.py
+```
+
+Open `output/invoice.pdf` and its `output/invoice-1.png` preview. The ZIP
+includes your data, the A4 layout, CSS, fonts and licenses. Change `data.json`
+for another customer, `invoice.css` for colors or `item.html` for the table row.
+Rerun `python render.py`. Review the pages, since the browser and Python use
+different engine builds.
+
+To return PDF bytes from your app, keep the templates and fonts beside
+`render.py`. Try this in the same directory.
+
+```python
+import json
+from pathlib import Path
+from render import render_pdf
+
+data = json.loads(Path("data.json").read_text(encoding="utf-8"))
+data["invoice_number"] = "INV-1043"
+Path("next.pdf").write_bytes(render_pdf(data))
+```
+
 ### Run the same template in Node.js
 
 Choose **Download Node.js project**, unzip it and open the
@@ -137,13 +172,13 @@ Open `output/invoice.pdf` and its `output/invoice-1.png` preview. Edit
 `data.json` for your next customer, `invoice.css` for print styling or
 `invoice.js` for the layout and calculations. Rerun `npm start`.
 
-### Use the same data in Python
+### Use the data with the Python Letter template { #use-the-same-data-in-python }
 
 Choose **Save JSON** above. In a fresh [Python environment](getting-started/quickstart.md),
 create Fullbleed's invoice project.
 
 ```sh
-python -m pip install fullbleed==2.5.53
+python -m pip install fullbleed==2.5.54
 python -m fullbleed new local invoice my-invoice
 ```
 
