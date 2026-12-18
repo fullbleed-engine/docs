@@ -12,6 +12,7 @@ you do not need Python or a browser to render them.
 
 For editable invoice and report templates with fonts included,
 [start with the complete Rust project](#render-a-designed-invoice-or-report).
+For a host without WASI, [build a Rust PDF module for WebAssembly](#make-a-pdf-in-bare-webassembly).
 
 ## Create your first PDF
 
@@ -243,6 +244,50 @@ a longer schedule, escaped text, repeated output, static HTML in Chromium,
 and compilation of the shared component with Yew's browser feature. This is
 a standalone example, not a tested integration with an existing application.
 Review browser and paginated PDF layout independently when changing a design.
+
+## Make a PDF in bare WebAssembly
+
+If your host can instantiate a WebAssembly module with an empty import
+table, try generating a workshop badge. The module embeds Noto Sans,
+binds the name as plain text and returns the PDF bytes. The host writes
+the file. You can also run it in a [web worker](https://github.com/fullbleed-engine/fullbleed-official/tree/88a5a00b03bea675175440288a415954f303422d/examples/wasm#reuse-it-in-a-web-worker).
+
+**Build from source.** This example uses [a pinned development revision](https://github.com/fullbleed-engine/fullbleed-official/tree/88a5a00b03bea675175440288a415954f303422d/examples/wasm)
+of Fullbleed. The published crate in the first example and the npm browser
+package have separate release schedules.
+
+Install Git, stable Rust and Node.js 22 or later. Run
+`rustup target add wasm32-unknown-unknown` once. From a fresh directory,
+fetch the engine, fonts and example with a sparse checkout.
+
+```sh
+git init fullbleed-guest
+cd fullbleed-guest
+git remote add origin https://github.com/fullbleed-engine/fullbleed-official.git
+git sparse-checkout set src crates examples/wasm python/fullbleed_assets/fonts
+git fetch --no-tags --depth=1 --filter=blob:none origin 88a5a00b03bea675175440288a415954f303422d
+git checkout --detach FETCH_HEAD
+cd examples/wasm
+cargo build --release --lib --target wasm32-unknown-unknown
+node render.mjs target/wasm32-unknown-unknown/release/fullbleed_badge.wasm "Mira Chen" badge.pdf
+```
+
+Open `examples/wasm/badge.pdf` in the checkout. Look for **Mira Chen** on
+a single 4 × 3 inch page. To make a second badge, change the name and
+the output path in the last command. The example keeps existing files intact.
+
+Edit [the template and styles](https://github.com/fullbleed-engine/fullbleed-official/blob/88a5a00b03bea675175440288a415954f303422d/examples/wasm/lib.rs) and rebuild to change the design.
+A running instance reuses its compiled template. Missing glyphs return an
+error so you can choose another font before printing.
+
+On this target, rendering runs on the calling thread and elapsed-time
+diagnostics report zero. Pass an explicit document timestamp if needed.
+Current-time requests and lazy layout with a time budget return errors.
+For a host that expects a WebAssembly component, supply its interface
+adapter around the Rust renderer.
+
+[Compare the PDF with native Rust](https://github.com/fullbleed-engine/fullbleed-official/tree/88a5a00b03bea675175440288a415954f303422d/examples/wasm#check-the-output) ·
+[Try a Wasmtime memory and fuel budget](https://github.com/fullbleed-engine/fullbleed-official/tree/88a5a00b03bea675175440288a415954f303422d/examples/wasm#run-under-resource-limits)
 
 ## Keep building
 
