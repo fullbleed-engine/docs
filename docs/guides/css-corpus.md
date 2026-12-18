@@ -1,8 +1,50 @@
 ---
 title: Fullbleed CSS comparison on the IronPress corpus
-description: "Inspect the Fullbleed 2.5.53 CSS comparison evidence: 1,662 fixtures, tested PDFs, original verdicts and a standalone verifier. Earlier browser results remain available."
+description: "Inspect the Fullbleed 2.5.54 CSS comparison evidence: 1,662 fixtures, tested PDFs, original verdicts and a standalone verifier. Earlier browser results remain available."
 ---
 # Inspect the CSS comparison
+
+## Published-wheel comparison 2.5.54
+
+The [published 2.5.54 Linux wheel](https://github.com/fullbleed-engine/fullbleed-official/actions/runs/50374854554) rendered **1,662 cases** at
+300 dpi. **1,641 passed, five failed and 16 had disputed references.**
+The comparison gate still fails. A disputed reference means the expected
+result is uncertain.
+
+[Review 21 open cases offline](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.54/fullbleed-2.5.54-css-review.zip){ .md-button .md-button--primary }
+[Download the complete archive](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.54/fullbleed-2.5.54-published-css-corpus.zip){ .md-button }
+
+Extract the smaller ZIP and open `review.html`. It covers all 26 page
+positions in the failed and disputed cases, including pages that only
+one renderer produced. Search for `border-image` to inspect the tile
+boundaries. The **Changes** view counts pixels. The upstream verdict uses
+its own comparison rules.
+
+The five failures cover horizontal border tiling, per-axis border tiling,
+inset shadow blur, nested quote depth and a footnote counter reset.
+[Track these cases](https://github.com/fullbleed-engine/fullbleed-official/issues/54) or open
+`ironpress-evidence/current/reports/index.html` in the complete archive.
+Fullbleed rendered the candidate PDFs even where the report calls the
+candidate “ironpress”.
+
+### Compare 2.5.53 and 2.5.54
+
+Fifteen failed cases and two disputed cases now pass. No passing case
+changed verdict. Some individual scores worsened, including the per-axis
+border tiling example. Both runs used the same HTML inputs, 1,913 reference
+images, adapter and rasterizer at IronPress revision `0d1e53b6d8174d0a5059a8696c24e62759381f6d`.
+The two tested wheel hashes match PyPI.
+
+Download the [2.5.53 archive](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.53/fullbleed-2.5.53-published-css-corpus.zip),
+the complete 2.5.54 archive above, the [change summary](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.54/fullbleed-2.5.54-published-css-summary.json)
+and the [Python verifier](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.54/verify_css_comparison.py). Run this in the download directory.
+
+```sh
+python verify_css_comparison.py fullbleed-2.5.54-published-css-summary.json fullbleed-2.5.53-published-css-corpus.zip fullbleed-2.5.54-published-css-corpus.zip
+```
+
+`"verified": true` confirms the recorded comparison.
+`"gatePassed": false` preserves the failed upstream result.
 
 ## Published-wheel comparison 2.5.53
 

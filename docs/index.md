@@ -329,7 +329,7 @@ Fullbleed uses static HTML/CSS as its layout language. Read the [CSS coverage](c
 
 ## Open source, with inspectable evidence
 
-Fullbleed is [MIT licensed](https://github.com/fullbleed-engine/fullbleed-official/blob/master/LICENSE). The [2.5.53 release](https://github.com/fullbleed-engine/fullbleed-official/releases/tag/v2.5.53) improves [JPEG embedding](guides/photos-to-pdf.md), adds [single-file weight selection](engine/font-registration.md#use-one-file-for-several-weights) for supported TrueType fonts, and [reports standard PDF font substitutions](engine/pdf-engine.md#check-for-substitutions-before-saving). See the [smaller-PDF before/after check](guides/pdf-size.md) and the [performance report](guides/performance.md) for specific measured workloads and their limits.
+Fullbleed is [MIT licensed](https://github.com/fullbleed-engine/fullbleed-official/blob/master/LICENSE). The [2.5.54 release](https://github.com/fullbleed-engine/fullbleed-official/releases/tag/v2.5.54) improves [text selection and printed layouts](css-coverage.md). [Print a work order](guides/python-components.md#print-a-work-order) with Python components or edit the HTML and CSS in the same download. See the [smaller-PDF before/after check](guides/pdf-size.md) and the [performance report](guides/performance.md) for measured workloads and their limits.
 
 [Browse the CSS comparison](guides/css-explorer.md) to inspect printed pages and
 download PDFs from all 1,662 fixtures, including failures and disputed references.

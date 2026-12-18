@@ -301,7 +301,15 @@ level stamp, or change the background color to match your shop.
 Run this with the [Python package](../getting-started/quickstart.md) in
 an empty directory. It writes `work-order.pdf` and checks that the saved
 page contains **Office copy** exactly once. The example uses the bundled
-Noto Sans font and was tested with Fullbleed 2.5.53.
+Noto Sans font and was tested with Fullbleed 2.5.54.
+
+[Download the work order](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.54/fullbleed-2.5.54-work-order.zip){ .md-button }
+
+The ZIP includes both sample PDFs, the Python component and editable HTML
+and CSS. Run `python work_order.py` for both stamp designs. To edit markup
+directly, change `work-order.html` or `work-order.css` and run
+`python render_html.py`. The component script regenerates the HTML and
+CSS, so save a copy of any manual edits first.
 
 ```python
 from importlib.resources import files
@@ -349,6 +357,21 @@ assert report["ok"]
 assert page["text"].count("Office copy") == 1
 print(page["text"])
 ```
+
+To make a translucent proof, override one rule at render time.
+The following lines use the component and engine defined above.
+
+```python
+ticket = WorkOrder("0418", "Sage & Pine", 250)
+override = ".stamp { opacity: .55 }"
+proof = ticket.render_pdf(engine, styles=override)
+Path("work-order-proof.pdf").write_bytes(proof)
+assert proof == engine.render_pdf(ticket.to_html(), ticket.to_css(override))
+```
+
+`to_html()` supplies the markup. Pass `to_css(override)` alongside it
+to keep the layout and apply the last rule. Both calls produced identical
+PDF bytes for this proof.
 
 Try changing `"Sage & Pine"` and `250` in the call to `WorkOrder`.
 For a long client name, check the page count and the space above the
