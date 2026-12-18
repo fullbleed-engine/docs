@@ -155,7 +155,8 @@ additional pages caused by longer content:
 ```
 
 Set the margin-box font with explicit `font-family` and `font-size`
-declarations, as the starter does for both footers.
+declarations, as the starter does for both footers. For a short example,
+[print a three-page route sheet with a repeating header and page numbers](weasyprint-to-fullbleed.md#print-a-route-sheet-with-a-header-and-page-numbers).
 
 ## Check the result
 

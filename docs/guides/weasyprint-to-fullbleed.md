@@ -90,18 +90,85 @@ representative sections first. The viewer holds all page images in memory.
 
 ## Check where the heading prints
 
-A search can find text outside the visible sheet. In a three-page test with
-Fullbleed 2.5.53, `position: fixed; top: -24pt` left the heading searchable
-with pypdf on every page. No heading appeared in the rendered top margin.
-Using a page margin box placed the heading in view.
+Use `@top-left` for a label that repeats on every page. Put `counter(page)`
+and `counter(pages)` in `@bottom-right` to number the sheets after the
+document has been laid out. Reserve room for both in the page margins.
 
-```css
+### Print a route sheet with a header and page numbers
+
+In a virtual environment, install the version used for this example.
+
+```sh
+python -m pip install fullbleed==2.5.53
+```
+
+Save the following as `route_sheet.py` and run `python route_sheet.py`.
+It uses the Inter font bundled with Fullbleed.
+
+```python
+from html import escape
+from importlib.resources import files
+from pathlib import Path
+import fullbleed
+
+font = files("fullbleed_assets").joinpath("fonts/Inter-Variable.ttf")
+engine = fullbleed.PdfEngine(font_files=[str(font)])
+stops = [
+    ("North Pier", "08:15", 4),
+    ("Hill Market", "09:30", 7),
+    ("West Mill", "11:00", 3),
+]
+html = "".join(
+    f"<section><p>STOP {n:02} / {time}</p>"
+    f"<h1>{escape(name)}</h1><div>{count} crates</div></section>"
+    for n, (name, time, count) in enumerate(stops, 1)
+)
+css = """
 @page {
   size: 350pt 235pt;
-  margin: 35pt 24pt 22pt;
-  @top-left { content: "DAILY ROUTE"; font: 10pt "Noto Sans"; }
+  margin: 42pt 24pt 36pt;
+  font-family: Inter;
+  @top-left {
+    content: "DAILY ROUTE";
+    font-size: 10pt;
+    color: #165746;
+  }
+  @bottom-right {
+    content: "Page " counter(page) " of " counter(pages);
+    font-size: 9pt;
+  }
 }
+body { margin: 0; font: 12pt Inter; color: #193d38 }
+section + section { break-before: page }
+section { background: #edf4ed; padding: 16pt; border-top: 3pt solid #165746 }
+p { margin: 0; color: #964014; font-size: 10pt }
+h1 { margin: 9pt 0; font-size: 24pt }
+"""
+Path("route.pdf").write_bytes(bytes(engine.render_pdf(html, css)))
 ```
+
+Open **route.pdf**. You should see one stop per page. Page two should show
+**DAILY ROUTE** in the top margin, **Hill Market** in the body and
+**Page 2 of 3** in the bottom margin. Add a fourth stop and run the script
+again to see all four footers update.
+
+Set `font-family` and `font-size` separately for page margins on 2.5.53.
+In this example, `font: 10pt Inter` in `@top-left` left the label at the
+default size.
+
+### Migrating a fixed header
+
+If the old template uses `<header>DAILY ROUTE</header>` with
+`position: fixed; top: -24pt`, check the **visible** top margin. With
+Fullbleed 2.5.53, pypdf found the heading on all three route sheets even
+though it printed above the paper. Remove the fixed header when you switch
+to the margin box above, so the label appears only once.
+
+The [development build](https://github.com/fullbleed-engine/fullbleed-official/commit/64ef1c463344fce181177a49e1561282e59197b7)
+measures fixed offsets from the area inside the page margins. With this
+example’s 42pt top margin, `top: -24pt` puts the header box 18pt from the
+top of the sheet. A fixed header takes no space in the body. Leave enough
+room in the margin and inspect the first, left and right pages separately.
 
 For a heading that belongs to the table, use a `<thead>` as in
 [the transfer template](https://github.com/fullbleed-engine/fullbleed-official/blob/50960b771be08456fd0a682f7910d8e06e606afa/examples/weasyprint_migration/transfer.html).
