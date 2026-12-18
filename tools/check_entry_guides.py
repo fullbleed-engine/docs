@@ -23,6 +23,9 @@ def main(args):
     load = lambda path: json.loads(path.read_bytes())
     node = load(site / 'assets/node/project.json')
     rust = load(site / 'assets/rust-starter/source.json')
+    compiled = load(args.rust_verification)
+    assert compiled['ok'] and compiled['engine'] == rust['engine']
+    quickstart = compiled['quickstart_engine']
     dotnet = load(site / 'assets/dotnet-components/source.json')
     checks, downloads, errors = [], [], []
     record = dict(ok=False, at=datetime.now(timezone.utc).isoformat(), checks=checks, downloads=downloads, errors=errors,
@@ -49,7 +52,8 @@ def main(args):
         ('node', 'getting-started/node/', 'assets/node/project.zip', node['zip_sha256'],
          [f"Node package {node['package_version']}", f"Fullbleed {node['engine_version']}", 'npm run render:report']),
         ('rust', 'getting-started/rust/', 'assets/rust-starter/project.zip', rust['zip_sha256'],
-         [f"cargo add fullbleed@={rust['engine']}", 'cargo run --release --locked --bin from-files']),
+         [f"cargo add fullbleed@={quickstart} --features svg_raster",
+          f"These examples pin Fullbleed {rust['engine']}", 'cargo run --release --locked --bin from-files']),
         ('dotnet', 'getting-started/dotnet/', 'assets/dotnet-components/project.zip', dotnet['zipSha256'],
          [f"dotnet add package FullBleed.DotNet --version {dotnet['packageVersion']}", f"It pins Fullbleed {dotnet['engineVersion']}."]),
     ]
@@ -94,7 +98,7 @@ def main(args):
                             check(f'node {width}px report preview loads', image.evaluate('img => img.complete && img.naturalWidth > 0'))
                             heading.scroll_into_view_if_needed()
                             page.screenshot(path=str(out / f'node-report-{width}.png'), animations='disabled')
-                            evidence_link = page.get_by_role('link', name='current guide verification', exact=True).get_attribute('href')
+                            evidence_link = page.get_by_role('link', name=f"{node['package_version']} guide verification", exact=True).get_attribute('href')
                             evidence_response = context.request.get(urljoin(page.url, evidence_link))
                             check('linked guide verification loads', evidence_response.ok)
                             evidence = evidence_response.json()
@@ -109,11 +113,21 @@ def main(args):
                         print(json.dumps(dict(guide=name, width=width, downloadVerified=True)), flush=True)
                 page.set_viewport_size({'width': 1440, 'height': 1000})
                 page.goto(origin + '/', wait_until='domcontentloaded')
-                for label, expected in [('Node.js', 'npm install fullbleed'), ('Rust', f"fullbleed@={rust['engine']}"), ('C# / .NET', f"FullBleed.DotNet --version {dotnet['packageVersion']}")]:
+                for label, expected in [('Node.js', 'npm install fullbleed'), ('Rust', f"fullbleed@={quickstart}"), ('C# / .NET', f"FullBleed.DotNet --version {dotnet['packageVersion']}")]:
                     page.locator('.tabbed-labels label').filter(has_text=re.compile('^' + re.escape(label) + '$')).click()
                     expect(page.locator('.tabbed-block:visible')).to_contain_text(expected)
                     checks.append('homepage ' + label + ' tab shows tested setup')
-                check('homepage links current core release', page.get_by_role('link', name=f"{rust['engine']} release", exact=True).get_attribute('href').endswith('/v' + rust['engine']))
+                # The core can advance independently of both the first-PDF
+                # command and the lockfile shipped with the Rust starter.
+                release = page.get_by_role('link', name=re.compile(r'^\d+\.\d+\.\d+ release$'))
+                version = release.inner_text().split()[0]
+                check('homepage links the named core release',
+                      release.get_attribute('href') ==
+                      'https://github.com/fullbleed-engine/fullbleed-official/releases/tag/v' + version)
+                check('core release covers the Rust quickstart',
+                      tuple(map(int, version.split('.'))) >= tuple(map(int, quickstart.split('.'))))
+                expect(page.locator('.md-content a[href="invoice-generator/"]').first).to_be_visible()
+                checks.append('homepage offers the invoice generator')
                 check('no uncaught browser errors', not errors)
                 record['ok'] = True
             except Exception:
@@ -141,4 +155,6 @@ if __name__ == '__main__':
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--origin')
     parser.add_argument('--expected-revision')
+    parser.add_argument('--rust-verification', type=Path,
+                        default=Path(__file__).resolve().parents[1] / 'examples/rust/verification/verification.json')
     main(parser.parse_args())
