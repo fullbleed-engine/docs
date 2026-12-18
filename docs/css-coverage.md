@@ -15,28 +15,44 @@ its reference. The [online explorer](guides/css-explorer.md) shows 2.5.43
 and earlier releases.
 
 Compare the published wheel with the development source at
-[`f1aa9b2`](https://github.com/fullbleed-engine/fullbleed-official/commit/f1aa9b22a14bcc330170d226aa88a07d4e831209).
+[`52bfc96`](https://github.com/fullbleed-engine/fullbleed-official/commit/52bfc96260493f24c9b8f16f0891b6ea0b6ebdb4).
 
-| Verdict | [2.5.53](https://github.com/fullbleed-engine/fullbleed-official/actions/runs/49936607205) | [Source](https://github.com/fullbleed-engine/fullbleed-official/actions/runs/50301643304) |
+| Verdict | [2.5.53](https://github.com/fullbleed-engine/fullbleed-official/actions/runs/49936607205) | [Source](https://github.com/fullbleed-engine/fullbleed-official/actions/runs/50331494643) |
 | --- | ---: | ---: |
-| Passed | 1,624 | 1,639 |
-| Failed | 20 | 5 |
+| Passed | 1,624 | 1,640 |
+| Failed | 20 | 4 |
 | Disputed | 18 | 18 |
 
 Both runs failed the overall comparison. The development build passes
-16 of the 20 cases that failed in 2.5.53, including
+17 of the 20 cases that failed in 2.5.53, including
 [nested counters](https://github.com/fullbleed-engine/fullbleed-official/issues/54#issuecomment-7808933141),
 [generated labels, page margins and clipped content](https://github.com/fullbleed-engine/fullbleed-official/issues/54#issuecomment-7795130196).
 One running header changed from pass to fail. The same 18 references
 remain disputed.
 
-**Checking bold text?** The two-line font test and both multi-page
-grid examples now pass in the development build. For simple, upright
-ASCII headings that need synthetic bold, the [PDF writer](https://github.com/fullbleed-engine/fullbleed-official/pull/189)
-can draw the letters and make them searchable in the same text run.
-These results apply to the source build. See how to
-[check for synthetic bold](engine/font-registration.md#check-for-synthetic-bold)
-and verify that a saved invoice contains its heading once.
+**Checking bold text?** The development build now passes the two-line
+font test, both multi-page grid examples and the
+[transformed text example](https://github.com/gastongouron/ironpress/blob/0d1e53b6d8174d0a5059a8696c24e62759381f6d/tests/parity/cases/interactions/interactions-transforms-x-font-synthesis-matrix.html).
+The [PDF writer](https://github.com/fullbleed-engine/fullbleed-official/pull/190) can keep `ffi` in `office` searchable
+when synthetic bold text is rotated. It maps the single visible glyph
+to all three letters.
+
+To try this on a document, [print a work order](guides/python-components.md#print-a-work-order)
+and copy the tilted label from the saved PDF. The example runs on 2.5.53.
+The comparison results above distinguish that release from development.
+See [how to check for synthetic bold](engine/font-registration.md#check-for-synthetic-bold)
+for a test with invoice headings.
+
+**Checking text inside translucent labels?** The [development
+extractor](https://github.com/fullbleed-engine/fullbleed-official/pull/190) follows placed PDF forms, including
+nested opacity groups. It reads text in paint order. Separate runs can
+produce a line break between words, and a shadow drawn with another
+copy of the text can appear twice. When checking a label, normalize whitespace
+and inspect any unexpected duplicates in the saved PDF.
+
+```python
+text = " ".join(page["text"].split())
+```
 
 **Does a shadow spill into the page margin?** In the
 [three-page example](https://github.com/fullbleed-engine/fullbleed-official/issues/54#issuecomment-7810949918),

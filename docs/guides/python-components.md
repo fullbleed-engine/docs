@@ -142,9 +142,10 @@ complete invoice example does not need it.
 
 ## Class names and styles (`class_name`) {#class-names-and-styles}
 
-`class_name` labels an element so stylesheet selectors can match it. It does
-not create or load a style. Put the declarations in a `StyleSheet`, then attach
-that sheet to the outer `@Document(styles=...)`.
+In Python, pass `class_name="notice"` and write `.notice` in the CSS.
+If you are coming from JSX, change `className` to `class_name`. The class
+selects the element. Attach the rules to `@Document(styles=...)` as a
+`StyleSheet` or a CSS string, as in the [work order](#print-a-work-order).
 
 | Argument | What it accepts | Where it applies |
 | --- | --- | --- |
@@ -289,6 +290,69 @@ a profile requires it.
 Review final output and use the relevant delivery verifier. Component names,
 selectors, CSS and URL destinations are developer-authored inputs. Escaping data
 does not turn this API into an HTML sanitizer.
+
+## Print a work order
+
+Make a **5 × 3 inch job ticket** with a tilted office stamp. The document
+attaches CSS as a string. `class_name="stamp"` connects the last paragraph
+to the `.stamp` selector. Change `rotate(-7deg)` to `rotate(0deg)` for a
+level stamp, or change the background color to match your shop.
+
+Run this with the [Python package](../getting-started/quickstart.md) in
+an empty directory. It writes `work-order.pdf` and checks that the saved
+page contains **Office copy** exactly once. The example uses the bundled
+Noto Sans font and was tested with Fullbleed 2.5.53.
+
+```python
+from importlib.resources import files
+from pathlib import Path
+
+import fullbleed
+from fullbleed.ui import Box, Document, Heading, Paragraph
+
+styles = """
+@page { size: 5in 3in; margin: 0 }
+* { box-sizing: border-box; margin: 0 }
+body { font: 11pt/1.3 'Noto Sans'; color: #102e2b }
+.order { width: 360pt; height: 216pt; padding: 20pt 22pt;
+          background: #f9f6ea; border-top: 7pt solid #116657 }
+.kind { font-size: 9pt; color: #116657 }
+h1 { margin: 14pt 0 4pt; font-size: 26pt }
+.details { margin-top: 24pt; padding-top: 11pt;
+           border-top: 1pt solid #a2b2a7; font-size: 12pt }
+.stamp { position: absolute; right: 24pt; bottom: 29pt;
+         width: 117pt; padding: 7pt 0; text-align: center;
+         font: italic bold 14pt/1.2 'Noto Sans'; color: #fff;
+         background: #116657; transform: rotate(-7deg) }
+"""
+
+
+@Document(title="Work order", styles=styles)
+def WorkOrder(job, client, quantity):
+    return Box(
+        Paragraph(f"WORK ORDER / {job}", class_name="kind"),
+        Heading(client, level=1),
+        Paragraph("Folded invitations on ivory stock"),
+        Paragraph(f"{quantity} copies", class_name="details"),
+        Paragraph("Office copy", class_name="stamp"),
+        class_name="order",
+    )
+
+
+font = files("fullbleed_assets").joinpath("fonts/NotoSans-Regular.ttf")
+engine = fullbleed.PdfEngine(font_files=[str(font)])
+pdf = Path("work-order.pdf")
+pdf.write_bytes(WorkOrder("0418", "Sage & Pine", 250).render_pdf(engine))
+report = fullbleed.extract_pdf_page_texts(str(pdf))
+assert report["ok"]
+[page] = report["pages"]
+assert page["text"].count("Office copy") == 1
+print(page["text"])
+```
+
+Try changing `"Sage & Pine"` and `250` in the call to `WorkOrder`.
+For a long client name, check the page count and the space above the
+stamp. The stamp has a fixed position on this small sheet.
 
 ## Compatibility and other languages
 
