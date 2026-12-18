@@ -156,8 +156,53 @@ alongside the regular one and select the family in CSS.
 With just the regular face registered in the
 [two-line test](https://github.com/gastongouron/ironpress/blob/0d1e53b6d8174d0a5059a8696c24e62759381f6d/tests/parity/cases/fonts-advanced/fonts-advanced-font-synthesis-none.html),
 the line that disables synthesis printed exactly like `font-weight: 400`.
-The [CSS comparison](../css-coverage.md) still reports a difference on
-the line that allows synthetic bold.
+On the line that allows synthetic bold, the [CSS comparison](../css-coverage.md)
+reports a difference in the published 2.5.53 wheel. The example passes
+in the development build.
+
+## Check the text in a saved PDF
+
+This invoice uses the regular Noto Sans face bundled with the Python
+package. The heading requests a weight of 700. Run the example in an
+empty directory. It writes `invoice-heading.pdf` and checks that a reader
+can find **Invoice 1042** exactly once on the page.
+
+```python
+from importlib.resources import files
+from pathlib import Path
+
+import fullbleed
+
+font = files("fullbleed_assets").joinpath("fonts/NotoSans-Regular.ttf")
+engine = fullbleed.PdfEngine(font_files=[str(font)])
+html = "<h1>Invoice 1042</h1><p>Payment due in 30 days</p>"
+css = """
+    @page { size: A5; margin: 15mm }
+    body { font: 12pt 'Noto Sans' }
+    h1 { font-size: 24pt; font-weight: 700 }
+"""
+
+pdf = Path("invoice-heading.pdf")
+pdf.write_bytes(engine.render_pdf(html, css))
+report = fullbleed.extract_pdf_page_texts(str(pdf))
+assert report["ok"]
+[page] = report["pages"]
+assert page["text"].count("Invoice 1042") == 1
+print(page["text"])
+```
+
+Open the PDF and try copying the invoice number in the viewer your
+customers use. Readers can infer different line breaks. The assertion
+checks the extracted heading. To check the weight, compare the printed
+heading with and without synthesis as shown above.
+
+The [Acme invoice](https://github.com/fullbleed-engine/fullbleed-official/tree/f1aa9b22a14bcc330170d226aa88a07d4e831209/examples/acme_invoice)
+shows why the reader matters. With the previous development build,
+pypdf put each letter of `INVOICE` on a separate line. After the
+[PDF writer change](https://github.com/fullbleed-engine/fullbleed-official/pull/189),
+pypdf 6.19.0 returned `INVOICE` as one word and kept
+`DESCRIPTION QTY RATE AMOUNT` on one line. Fullbleed, MuPDF and
+PDFium each returned the same text before and after.
 
 ## Fonts in page headers and footers
 
