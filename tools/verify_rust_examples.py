@@ -5,6 +5,7 @@ import json
 import os
 import re
 import subprocess
+import tempfile
 from textwrap import dedent
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -49,8 +50,19 @@ assert core["source"].startswith("registry+")
 assert playground["ok"] and playground["engine"]
 features = sorted(next(node for node in metadata['resolve']['nodes'] if node['id'] == core['id'])['features'])
 assert features == ['svg_raster']
-install = f"cargo add fullbleed@={core['version']} --features svg_raster"
-assert install in guide and install in home, 'Documented Cargo install must match the compiled example.'
+# The downloadable project keeps its own Cargo.lock. Compile the shared
+# first-PDF snippet again with the version readers install from the guide.
+quickstart = re.search(r"^cargo add fullbleed@=(\d+\.\d+\.\d+) --features svg_raster$", guide, re.M)[1]
+assert re.findall(r"cargo add fullbleed@=(\d+\.\d+\.\d+) --features svg_raster", home) == [quickstart]
+with tempfile.TemporaryDirectory(prefix="invoice-demo-") as tmp:
+    project = Path(tmp)
+    run(["cargo", "init", "--vcs", "none", "--name", "invoice-demo", "--bin"], project)
+    run(["cargo", "add", f"fullbleed@={quickstart}", "--features", "svg_raster"], project)
+    (project / "src/main.rs").write_text(hello + "\n", encoding="utf-8")
+    run(["cargo", "run", "--locked", "--release", "--target-dir", str(EXAMPLES / "target")], project)
+    pdf = (project / "invoice.pdf").read_bytes()
+    assert pdf.startswith(b"%PDF-1.7")
+    (hello_dir / "quickstart.pdf").write_bytes(pdf)
 report = {
     "ok": True,
     "engine": core["version"],
@@ -60,6 +72,8 @@ report = {
     "rustc": run(["rustc", "--version"]).stdout.strip(),
     "platform": os.name,
     "hello_pdf_sha256": sha256(hello_dir / "invoice.pdf"),
+    "quickstart_engine": quickstart,
+    "quickstart_pdf_sha256": sha256(hello_dir / "quickstart.pdf"),
     "documented_hello_matches_source": True,
     "homepage_snippet_matches_compiled_source": True,
     "fixtures": [],

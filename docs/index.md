@@ -20,7 +20,7 @@ Python, Rust, Node.js, C#, and browser JavaScript. One print engine.
 </div>
 <figure markdown>
 [![Northstar Studio invoice with editorial typography, vermilion rules, and a forest-green total panel.](assets/showcase/invoice-1.png)](assets/showcase/invoice.pdf)
-<figcaption><a href="assets/showcase/invoice.pdf">Open the invoice</a> · <a href="getting-started/node/#try-the-invoice">Make it with npx</a> · <a href="guides/showcase-authoring/">Compare HTML and components</a> · <a href="examples/">Gallery</a></figcaption>
+<figcaption><a href="invoice-generator/">Make your own invoice</a> · <a href="assets/showcase/invoice.pdf">Sample PDF</a> · <a href="getting-started/node/#try-the-invoice">Make it with npx</a> · <a href="guides/showcase-authoring/">Compare HTML and components</a> · <a href="examples/">Gallery</a></figcaption>
 </figure>
 </div>
 
