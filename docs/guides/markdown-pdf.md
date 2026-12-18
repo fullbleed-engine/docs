@@ -1,6 +1,6 @@
 ---
-title: Markdown to PDF online or in Python with custom CSS and fonts
-description: Open a Markdown file, edit print CSS, add a font, and download a PDF in your browser. No upload or account. Export a Node.js project or run the Python example.
+title: Markdown to PDF online, with npx or in Python
+description: Convert a README to PDF with one npx command, use the browser editor or run Python. Choose a print theme, add CSS and include local images and fonts.
 ---
 
 # Markdown to PDF
@@ -10,6 +10,7 @@ design, check each printed page, and download the PDF. The browser fetches
 the editor, engine, and bundled fonts. Your document stays on your device.
 
 [Open the Markdown editor](https://fullbleed-engine.github.io/fullbleed-node/){ .md-button .md-button--primary }
+[Use npx](#print-a-readme-from-the-terminal){ .md-button }
 [Use Python](#convert-a-markdown-file-with-custom-css){ .md-button }
 
 Already writing in a repository? [Attach a PDF to each GitHub Actions run](#print-on-github-actions).
@@ -32,6 +33,70 @@ their text, and raw HTML appears literally.
 The editor supports up to 20 pages, 200 KiB of Markdown and 32 KiB of custom
 CSS. You can attach up to 12 pictures and 20 MiB of assets including the font.
 Save your work before leaving the tab.
+
+## Print a README from the terminal
+
+With Node.js 22 or newer, open a terminal beside your UTF-8 `README.md`.
+The first command makes `README.pdf`. The second makes a monochrome
+US Letter copy called `handout.pdf`.
+
+```sh
+npx fullbleed@0.12.0 markdown README.md
+npx fullbleed@0.12.0 markdown README.md --paper Letter --theme ink -o handout.pdf
+```
+
+For a sample, save [A field guide to dusk](https://github.com/fullbleed-engine/fullbleed-node/releases/download/v0.12.0/dusk.md) as `README.md`.
+Compare the three designs on A4, the default paper size.
+
+| Theme | Design | Example |
+| --- | --- | --- |
+| `field` (default) | Serif title and green rules | [Field notes PDF](https://github.com/fullbleed-engine/fullbleed-node/releases/download/v0.12.0/dusk-field.pdf) |
+| `studio` | Condensed headings and blue accents | [Studio PDF](https://github.com/fullbleed-engine/fullbleed-node/releases/download/v0.12.0/dusk-studio.pdf) |
+| `ink` | Monochrome type and rules | [Black ink PDF](https://github.com/fullbleed-engine/fullbleed-node/releases/download/v0.12.0/dusk-ink.pdf) |
+
+Add `--css print.css` to apply your styles after the theme or `--font Body.ttf`
+to change the body text. Use `-o` for a new filename or `--force` to replace
+an existing PDF. Rendering runs locally after npm downloads the package.
+
+### Include pictures
+
+For `![Orders by region](charts/orders.png)`, map the image name to a
+file on your computer. Run this from the directory containing `report.md`
+and the `exports` folder.
+
+```sh
+npx fullbleed@0.12.0 markdown report.md --asset charts/orders.png=exports/chart.png --strict-images
+```
+
+Use one `--asset` per PNG or JPEG. A document reference alone cannot open
+a file or download a picture. Missing images print as labels with a warning.
+Use `--strict-images` to stop before writing the PDF if any are missing.
+Links print their text and HTML appears literally.
+See [pipes, limits and print styles](https://github.com/fullbleed-engine/fullbleed-node/blob/v0.12.0/docs/cli.md#convert-markdown).
+
+### Convert Markdown in JavaScript
+
+For an existing Node.js app, run `npm install --save-exact fullbleed@0.12.0`.
+Save the following as `print.mjs` and run `node print.mjs` beside `README.md`.
+It writes `studio.pdf` and keeps an existing file intact.
+
+```javascript
+import { readFile, writeFile } from 'node:fs/promises';
+import { renderPdf } from 'fullbleed';
+import { prepareMarkdown } from 'fullbleed/markdown';
+
+const source = await readFile('README.md', 'utf8');
+const { document, skippedImages } = prepareMarkdown(source, { theme: 'studio' });
+if (skippedImages) throw new Error(`Missing images: ${skippedImages}`);
+
+const { pdf } = await renderPdf(document);
+await writeFile('studio.pdf', pdf, { flag: 'wx' });
+```
+
+Pass `css` as a string in the options alongside `theme`. For pictures,
+pass `images` as a map from Markdown filenames to PNG or JPEG bytes.
+The same `prepareMarkdown` helper also works with the
+[browser renderer](browser-pdf.md).
 
 ## Generate the next PDF in Node.js
 

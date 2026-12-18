@@ -116,7 +116,7 @@ Pick your application stack. Generate a PDF locally or download one from the bro
     With Node.js 22 or newer, generate the Northstar invoice and its editable project in one command.
 
     ```sh
-    npx fullbleed@0.11.0 demo
+    npx fullbleed@0.12.0 demo
     ```
 
     Open `fullbleed-demo/invoice.pdf`. [Edit the invoice or render your own HTML](getting-started/node.md#try-the-invoice).
@@ -273,9 +273,9 @@ Pick your application stack. Generate a PDF locally or download one from the bro
 
 - **Markdown to PDF**
 
-    Open a Markdown file, adjust the type and page size, then download a PDF or a runnable Node.js project.
+    Print a README with one terminal command or edit a Markdown file and preview the pages in your browser.
 
-    [Open the editor →](https://fullbleed-engine.github.io/fullbleed-node/) · [Python and Node.js guide](guides/markdown-pdf.md)
+    [Open the editor →](https://fullbleed-engine.github.io/fullbleed-node/) · [Print with npx](guides/markdown-pdf.md#print-a-readme-from-the-terminal) · [Python guide](guides/markdown-pdf.md#convert-a-markdown-file-with-custom-css)
 
 - **CSV to PDF**
 
