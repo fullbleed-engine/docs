@@ -1326,6 +1326,20 @@ jobs:
             !output/playground-fonts/**/node_modules/**
             !output/playground-fonts/npm-cache/**
           retention-days: 14
+      - name: Check invoice calculations, browser downloads and developer handoffs
+        run: |
+          node --test tools/test_invoice_generator.mjs
+          python -m venv output/invoice-env
+          output/invoice-env/bin/python -m pip install --only-binary=:all: fullbleed==2.5.53
+          python tools/check_invoice_generator.py --site site --out output/invoice-generator/chrome --python output/invoice-env/bin/python
+          python tools/check_invoice_generator.py --site site --out output/invoice-generator/firefox --browser firefox
+          python tools/check_invoice_generator.py --site site --out output/invoice-generator/webkit --browser webkit
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: invoice-generator-verification
+          path: output/invoice-generator/
+          retention-days: 14
       - name: Verify flowing invoices and replay saved projects
         run: |
           python tools/check_playground_invoice.py --site site --out output/playground-invoice/chrome
