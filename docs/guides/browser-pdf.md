@@ -175,6 +175,10 @@ cancellation, damaged assets, and recovery. Playwright WebKit is not branded
 Safari certification. This browser API covers ordinary PDFs and previews;
 PDF/A, PDF/UA, PDF/X, and VDP are not exposed here.
 
+If you own the worker and want a Rust module that needs no host imports,
+[generate a badge in bare WebAssembly](../getting-started/rust.md#make-a-pdf-in-bare-webassembly).
+That example builds the engine from a pinned source revision.
+
 For a server application, use the [Node.js API](../getting-started/node.md) or
 the [Next.js download starter](nextjs-pdf.md). For a quick experiment without
 installing a project, use the [HTML/CSS playground](../playground.md).
