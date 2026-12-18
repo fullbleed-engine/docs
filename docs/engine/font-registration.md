@@ -157,8 +157,9 @@ With just the regular face registered in the
 [two-line test](https://github.com/gastongouron/ironpress/blob/0d1e53b6d8174d0a5059a8696c24e62759381f6d/tests/parity/cases/fonts-advanced/fonts-advanced-font-synthesis-none.html),
 the line that disables synthesis printed exactly like `font-weight: 400`.
 On the line that allows synthetic bold, the [CSS comparison](../css-coverage.md)
-reports a difference in the published 2.5.53 wheel. The example passes
-in the development build.
+reports a difference in 2.5.53. The example passes in 2.5.54. See the
+[work order](../guides/python-components.md#print-a-work-order) to try a
+rotated, translucent stamp with a regular font file.
 
 ## Check the text in a saved PDF
 

@@ -1,58 +1,49 @@
 ---
 title: CSS support for HTML-to-PDF
-description: Check CSS support for PDF documents against 1,662 examples. Inspect the Fullbleed 2.5.53 PDFs, reference images, known differences and fixes tested in development.
+description: Check CSS support for PDF documents against 1,662 examples. Inspect the Fullbleed 2.5.54 PDFs, reference images and remaining differences.
 ---
 # CSS support for PDF documents
 
 Fullbleed lays out static HTML/CSS as paged documents. Use the tested examples
 below to evaluate the styling and page layout your invoices and reports need.
 
-For the **2.5.53 Python package**, start with the
-[published wheel and its 1,662 test cases](guides/css-corpus.md#published-wheel-comparison-2553).
-[Download the 38 open cases](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.53/fullbleed-2.5.53-css-review.zip)
-and open `review.html` to compare a feature such as grid pagination against
-its reference. The [online explorer](guides/css-explorer.md) shows 2.5.43
-and earlier releases.
+The [2.5.54 Linux wheel](guides/css-corpus.md#published-wheel-comparison-2554)
+passed 17 more cases than 2.5.53. That includes two examples with disputed
+references. All the cases that passed in 2.5.53 still pass. The overall
+comparison still fails.
 
-Compare the published wheel with the development source at
-[`52bfc96`](https://github.com/fullbleed-engine/fullbleed-official/commit/52bfc96260493f24c9b8f16f0891b6ea0b6ebdb4).
-
-| Verdict | [2.5.53](https://github.com/fullbleed-engine/fullbleed-official/actions/runs/49936607205) | [Source](https://github.com/fullbleed-engine/fullbleed-official/actions/runs/50331494643) |
+| Verdict | [2.5.53](https://github.com/fullbleed-engine/fullbleed-official/actions/runs/49936607205) | [2.5.54](https://github.com/fullbleed-engine/fullbleed-official/actions/runs/50374854554) |
 | --- | ---: | ---: |
-| Passed | 1,624 | 1,640 |
-| Failed | 20 | 4 |
-| Disputed | 18 | 18 |
+| Passed | 1,624 | 1,641 |
+| Failed | 20 | 5 |
+| Disputed | 18 | 16 |
 
-Both runs failed the overall comparison. The development build passes
-17 of the 20 cases that failed in 2.5.53, including
-[nested counters](https://github.com/fullbleed-engine/fullbleed-official/issues/54#issuecomment-7808933141),
-[generated labels, page margins and clipped content](https://github.com/fullbleed-engine/fullbleed-official/issues/54#issuecomment-7795130196).
-One running header changed from pass to fail. The same 18 references
-remain disputed.
+[Review the 21 open cases offline](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.54/fullbleed-2.5.54-css-review.zip){ .md-button .md-button--primary }
 
-**Checking bold text?** The development build now passes the two-line
-font test, both multi-page grid examples and the
-[transformed text example](https://github.com/gastongouron/ironpress/blob/0d1e53b6d8174d0a5059a8696c24e62759381f6d/tests/parity/cases/interactions/interactions-transforms-x-font-synthesis-matrix.html).
-The [PDF writer](https://github.com/fullbleed-engine/fullbleed-official/pull/190) can keep `ffi` in `office` searchable
-when synthetic bold text is rotated. It maps the single visible glyph
-to all three letters.
+Extract the ZIP and open `review.html`. Search for a CSS feature, compare
+two pages or highlight changed pixels. The [online explorer](guides/css-explorer.md)
+covers 2.5.43 and earlier releases.
 
-To try this on a document, [print a work order](guides/python-components.md#print-a-work-order)
-and copy the tilted label from the saved PDF. The example runs on 2.5.53.
-The comparison results above distinguish that release from development.
-See [how to check for synthetic bold](engine/font-registration.md#check-for-synthetic-bold)
-for a test with invoice headings.
+## What to check in a document
 
-**Checking text inside translucent labels?** The [development
-extractor](https://github.com/fullbleed-engine/fullbleed-official/pull/190) follows placed PDF forms, including
-nested opacity groups. It reads text in paint order. Separate runs can
-produce a line break between words, and a shadow drawn with another
-copy of the text can appear twice. When checking a label, normalize whitespace
-and inspect any unexpected duplicates in the saved PDF.
+**Can customers copy a tilted or translucent label?**
+[Print a work order](guides/python-components.md#print-a-work-order) and
+copy **Office copy** from the stamp. When a registered font has no bold
+face, the writer can map the single `ffi` glyph in `Office` to all three
+letters. Try changing `opacity` to `.55`. The stamp gets lighter, and the
+letters should stay in place. See [how to check for synthetic bold](engine/font-registration.md#check-for-synthetic-bold).
 
-```python
-text = " ".join(page["text"].split())
-```
+**Reading text from a saved PDF?** Fullbleed 2.5.54 follows placed PDF
+forms, including nested opacity groups. It reads text in paint order.
+Separate runs can produce a line break, and an offset shadow can contain a
+second copy of the text. Check unexpected duplicates before treating
+the result as separate items.
+
+**Printing a table or grid?** Test the rows around each page break.
+The [multi-page grid example](https://github.com/gastongouron/ironpress/blob/0d1e53b6d8174d0a5059a8696c24e62759381f6d/tests/parity/cases/grid/grid-display-contents-fragmentation-text-survival.html)
+now passes the pinned comparison, along with nested counters and
+generated table labels. The fixture names and the original verdicts are available
+in the [comparison summary](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.54/fullbleed-2.5.54-published-css-summary.json).
 
 **Does a shadow spill into the page margin?** In the
 [three-page example](https://github.com/fullbleed-engine/fullbleed-official/issues/54#issuecomment-7810949918),
@@ -67,7 +58,7 @@ The rule clips all overflow at the body edges. Check any content meant to
 extend into the margins. Clipping the card’s container instead would also
 cut off the shadow on the wider first page.
 
-The [development build](https://github.com/fullbleed-engine/fullbleed-official/issues/54#issuecomment-7817193642)
+[Fullbleed 2.5.54](https://github.com/fullbleed-engine/fullbleed-official/issues/54#issuecomment-7817193642)
 clips just the outer shadow at the page margin in this example. All three
 pages match the reference at 300 dpi without extra CSS. Shadows inside a
 local transform keep their previous behavior.
@@ -79,7 +70,7 @@ and the whole heading element on the right. The element spans the page.
 Both PDFs contain two copies of the heading, even when one covers the other.
 To print just the element, keep `@top-right { content: element(head, last) }`
 and remove the `@top-left` rule or set its `content` to `none`.
-With that change, text extraction returned one heading in both builds.
+With that change, text extraction returned one heading in the two source builds tested.
 The results above use the original example.
 
 Use the [method and historical comparisons](guides/css-corpus.md) to check
