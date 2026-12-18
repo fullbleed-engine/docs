@@ -67,6 +67,16 @@ def main():
             assert all(value in text for value in ['Maple & Finch', '$8,100.00', 'Discovery & direction'])
             records.append({'variant': variant, 'pdf_sha256': sha256((source / 'invoice.pdf').read_bytes()).hexdigest(), 'text_verified': True})
         guide = (ROOT / 'docs/guides/javascript-components.md').read_text(encoding='utf-8')
+        # The ZIP and the guide have distinct pins. Only switch the temporary
+        # consumer after checking both downloaded templates against their PDFs.
+        version, engine = re.search(
+            r'The snippets below use \*\*fullbleed (\d+\.\d+\.\d+)\*\*, wrapping engine \*\*(\d+\.\d+\.\d+)\*\*',
+            guide).groups()
+        assert f'install `fullbleed@{version}`' in guide
+        run('install-guide', [npm, 'install', '--no-save', '--ignore-scripts',
+                              '--no-audit', '--no-fund', 'fullbleed@' + version])
+        runtime = json.loads((project / 'node_modules/fullbleed/package.json').read_text(encoding='utf-8'))
+        assert runtime['version'] == version and runtime['fullbleed']['engineVersion'] == engine
         snippets = [('functions', re.findall(r'```javascript\n(.*?)```', guide, re.S)[0], 'mjs'),
                     ('tsx', re.findall(r'```tsx\n(.*?)```', guide, re.S)[0], 'tsx')]
         for name, code, extension in snippets:
@@ -163,6 +173,7 @@ await writeFile('verification.json', JSON.stringify({
         embedded_export_report['guide_source_sha256'] = sha256(export_code.encode()).hexdigest()
         embedded_export_report['independent_text_verified'] = True
     report = {'ok': True, 'package': manifest['package'], 'engine': manifest['engine'],
+              'guide_package': 'fullbleed@' + version, 'guide_engine': engine,
               'zip_sha256': manifest['zip_sha256'], 'published_pdf_png_equal': True,
               'records': records, 'class_styling': style_report,
               'html_export': embedded_export_report}

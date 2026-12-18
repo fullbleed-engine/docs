@@ -8,7 +8,7 @@ poll its status and download the private PDF. The included invoice is fictional.
 
 Requirements: PHP 8.4+ with PDO SQLite, mbstring and Laravel's standard extensions,
 Composer 2, and Python 3.10+ on a platform with a Fullbleed wheel. The lockfile
-pins Laravel 13.35.0; the Python requirement pins Fullbleed 2.5.21.
+pins Laravel 13.48.0. The Python requirement pins Fullbleed 2.5.21.
 
 PHP 8.4 is the minimum because this Laravel version only applies SQLite's
 immediate transaction mode on PHP 8.4 and later. Setup rejects older PHP before

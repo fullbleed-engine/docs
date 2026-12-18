@@ -2,7 +2,7 @@
   "schema": "fullbleed.laravel-starter.v1",
   "prefix": "fullbleed-laravel-starter/",
   "engine": "2.5.21",
-  "laravel": "v13.35.0",
+  "laravel": "v13.48.0",
   "php": "^8.4",
   "files": [
     {
@@ -23,7 +23,7 @@
     {
       "path": "README.md",
       "bytes": 5975,
-      "sha256": "e7f88dbfa6d2aea585daa1af959e87d109203608215e14f5cfa1480f8487ffab"
+      "sha256": "b0868a5fa18cd7825798a80367c228fba0e86b7af3b0aeb5b462d4ccebf8a306"
     },
     {
       "path": "app/Http/Controllers/DocumentController.php",
@@ -82,8 +82,8 @@
     },
     {
       "path": "composer.lock",
-      "bytes": 220872,
-      "sha256": "b74e1b1c95a2b60e8a99f261fd0b5aac5d765ddfc10cd3cad03a4057df1fa5f7"
+      "bytes": 223942,
+      "sha256": "ebdbaae318846524602ebe3f15f029958afc68583a99b6aa2e8b0e8ddc12182f"
     },
     {
       "path": "config/app.php",
@@ -221,6 +221,6 @@
       "sha256": "240a3e0d37d2e86b614063f5347eb02d4f99ca6c254de6b82871ff8d95532a7d"
     }
   ],
-  "zip_bytes": 81272,
-  "zip_sha256": "9501e7c76fd7fdd1b03fac0cded753ce1caca1ec5af16fa5a759483a18cca35a"
+  "zip_bytes": 81559,
+  "zip_sha256": "90d5191117d633902486d819f21fc0fabbfca84e4deb43b541fb013c4920eaba"
 }
