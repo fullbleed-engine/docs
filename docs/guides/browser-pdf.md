@@ -1,13 +1,66 @@
 ---
 title: Generate PDFs in the browser with JavaScript
-description: Generate PDFs with browser JavaScript. Edit the complete Vite project online or download it, customize HTML/CSS templates, and preview and download PDFs locally.
+description: Add a PDF download button to an HTML page with one JavaScript file. Try a receipt with a print stylesheet, or use the browser SDK for previews and downloads.
 ---
 
 # Generate PDFs in the browser
 
-Render an invoice or report in your web application with `fullbleed/browser`.
-The engine runs in a Web Worker and returns PDF bytes and optional PNG previews.
-Your application can download the result without a PDF server or service account.
+Give a receipt, invoice or report a downloadable PDF. Fullbleed lays out
+HTML and print CSS in a Web Worker on the visitor's device. Choose the
+single script below for a plain page or [use the browser SDK](#add-the-browser-sdk-to-an-existing-app)
+to manage the worker assets yourself.
+
+## Add a PDF download button to an HTML page
+
+[Try the editable receipt](https://fullbleed-engine.github.io/fullbleed-node/button/){ .md-button .md-button--primary }
+[Download the example ZIP](https://fullbleed-engine.github.io/fullbleed-node/button/fullbleed-button.zip){ .md-button }
+
+Set the journal quantity to four and choose **Download PDF**. Look for
+**$86.00** in the A5 receipt. Try selecting the item names in your PDF reader.
+
+Extract the ZIP. Open `minimal.html` for a small example or `index.html`
+for the complete receipt. Copy `fullbleed.js` next to your own page and
+give the content a unique ID. The button reads the article when clicked.
+
+```html
+<article id="order">
+  <h1>Order 1042</h1>
+  <p>Field journal · $18.00</p>
+  <p data-fullbleed-skip>Internal note</p>
+</article>
+<style id="paper" media="print">
+  @page { size: A5; margin: 14mm; }
+  h1 { font: 28pt "DM Serif Display"; color: #183933; }
+</style>
+<button type="button" data-fullbleed="order"
+        data-fullbleed-style="paper" data-fullbleed-file="receipt.pdf">
+  Download PDF
+</button>
+<script defer src="./fullbleed.js"></script>
+```
+
+`data-fullbleed="order"` selects the article. `data-fullbleed-style="paper"`
+adds the CSS from that style element. The `media="print"` attribute keeps
+the PDF design off the screen. Inline styles travel with the markup.
+Other page styles and form controls are omitted.
+
+**Text hidden by screen CSS can still print.** Use `data-fullbleed-skip`
+to leave a section out, or target a separate `<template>` containing only
+the printable content. For a logo, use inline SVG or an embedded image.
+The renderer does not fetch image URLs.
+
+The self-hosted script includes the engine, fonts and notices in about
+9.6 MB before compression. Serve it over HTTPS or localhost. A click
+allows up to 40 pages and 30 seconds. Review the
+[hosting and JavaScript API guide](https://github.com/fullbleed-engine/fullbleed-node/tree/main/examples/button)
+for Blob worker permissions, previews and cancellation.
+[Check the script version and hashes](https://fullbleed-engine.github.io/fullbleed-node/button/checksums.json)
+before deploying your copy.
+
+## Try the browser starter
+
+The `fullbleed/browser` package entry returns PDF bytes and optional
+PNG previews. Use the Vite starter to try it with your own templates.
 
 [Open the live starter](../assets/browser-demo/index.html){ .md-button .md-button--primary }
 [Edit source online](../assets/browser-starter/edit-online.html){ .md-button }
