@@ -1,5 +1,5 @@
 ---
-title: Check PDF changes in GitHub Actions with Python
+title: Check PDF changes in GitHub Actions or Python
 description: Compare generated PDFs with a reviewed baseline in CI. Download a styled invoice project with pinned fonts, a GitHub Actions workflow, and previews retained on failure.
 ---
 
@@ -9,8 +9,38 @@ Keep a reviewed PDF alongside your template, then check each new render against
 it. A change to the inputs or PDF bytes fails the check and leaves the current
 PDF and page previews available for review.
 
-If you just need a PDF for reviewers, [add a PDF step to GitHub Actions](markdown-pdf.md#print-on-github-actions).
-That workflow attaches a new PDF to the run without requiring a baseline.
+## Check the PDF bytes
+
+If you already have a Markdown or HTML file in GitHub, you can check just
+the PDF bytes. [Set up the workflow](markdown-pdf.md#print-on-github-actions)
+and open its PDF before copying the SHA-256 from the job summary.
+
+For a working example, extract [the field guide project](https://github.com/fullbleed-engine/pdf-action/releases/download/v1.0.0/examples.zip)
+into a new repository. Keep `README.md` unchanged and replace the Fullbleed step
+in `.github/workflows/print.yml` with this one.
+
+```yaml
+      - uses: fullbleed-engine/pdf-action@fb9f255d3832976bbeef1b5c62e3cc4f364f4659 # v1.0.0
+        with:
+          preview: true
+          expected-sha256: '6cfb71c698774b413697cadcee2cb7b7a0b431c2958ce8ff4a8a95c99928c02a'
+```
+
+1. Run **Print README**. This digest belongs to the [field guide](https://github.com/fullbleed-engine/pdf-action/releases/download/v1.0.0/guide.pdf).
+   It matched on [Linux, macOS and Windows](https://github.com/fullbleed-engine/pdf-action/actions/runs/50550683190).
+2. Change `Beacon Hill` in `README.md`, then run the workflow again.
+   A mismatch fails the step after uploading the new PDF and page preview.
+3. Download **document** under **Artifacts** and inspect the changes.
+   If they are intentional, update the expected digest in the workflow.
+
+A digest can change when metadata changes. It cannot tell you which pages
+look different. When changing engines or templates, inspect the pages
+before approving new bytes.
+
+## Check the inputs and PDF with Python
+
+Use the Python starter below when you also want to detect changed inputs
+that happen to produce identical PDF bytes.
 
 This starter uses the Northstar invoice from the [playground](../playground.md),
 with local fonts and **Fullbleed 2.5.3**. The business and invoice data are fictional.

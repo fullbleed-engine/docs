@@ -190,13 +190,19 @@ use the same Markdown converter with `markdown-it` 15.1.0 and Fullbleed Node
 
 ## Print on GitHub Actions
 
-Give reviewers a PDF each time a pull request updates your project. Add
-`.github/workflows/print.yml` and replace `guide.md` with your file's path.
-For a first run, save the [sample field notes](https://raw.githubusercontent.com/fullbleed-engine/fullbleed-node/e9e53c72bda87838175566a3fcf2ba62bce87dc0/pdf/examples/notes.md)
-as `guide.md` in the repository root.
+Give reviewers a PDF of your README with every pull request. The
+[Fullbleed PDF Action](https://github.com/fullbleed-engine/pdf-action/tree/v1.0.0) also prints HTML reports.
+It installs its own packages in a temporary folder on the runner.
+
+[Download print.yml](https://github.com/fullbleed-engine/pdf-action/releases/download/v1.0.0/print.yml){ .md-button .md-button--primary }
+[Try the example project](https://github.com/fullbleed-engine/pdf-action/releases/download/v1.0.0/examples.zip){ .md-button }
+
+Save the workflow as `.github/workflows/print.yml` and commit it to the default branch.
+To try the example project, extract the ZIP into a new repository. It includes
+the workflow and a field guide named `README.md`. Include the hidden `.github` folder.
 
 ```yaml
-name: Print the guide
+name: Print README
 on: [workflow_dispatch, pull_request]
 permissions:
   contents: read
@@ -207,24 +213,40 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: fullbleed-engine/fullbleed-node/pdf@e9e53c72bda87838175566a3fcf2ba62bce87dc0
-        id: print
-        with:
-          source: guide.md
-          output: build/guide.pdf
-          artifact: guide
+      - uses: fullbleed-engine/pdf-action@fb9f255d3832976bbeef1b5c62e3cc4f364f4659 # v1.0.0
 ```
 
-Open **Actions → Print the guide**, select the run and download **guide**
-under **Artifacts**. The ZIP contains `guide.pdf`. Anyone with access to
-the run's artifacts can download it. Set `artifact: ''` to keep the PDF
-in the workspace without uploading it.
+Open **Actions → Print README → Run workflow**. Select the run and download
+**document** under **Artifacts**. The ZIP contains `document.pdf`. Anyone
+with access to the artifact can read it. Set `artifact: ''` to skip the upload.
 
-Try `theme: studio`, `paper: Letter` or `css: print.css` under `with`.
-The action installs its own dependencies in a temporary folder. It also
-accepts HTML, including the [Northstar invoice example](https://github.com/fullbleed-engine/fullbleed-node/blob/main/docs/github-actions.md#print-an-existing-html-design).
-See [all inputs and outputs](https://github.com/fullbleed-engine/fullbleed-node/blob/main/docs/github-actions.md#choose-the-layout-and-assets)
-for local images, fonts, page limits and the PDF hash.
+### Add a preview or print HTML
+
+[![Field guide with a trail table, highlighted note and numbered checklist.](https://github.com/fullbleed-engine/pdf-action/releases/download/v1.0.0/guide.png){ width="228" }](https://github.com/fullbleed-engine/pdf-action/releases/download/v1.0.0/guide.pdf)
+[![Northstar Studio invoice for three design services.](https://github.com/fullbleed-engine/pdf-action/releases/download/v1.0.0/invoice.png){ width="228" }](https://github.com/fullbleed-engine/pdf-action/releases/download/v1.0.0/invoice.pdf)
+
+Open either PDF above. To include a PNG of every page, add `preview: true`
+under `with`. For Markdown, `strict-images: true` fails the step when a
+picture would print as a label.
+
+The example ZIP also includes `invoice.html` and `invoice.css`. To print
+the invoice, replace the Fullbleed step with this one.
+
+```yaml
+      - uses: fullbleed-engine/pdf-action@fb9f255d3832976bbeef1b5c62e3cc4f364f4659 # v1.0.0
+        with:
+          source: invoice.html
+          css: invoice.css
+          artifact: northstar
+          output: build/northstar.pdf
+          preview: true
+          max-pages: 1
+```
+
+Open **northstar** to find `northstar.pdf` and `northstar-pages/page-0001.png`.
+A second page fails this step. Markdown prints raw HTML as text, so choose
+an HTML source directly for templates. See [inputs and outputs](https://github.com/fullbleed-engine/pdf-action/tree/v1.0.0#configure-the-step)
+for image and font paths, or [check a reviewed PDF](pdf-regression-ci.md#check-the-pdf-bytes).
 
 ## Convert a Markdown file with custom CSS
 
