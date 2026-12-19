@@ -15,6 +15,9 @@ Have a Markdown file? [Open a public GitHub file](../guides/markdown-pdf.md#prin
 in one command, [convert it in JavaScript](../guides/markdown-pdf.md#convert-markdown-in-javascript)
 or [preview the PDF in VS Code](../guides/markdown-pdf.md#convert-markdown-to-pdf-in-vs-code).
 
+For pull requests, [download a GitHub Actions workflow](../guides/markdown-pdf.md#print-on-github-actions)
+that prints your README or an HTML invoice and attaches the PDF for review.
+
 ## Try the invoice
 
 ```sh
