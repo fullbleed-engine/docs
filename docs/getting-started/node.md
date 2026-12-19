@@ -164,7 +164,8 @@ TypeScript declarations are included for both module styles.
     [JavaScript components and JSX](../guides/javascript-components.md) for
     reusable functions, tables, layouts and the HTML export options.
 
-For rendering inside a web page, [use the browser entry and starter](../guides/browser-pdf.md).
+For a plain HTML page, [add a PDF download button with one script](../guides/browser-pdf.md#add-a-pdf-download-button-to-an-html-page).
+For a bundled web app, [use the browser entry and starter](../guides/browser-pdf.md#try-the-browser-starter).
 For Cloudflare Workers, [use the Workers adapter and invoice endpoint](../guides/cloudflare-pdf.md)
 introduced in package 0.8.0 and included in 0.12.1.
 

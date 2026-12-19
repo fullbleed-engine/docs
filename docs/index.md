@@ -38,6 +38,10 @@ Pick your application stack. Generate a PDF locally or download one from the bro
 
 === "Browser"
 
+    **Adding a download to a plain HTML page?**
+    [Try the editable receipt](https://fullbleed-engine.github.io/fullbleed-node/button/)
+    or [add a PDF button with one script](guides/browser-pdf.md#add-a-pdf-download-button-to-an-html-page).
+
     Render an invoice or report in a Web Worker with `fullbleed/browser`. Edit its
     HTML/CSS, generate a preview, and download the PDF. The app loads the engine
     and fonts from its static host and renders the document in your browser.
