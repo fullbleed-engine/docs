@@ -4,8 +4,9 @@ description: Generate PDF invoices from JSON or CSV in Python with Fullbleed. Do
 # Generate PDF invoices from Python data
 
 Enter line items and tax in the [free invoice generator](../invoice-generator.md).
-Download the PDF or choose **Save JSON** to reuse your data in the
-[Python invoice starter](../invoice-generator.md#use-the-same-data-in-python).
+Choose [Download Python project](../invoice-generator.md#run-the-same-template-in-python)
+to keep the A4 template, fonts, and data. Edit the HTML and CSS or call
+`render_pdf(data)` from your own application.
 
 [Make an invoice](../invoice-generator.md){ .md-button .md-button--primary }
 [Download the Python web starter](../assets/python-web/project.zip){ .md-button }

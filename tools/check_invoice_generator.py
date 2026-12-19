@@ -30,6 +30,93 @@ class Handler(SimpleHTTPRequestHandler):
             pass  # superseded worker
 
 
+def python_project(out, archive_name, expected):
+    """Check every file in the download against the source tree before executing it."""
+    assets = Path(__file__).resolve().parents[1] / 'docs/assets/invoice-generator'
+    prefix = 'fullbleed-invoice-python/'
+    files = {name: assets / 'python' / name for name in ('render.py', 'requirements.txt', 'README.txt')}
+    files['invoice.css'] = assets / 'invoice.css'
+    files['LICENSE.txt'] = assets / '../playground/project/LICENSE.txt'
+    for name in ('Inter-Variable.ttf', 'DMSerifDisplay-Regular.ttf', 'DMSerifDisplay-Italic.ttf',
+                 'BebasNeue-Regular.ttf', 'Inter-OFL.txt', 'DMSerifDisplay-OFL.txt', 'BebasNeue-OFL.txt'):
+        files['fonts/' + name] = assets / '../playground/fonts' / name
+    templates = {'invoice.html', 'item.html', 'payment.html'}
+    with ZipFile(out / archive_name) as archive:
+        names = set(files) | templates | {'data.json', '.gitignore'}
+        assert sorted(archive.namelist()) == sorted(prefix + name for name in names)
+        for name, path in files.items():
+            actual = archive.read(prefix + name)
+            source = path.read_bytes()
+            if name.endswith('.ttf'):
+                assert actual == source
+            else:
+                assert actual.replace(b'\r\n', b'\n') == source.replace(b'\r\n', b'\n'), name
+        assert archive.read(prefix + '.gitignore') == b'.venv/\n__pycache__/\n*.pdf\noutput/\ndata.json\n'
+        assert json.loads(archive.read(prefix + 'data.json')) == expected
+        for name in templates:
+            assert b'LocalCanary' not in archive.read(prefix + name)
+
+
+def replay_python(args, out):
+    with tempfile.TemporaryDirectory() as tmp:
+        project = Path(tmp) / 'fullbleed-invoice-python'
+        with ZipFile(out / 'fullbleed-invoice-python.zip') as archive:
+            archive.extractall(tmp)
+        data = project / 'data.json'
+        obj = json.loads(data.read_bytes())
+        assert data.read_bytes() == (out / 'data.json').read_bytes()
+        with ZipFile(out / 'many-python.zip') as archive:
+            many = archive.read(project.name + '/data.json')
+
+        def render(browser_pdf):
+            subprocess.run([args.python, '-I', 'render.py'], cwd=project, check=True)
+            output = project / 'output'
+            pdf = output / 'invoice.pdf'
+
+            def text(path):
+                return [''.join(p.extract_text().split()) for p in PdfReader(path).pages]
+
+            pages = text(pdf)
+            assert pages == text(out / browser_pdf)
+            previews = list(output.glob('invoice-*.png'))
+            assert len(previews) == len(pages)
+            for i in range(1, 1 + len(pages)):
+                assert (output / f'invoice-{i}.png').read_bytes().startswith(b'\x89PNG\r\n\x1a\n')
+            shutil.copyfile(pdf, out / ('export-' + browser_pdf))
+
+        # A shorter second invoice must not leave extra previews from the first.
+        data.write_bytes(many)
+        render('many.pdf')
+        data.write_bytes((out / 'data.json').read_bytes())
+        render('invoice.pdf')
+        obj['items'][0]['unit_price'] = '2.00'
+        obj['payment_note'] = ''
+        obj['customer_name'] = "$items & <em>Studio</em>"
+        data.write_text(json.dumps(obj), encoding='utf8')
+        subprocess.run([args.python, '-B', '-c', """
+import json
+from pathlib import Path
+from render import invoice_html, render_pdf
+data = json.loads(Path('data.json').read_bytes())
+html = invoice_html(data)
+assert '$items &amp; &lt;em&gt;Studio&lt;/em&gt;' in html
+assert '2.32' in html and 'class="note-title"' not in html
+data['payment_note'] = 'Pay $5 & $10'
+assert '<p class="note-title">Payment</p>' in invoice_html(data)
+assert '<p class="note">Pay $5 &amp; $10</p>' in invoice_html(data)
+data['payment_note'] = ''
+for invalid in [dict(data, total='0'), dict(data, tax_rate='1.1'), dict(data, items=[]),
+                dict(data, due_date='2026-02-30'), dict(data, currency='USD<script>')]:
+    try:
+        invoice_html(invalid)
+    except ValueError:
+        continue
+    raise AssertionError('invalid invoice accepted')
+Path('api.pdf').write_bytes(render_pdf(data))
+"""], cwd=project, check=True)
+        assert '2.32' in PdfReader(project / 'api.pdf').pages[0].extract_text()
+
+
 def replay(args, out, pdf, png):
     assets = Path(__file__).resolve().parents[1] / 'docs/assets/invoice-generator'
     with tempfile.TemporaryDirectory() as tmp:
@@ -76,12 +163,13 @@ def exercise(page, origin, out):
     page.on('dialog', lambda dialog: dialog.accept())
     locator = page.locator
 
-    def download(button, name):
+    def download(button, name, save_as=None):
         with page.expect_download(timeout=60000) as info:
             locator(button).click()
         assert info.value.suggested_filename == name
-        info.value.save_as(out / name)
-        return (out / name).read_bytes()
+        path = out / (save_as or name)
+        info.value.save_as(path)
+        return path.read_bytes()
 
     def ready():
         expect(locator('#download')).to_be_enabled(timeout=70000)
@@ -129,6 +217,8 @@ def exercise(page, origin, out):
     data = download('#save-data', 'data.json')
     assert json.loads(data)['tax_rate'] == '0.075'
     download('#node-project', 'fullbleed-invoice.zip')
+    download('#python-project', 'fullbleed-invoice-python.zip')
+    python_project(out, 'fullbleed-invoice-python.zip', json.loads(data))
     load(b'{"company_name": "Only a name"}')
     expect(locator('#import-message')).to_contain_text('Invoice unchanged')
     expect(locator('#total')).to_have_text('EUR 1.25')
@@ -140,9 +230,11 @@ def exercise(page, origin, out):
     expect(locator('#download')).to_be_disabled()
     expect(locator('#page-image')).to_be_hidden()
     expect(locator('#save-data')).to_be_enabled()
+    expect(locator('#python-project')).to_be_disabled()
     locator('[name=percent]').fill('101')
     expect(locator('#save-data')).to_be_disabled()
     expect(locator('#node-project')).to_be_disabled()
+    expect(locator('#python-project')).to_be_disabled()
     locator('#clear-invoice').click()
     expect(locator('[name=customer_name]')).to_have_value('')
     expect(locator('#download')).to_be_disabled()
@@ -166,6 +258,8 @@ def exercise(page, origin, out):
     with page.expect_download() as info:
         locator('#download').click()
     info.value.save_as(out / 'many.pdf')
+    download('#python-project', 'fullbleed-invoice-python.zip', 'many-python.zip')
+    python_project(out, 'many-python.zip', many)
     reader = PdfReader(out / 'many.pdf')
     assert len(reader.pages) > 1
     full = '\n'.join(p.extract_text() for p in reader.pages)
@@ -209,6 +303,7 @@ def main():
             server.server_close()
     if args.browser == 'chrome':
         replay(args, out, pdf, png)
+        replay_python(args, out)
     record = dict(browser=args.browser, replay=args.browser == 'chrome', pages=pages,
                   pdf=sha256(pdf).hexdigest(), preview=sha256(png).hexdigest())
     (out / 'verification.json').write_text(json.dumps(record, indent=2), encoding='utf8')

@@ -205,15 +205,17 @@ def browser_check(workflow_id):
         browser = playwright.chromium.launch(headless=True)
         context = browser.new_context(viewport={'width': 1500, 'height': 1050})
         page = context.new_page()
-        page.goto(BASE, wait_until='networkidle')
         try:
+            # Check readiness at the form and workflow nodes. Background
+            # requests can continue while the editor is usable.
+            page.goto(BASE, wait_until='domcontentloaded')
             page.get_by_label(re.compile(r'^Email\s*\*?$', re.I)).fill('synthetic@example.invalid')
             page.get_by_label(re.compile(r'^First name\s*\*?$', re.I)).fill('Synthetic')
             page.get_by_label(re.compile(r'^Last name\s*\*?$', re.I)).fill('Verification')
             page.get_by_label(re.compile(r'^Password\s*\*?$', re.I)).fill('Local-Only-Pdf-Check-42!')
             page.get_by_role('button', name=re.compile(r'^Next$|^Create account$|^Set up$', re.I)).click()
             page.wait_for_url(lambda url: '/setup' not in url and '/signin' not in url, timeout=30000)
-            page.goto(BASE + '/workflow/' + workflow_id, wait_until='networkidle')
+            page.goto(BASE + '/workflow/' + workflow_id, wait_until='domcontentloaded')
             page.get_by_text('Render PDF', exact=True).first.wait_for(state='visible', timeout=30000)
             page.get_by_text('Return PDF', exact=True).first.wait_for(state='visible')
             page.get_by_text('Return validation error', exact=True).first.wait_for(state='visible')
