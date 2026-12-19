@@ -37,7 +37,7 @@ Display, HTML, CSS and two render scripts. Fullbleed supplies Inter.
 | Runtime | Run after installation | Output |
 | --- | --- | --- |
 | Python 3.10+ with Fullbleed 2.5.53 | `python render.py` | `sheet-python.pdf` |
-| Node.js 22+ with fullbleed 0.9.6 | `npm run render` | `sheet-node.pdf` |
+| Node.js 22+ with fullbleed 0.12.1 | `npm run render` | `sheet-node.pdf` |
 
 For a weekly progress report, replace the JPEGs in `assets/` with new
 photos of the same names and aspect ratios. Update the captions in

@@ -1,15 +1,16 @@
 ---
-title: Markdown to PDF in VS Code, online, with npx or in Python
-description: Preview Markdown as PDF in VS Code or the browser. Print a README with npx or Python. Choose A4 or Letter, add custom CSS and include images and fonts.
+title: Markdown to PDF from GitHub, VS Code, npx or Python
+description: Print a GitHub README or one section as a PDF. Add a print badge to your project, preview a local Markdown file in VS Code or use npx and Python.
 ---
 
 # Markdown to PDF
 
-Open a `.md` file or paste release notes, a brief, or a project guide. Pick a
-design, check each printed page, and download the PDF. The browser fetches
-the editor, engine, and bundled fonts. Your document stays on your device.
+Open a local Markdown file, paste your notes or choose a public GitHub file.
+Pick a design, check each page and download the PDF. The editor runs in your
+browser and keeps your edits on your device.
 
 [Open the Markdown editor](https://fullbleed-engine.github.io/fullbleed-node/){ .md-button .md-button--primary }
+[Print from GitHub](#print-a-github-readme-as-a-pdf){ .md-button }
 [Use VS Code](#convert-markdown-to-pdf-in-vs-code){ .md-button }
 [Use npx](#print-a-readme-from-the-terminal){ .md-button }
 [Use Python](#convert-a-markdown-file-with-custom-css){ .md-button }
@@ -34,6 +35,38 @@ their text, and raw HTML appears literally.
 The editor supports up to 20 pages, 200 KiB of Markdown and 32 KiB of custom
 CSS. You can attach up to 12 pictures and 20 MiB of assets including the font.
 Save your work before leaving the tab.
+
+## Print a GitHub README as a PDF
+
+Give readers a printable copy of your setup instructions or release notes.
+Try the sample, then choose **Open file** to load the Markdown from GitHub.
+
+[Try the field notes](https://fullbleed-engine.github.io/fullbleed-node/#github=fullbleed-engine/fullbleed-node/blob/main/pdf/examples/notes.md&theme=studio&paper=Letter){ .md-button .md-button--primary }
+[View the Markdown](https://github.com/fullbleed-engine/fullbleed-node/blob/main/pdf/examples/notes.md)
+
+1. In the editor, choose **From GitHub**. Enter `owner/repo` for a top-level
+   `README.md` on the default branch. For another name or folder, paste the
+   GitHub file URL. The filename is case-sensitive.
+2. Select **Open file**. The editor requests that public `.md` or `.markdown`
+   file from `raw.githubusercontent.com`. For private files, use **Open .md**
+   with a local copy.
+3. Choose a paper size and design. For a long README, use **Print** to pick
+   one heading and its subsections. Check the preview and choose **Download PDF**.
+
+### Add a print badge to your README
+
+Select **Copy README badge** and paste the Markdown into your project. For a
+plain link, use **Copy print link**. Readers see the file name and choose
+whether to load it. No build step or GitHub account is required to read it.
+
+The link records the source, paper, design and optional section. A branch
+follows updates, so renaming a heading can break a section link. To print a
+specific revision, start with a GitHub file URL that includes the commit hash.
+
+Your local edits, custom CSS and attachments stay out of the link. To share
+those changes, send the PDF or [export the project](#generate-the-next-pdf-in-nodejs).
+Section exports contain only the selected text. Reference definitions outside
+the section are omitted. The picker lists up to 500 headings.
 
 ## Convert Markdown to PDF in VS Code
 
@@ -78,18 +111,18 @@ The first command makes `README.pdf`. The second makes a monochrome
 US Letter copy called `handout.pdf`.
 
 ```sh
-npx fullbleed@0.12.0 markdown README.md
-npx fullbleed@0.12.0 markdown README.md --paper Letter --theme ink -o handout.pdf
+npx fullbleed@0.12.1 markdown README.md
+npx fullbleed@0.12.1 markdown README.md --paper Letter --theme ink -o handout.pdf
 ```
 
-For a sample, save [A field guide to dusk](https://github.com/fullbleed-engine/fullbleed-node/releases/download/v0.12.0/dusk.md) as `README.md`.
+For a sample, save [A field guide to dusk](https://github.com/fullbleed-engine/fullbleed-node/releases/download/v0.12.1/dusk.md) as `README.md`.
 Compare the three designs on A4, the default paper size.
 
 | Theme | Design | Example |
 | --- | --- | --- |
-| `field` (default) | Serif title and green rules | [Field notes PDF](https://github.com/fullbleed-engine/fullbleed-node/releases/download/v0.12.0/dusk-field.pdf) |
-| `studio` | Condensed headings and blue accents | [Studio PDF](https://github.com/fullbleed-engine/fullbleed-node/releases/download/v0.12.0/dusk-studio.pdf) |
-| `ink` | Monochrome type and rules | [Black ink PDF](https://github.com/fullbleed-engine/fullbleed-node/releases/download/v0.12.0/dusk-ink.pdf) |
+| `field` (default) | Serif title and green rules | [Field notes PDF](https://github.com/fullbleed-engine/fullbleed-node/releases/download/v0.12.1/dusk-field.pdf) |
+| `studio` | Condensed headings and blue accents | [Studio PDF](https://github.com/fullbleed-engine/fullbleed-node/releases/download/v0.12.1/dusk-studio.pdf) |
+| `ink` | Monochrome type and rules | [Black ink PDF](https://github.com/fullbleed-engine/fullbleed-node/releases/download/v0.12.1/dusk-ink.pdf) |
 
 Add `--css print.css` to apply your styles after the theme or `--font Body.ttf`
 to change the body text. Use `-o` for a new filename or `--force` to replace
@@ -102,18 +135,18 @@ file on your computer. Run this from the directory containing `report.md`
 and the `exports` folder.
 
 ```sh
-npx fullbleed@0.12.0 markdown report.md --asset charts/orders.png=exports/chart.png --strict-images
+npx fullbleed@0.12.1 markdown report.md --asset charts/orders.png=exports/chart.png --strict-images
 ```
 
 Use one `--asset` per PNG or JPEG. A document reference alone cannot open
 a file or download a picture. Missing images print as labels with a warning.
 Use `--strict-images` to stop before writing the PDF if any are missing.
 Links print their text and HTML appears literally.
-See [pipes, limits and print styles](https://github.com/fullbleed-engine/fullbleed-node/blob/v0.12.0/docs/cli.md#convert-markdown).
+See [pipes, limits and print styles](https://github.com/fullbleed-engine/fullbleed-node/blob/v0.12.1/docs/cli.md#convert-markdown).
 
 ### Convert Markdown in JavaScript
 
-For an existing Node.js app, run `npm install --save-exact fullbleed@0.12.0`.
+For an existing Node.js app, run `npm install --save-exact fullbleed@0.12.1`.
 Save the following as `print.mjs` and run `node print.mjs` beside `README.md`.
 It writes `studio.pdf` and keeps an existing file intact.
 
@@ -152,7 +185,7 @@ Check their licenses before sharing the project.
 
 The [editor and exported script](https://github.com/fullbleed-engine/fullbleed-node/tree/main/examples/markdown)
 use the same Markdown converter with `markdown-it` 15.1.0 and Fullbleed Node
-0.9.6 (engine 2.5.51). For an existing application, see the
+0.12.1 (engine 2.5.51). For an existing application, see the
 [Node.js guide](../getting-started/node.md).
 
 ## Print on GitHub Actions
