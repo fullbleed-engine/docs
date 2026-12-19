@@ -18,6 +18,23 @@ python -m http.server 8000 --directory site
 
 Changes to `main` build, check internal links and metadata, then deploy through `.github/workflows/docs.yml`. Pull requests run the same build checks without deployment.
 
+The [thermal receipt generator](docs/receipt-generator.md) passes its print
+width to the playground worker. Its optional adapter reads normal-flow box
+positions from the pinned crate before writing one fitted PDF and PNG.
+When updating the engine, check the event format in `playground/engine/src/receipt.rs`
+against the Python trace in `docs/assets/receipt-generator/python/paper.py`.
+The normal playground never sends a receipt width. When changing the starter,
+run `python tools/build_receipt_starter.py` and render the extracted project
+to update `docs/assets/receipt-generator/sample.pdf`. The checks compare the
+archive members with the source files and replay both Python downloads.
+
+After building the site, use the browser requirements and a separate Python
+environment with `docs/assets/receipt-generator/python/requirements.txt`.
+Run `node --test tools/test_receipt.mjs` and
+`python tools/check_receipt_generator.py --site site --out output/receipt-chrome --python PATH_TO_RECEIPT_PYTHON`.
+Repeat with `--browser firefox` and `--browser webkit` and fresh output directories.
+The Chrome run executes the exact downloaded project on synthetic data.
+
 The CSS evidence browser uses `docs/assets/css-corpus/published.json` to pin an
 existing release archive by SHA-256. `prepare_css_corpus_site.py` verifies its
 published-wheel identity, complete inventory and original file manifest before

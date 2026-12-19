@@ -1,0 +1,16 @@
+{
+  "dots": 576,
+  "mark": true,
+  "shop": "Pip & Peel",
+  "place": "Saturday market",
+  "number": "P-1042",
+  "date": "2026-04-18",
+  "currency": "USD",
+  "tax_percent": "5",
+  "note": "Thank you for shopping small.",
+  "items": [
+    { "description": "Blood oranges", "quantity": "2", "price": "4.50" },
+    { "description": "Wildflower honey", "quantity": "1", "price": "12.00" },
+    { "description": "Meyer lemons", "quantity": "3", "price": "1.00" }
+  ]
+}

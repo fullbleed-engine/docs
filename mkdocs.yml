@@ -74,6 +74,7 @@ nav:
   - Get started:
     - Try in your browser: playground.md
     - Free invoice generator: invoice-generator.md
+    - Thermal receipt generator: receipt-generator.md
     - Bulk invoices from CSV: bulk-invoice-generator.md
     - Watch the walkthrough: guides/playground-walkthrough.md
     - Python quickstart: getting-started/quickstart.md

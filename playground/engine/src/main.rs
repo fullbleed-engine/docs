@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 // An optional website adapter around the unchanged published Rust crate.
 use fullbleed::{Asset, AssetBundle, AssetKind, FullBleed};
+mod receipt;
 
 fn render() -> Result<(), Box<dyn std::error::Error>> {
     let html = std::fs::read_to_string("input.html")?;
@@ -42,6 +43,21 @@ fn render() -> Result<(), Box<dyn std::error::Error>> {
         Err(error) => return Err(error.into()),
     }
     let engine = builder.build()?;
+    match std::fs::read_to_string("receipt-dots.txt") {
+        Ok(dots) => {
+            let (pdf, report) = receipt::render(&engine, &html, &css, &dots)?;
+            std::fs::write("output.pdf", pdf)?;
+            let pages = engine.render_finalized_pdf_image_pages("output.pdf", receipt::DPI)?;
+            let [page] = pages.as_slice() else {
+                return Err("Expected one receipt image.".into());
+            };
+            std::fs::write("page-1.png", page)?;
+            std::fs::write("result.json", report)?;
+            return Ok(());
+        }
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+        Err(error) => return Err(error.into()),
+    }
     let (pdf, glyphs, document) = engine.render_with_glyph_report_and_document(&html, &css)?;
     if document.pages.is_empty() || document.pages.len() > 6 {
         return Err(

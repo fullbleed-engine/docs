@@ -1,0 +1,22 @@
+<main>
+  <div class="$mark">
+    <svg width="36" height="36" viewBox="0 0 40 40">
+      <circle cx="20" cy="22" r="16" fill="#101010"/>
+      <path d="M20 7Q22 0 34 1Q30 8 20 7Z" fill="#101010"/>
+      <path d="M19 9V20L10 14Q13 10 19 9Z M21 9V20L30 14Q27 10 21 9Z
+               M31 16L22 22L31 28Q35 22 31 16Z M9 16L18 22L9 28Q5 22 9 16Z
+               M19 35V24L10 30Q13 34 19 35Z M21 35V24L30 30Q27 34 21 35Z" fill="white"/>
+    </svg>
+  </div>
+  <h1>$shop</h1>
+  <p class="center">$place</p>
+  <p class="label">RECEIPT</p>
+  <table class="details"><tr><td>$number</td><td class="amount">$date</td></tr></table>
+  <section>$items</section>
+  <table class="bill">
+    <tr><td>Subtotal</td><td class="amount">$subtotal</td></tr>
+    <tr><td>Tax $percent%</td><td class="amount">$tax</td></tr>
+  </table>
+  <div class="total"><p>TOTAL  /  $currency</p><h2>$total</h2></div>
+  <p class="note">$note</p>
+</main>
