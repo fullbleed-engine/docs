@@ -1,8 +1,125 @@
 ---
-title: Use Fullbleed with coding agents, Agent Skills, and MCP
-description: Install Fullbleed's Agent Skill directly from GitHub or export it from Python, then connect local PDF rendering and verification tools through MCP.
+title: Generate PDFs in VS Code, Codex and Claude Code with Fullbleed MCP
+description: Connect a local Fullbleed MCP server, restyle a sample invoice in chat and check the PDF and PNG. Includes VS Code, Codex, Claude Code and Agent Skill setup.
 ---
 # Use Fullbleed with a coding agent
+
+Render an invoice in **VS Code, Codex or Claude Code**, change its design,
+then check the PDF and preview. The [Agent Skill](#install-the-bundled-agent-skill)
+is optional. If you already have a Python environment, you can
+[connect it directly](#connect-through-mcp).
+
+## Connect your editor { #editor-setup }
+
+In an empty project folder, use [uv](https://docs.astral.sh/uv/) to create
+a sample invoice with fictional data. Stay in this folder for the setup.
+
+```sh
+uvx fullbleed@2.5.55 demo
+```
+
+Open `fullbleed-demo/output/invoice.pdf`. Pick **one** setup below.
+Your client needs `uvx` on its PATH. The first launch downloads the packages.
+Fullbleed renders locally and limits document paths to `fullbleed-demo`.
+Your agent's other tools and data-sharing settings still apply.
+
+=== "VS Code"
+
+    Open the folder **containing** `fullbleed-demo` in VS Code.
+    Review the command and document folder before installing.
+
+    [Install in VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522fullbleed%2522%252C%2522type%2522%253A%2522stdio%2522%252C%2522command%2522%253A%2522uvx%2522%252C%2522args%2522%253A%255B%2522--no-config%2522%252C%2522--with%2522%252C%2522fullbleed%253D%253D2.5.55%2522%252C%2522fullbleed-mcp%25400.2.0%2522%252C%2522--root%2522%252C%2522%2524%257BworkspaceFolder%257D%252Ffullbleed-demo%2522%255D%257D){ .md-button .md-button--primary }
+
+    If the link doesn't open, use this workspace configuration in
+    `.vscode/mcp.json`. If you already have a `servers` object, add just the
+    `fullbleed` entry. Use **MCP: List Servers** to start the server.
+
+    ```json
+    {
+      "servers": {
+        "fullbleed": {
+          "type": "stdio",
+          "command": "uvx",
+          "args": [
+            "--no-config", "--with", "fullbleed==2.5.55",
+            "fullbleed-mcp@0.2.0", "--root", "${workspaceFolder}/fullbleed-demo"
+          ]
+        }
+      }
+    }
+    ```
+
+    [VS Code MCP settings](https://code.visualstudio.com/docs/agents/reference/mcp-configuration)
+
+=== "Codex"
+
+    Run this in Bash, Zsh or PowerShell. This entry goes into your
+    [Codex user configuration](https://developers.openai.com/codex/mcp/).
+    It keeps pointing at this demo folder even in other projects.
+
+    ```sh
+    codex mcp add fullbleed -- uvx --no-config --with fullbleed==2.5.55 fullbleed-mcp@0.2.0 --root "$PWD/fullbleed-demo"
+    codex mcp get fullbleed
+    ```
+
+    Start a new Codex session. After the demo, run `codex mcp remove fullbleed`
+    to disconnect this folder.
+
+=== "Claude Code"
+
+    Run this in Bash, Zsh or PowerShell. [Local scope](https://code.claude.com/docs/en/mcp)
+    saves the server for you in this project.
+
+    ```sh
+    claude mcp add --scope local --transport stdio fullbleed -- uvx --no-config --with fullbleed==2.5.55 fullbleed-mcp@0.2.0 --root "$PWD/fullbleed-demo"
+    claude mcp get fullbleed
+    ```
+
+    Start Claude Code in the same folder. To disconnect it later, run
+    `claude mcp remove --scope local fullbleed` there.
+
+### Restyle the invoice in chat { #invoice-in-chat }
+
+Paste this request into your agent. It keeps the original invoice and
+creates a second copy for review.
+
+```text
+Use Fullbleed MCP. Check fullbleed_capabilities and fullbleed_agent_contract.
+Install the bundled Inter font with fullbleed_assets (action "install",
+package "inter", vendor_path "vendor") if it isn't there yet.
+
+Call fullbleed_render_preview with these arguments, relative to the MCP root.
+{
+  "html_path": "output/invoice.html",
+  "css_paths": ["templates/invoice.css"],
+  "font_paths": ["vendor/fonts/Inter-Variable.ttf"],
+  "document_title": "Invoice",
+  "document_lang": "en",
+  "css": ".totals .total-amount { background: #473394 !important; } h1 { color: #473394 !important; font-weight: 400 !important; }",
+  "output_dir": "review",
+  "image_dpi": 120
+}
+
+Inspect review/preview.pdf with fullbleed_inspect. Call fullbleed_verify
+with the same inputs except output_dir and image_dpi, adding
+"fail_on": ["overflow", "missing-glyphs"]. Return the PDF, PNG and any
+diagnostics. Leave the original files unchanged.
+```
+
+Look for **one page**, a violet heading and a matching total of
+**USD 1,284.50** on invoice **FB-1042**. Open `fullbleed-demo/review/preview.pdf`
+and `fullbleed-demo/review/pages/preview_page1.png` if the chat doesn't
+show the files. [How file retrieval works](#create-your-first-pdf-through-mcp).
+
+The inline CSS loads before the template stylesheet. `!important` keeps these
+two overrides in effect. On 2.5.55, verifying the original 54 pt bold title
+can report left overflow even when it fits. This example uses regular Inter.
+Review the preview alongside any warning.
+
+To change the customer or prices, [edit the sample data and rerun the report](../cli/commands.md#demo)
+before repeating the request. The MCP example reads the generated HTML.
+
+## Discover the installed Python engine
 
 An agent can discover the actual installed version, commands, schemas, profiles, examples, and limitations before writing document code.
 
@@ -25,10 +142,10 @@ With a [GitHub CLI release that includes `gh skill`](https://cli.github.com/manu
 run this from your project directory:
 
 ```bash
-gh skill install fullbleed-engine/fullbleed-official fullbleed --pin v2.5.2 --dir .agents/skills
+gh skill install fullbleed-engine/fullbleed-official fullbleed --pin v2.5.55 --dir .agents/skills
 ```
 
-This installs the Skill and its reference files from the `v2.5.2` release into
+This installs the Skill and its reference files from the `v2.5.55` release into
 `.agents/skills/fullbleed`. Check the installed source and version with:
 
 ```bash

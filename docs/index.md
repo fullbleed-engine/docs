@@ -86,7 +86,8 @@ Pick your application stack. Generate a PDF locally or download one from the bro
     ```
 
     For an editable invoice and PNG preview, run `python -m fullbleed demo`
-    with 2.5.55. [Try it with uv in one command](cli/commands.md#demo).
+    with 2.5.55. [Try it with uv in one command](cli/commands.md#demo) or
+    [restyle the invoice in VS Code, Codex or Claude Code](guides/ai-agents.md#editor-setup).
 
     Save the following as `hello.py` to call the API directly.
 
