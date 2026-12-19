@@ -1,8 +1,49 @@
 ---
 title: Fullbleed CSS comparison on the IronPress corpus
-description: "Inspect the Fullbleed 2.5.54 CSS comparison evidence: 1,662 fixtures, tested PDFs, original verdicts and a standalone verifier. Earlier browser results remain available."
+description: "Inspect the Fullbleed 2.5.55 CSS comparison evidence: 1,662 fixtures, tested PDFs, original verdicts and a standalone verifier. Earlier browser results remain available."
 ---
 # Inspect the CSS comparison
+
+## Published-wheel comparison 2.5.55
+
+The [published 2.5.55 Linux wheel](https://github.com/fullbleed-engine/fullbleed-official/actions/runs/50510527984) rendered **1,662 cases**
+at 300 dpi. **1,643 passed, three failed and 16 had disputed references.**
+The comparison still fails. A disputed reference means the expected
+result is uncertain.
+
+[Review 19 open cases offline](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.55/fullbleed-2.5.55-css-review.zip){ .md-button .md-button--primary }
+[Download the complete archive](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.55/fullbleed-2.5.55-published-css-corpus.zip){ .md-button }
+
+Open `review.html` in the smaller ZIP. It covers all 24 page positions for
+the failed and disputed cases. Search for `border-image` to see two failures.
+The third is a blurred inset shadow. [Follow the investigation](https://github.com/fullbleed-engine/fullbleed-official/issues/54).
+
+### What changed since 2.5.54
+
+The engine now rounds the combined advance of a text run and applies a
+shared horizontal offset to its words. The nested quotation and footnote
+counter examples now pass. All 1,641 earlier passes stayed passes.
+Some scores rose, including the footnote case. The upstream comparison
+accepted its remaining differences in how much of a pixel each color covers.
+
+Of the 1,662 PDFs, 23 changed. MuPDF and pypdf each extracted the same text
+from the old and new versions on every page of those 23 PDFs.
+
+### Verify 2.5.55
+
+Download both complete archives, the [change summary](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.55/fullbleed-2.5.55-published-css-summary.json)
+and the [2.5.55 Python verifier](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.55/verify_css_comparison.py) into the same directory.
+The [2.5.54 archive](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.54/fullbleed-2.5.54-published-css-corpus.zip) comes from
+[the earlier run](https://github.com/fullbleed-engine/fullbleed-official/actions/runs/50374854554). Use the verifier for the version pair
+you are comparing.
+
+```sh
+python verify_css_comparison.py fullbleed-2.5.55-published-css-summary.json fullbleed-2.5.54-published-css-corpus.zip fullbleed-2.5.55-published-css-corpus.zip
+```
+
+The two runs used the same 1,662 HTML inputs and 1,913 reference images.
+The verifier checks their hashes and the recorded verdicts. A successful
+verification reports `verified: true` and `gatePassed: false`.
 
 ## Published-wheel comparison 2.5.54
 

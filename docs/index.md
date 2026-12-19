@@ -85,7 +85,10 @@ Pick your application stack. Generate a PDF locally or download one from the bro
     python -m pip install fullbleed
     ```
 
-    Save as `hello.py`:
+    For an editable invoice and PNG preview, run `python -m fullbleed demo`
+    with 2.5.55. [Try it with uv in one command](cli/commands.md#demo).
+
+    Save the following as `hello.py` to call the API directly.
 
     ```python
     from importlib.resources import files
