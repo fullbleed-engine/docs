@@ -64,6 +64,8 @@ Open `output/acme_sample_invoice.pdf`. Edit `data/invoice.csv`, then inspect the
 
 ## Scale to multiple invoices
 
+[Open the bulk invoice generator](../bulk-invoice-generator.md) to group spreadsheet rows by invoice number. Review a PDF for each customer and download the Python or Node.js code to repeat the batch locally.
+
 Use ordinary rendering when document structure changes substantially. Use [compiled bindings](bank-statements.md) when you have a family of documents with repeatable structure. Choose the reflow API if text or table length can change pagination.
 
 ## Ask about your invoice

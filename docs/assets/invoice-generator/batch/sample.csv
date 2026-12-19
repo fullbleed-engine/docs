@@ -1,0 +1,7 @@
+invoice_number,invoice_date,due_date,company_name,customer_name,currency,tax_percent,description,quantity,unit_price,company_address,customer_address,payment_note
+NS-1042,2026-11-01,2026-11-15,Northstar Studio,Maple & Finch,USD,0,Discovery & brand workshop,8,125.00,"120 Market Street, Portland, OR","14 Alder Avenue, Salem, OR",Please include the invoice number with your transfer.
+NS-1042,2026-11-01,2026-11-15,Northstar Studio,Maple & Finch,USD,0,Digital design & implementation,6,95.00,"120 Market Street, Portland, OR","14 Alder Avenue, Salem, OR",Please include the invoice number with your transfer.
+NS-1042,2026-11-01,2026-11-15,Northstar Studio,Maple & Finch,USD,0,Review & studio handoff,2,150.00,"120 Market Street, Portland, OR","14 Alder Avenue, Salem, OR",Please include the invoice number with your transfer.
+NS-1043,2026-11-02,2026-11-16,Northstar Studio,"Juniper Works, Ltd.",USD,7.5,"Photography, half day",1,480.00,"120 Market Street, Portland, OR","28 Cedar Lane, Eugene, OR",Thank you for working with us.
+NS-1043,2026-11-02,2026-11-16,Northstar Studio,"Juniper Works, Ltd.",USD,7.5,Studio retouching,2.5,80.00,"120 Market Street, Portland, OR","28 Cedar Lane, Eugene, OR",Thank you for working with us.
+NS-1044,2026-11-03,2026-11-17,Northstar Studio,Harbor Books,EUR,0,Print production,250,1.25,"120 Market Street, Portland, OR","41 Strand Road, Dublin",Payment due by bank transfer.

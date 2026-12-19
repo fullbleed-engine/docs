@@ -261,7 +261,7 @@ Pick your application stack. Generate a PDF locally or download one from the bro
 
 - **Invoices from your data**
 
-    Turn JSON or CSV into itemized invoices. Keep data, layout, and font assets explicit.
+    [Turn a CSV into a ZIP of PDFs](bulk-invoice-generator.md) or use JSON for individual invoices.
 
     [Invoice guide →](guides/invoices.md) · [Arabic and English example](guides/arabic-pdf.md)
 

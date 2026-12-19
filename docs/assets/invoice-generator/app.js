@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
-import { calculate, currencies, invoiceHTML, maxBytes, maxRows, pythonTemplates, taxFraction } from './invoice.js';
+import { calculate, currencies, invoiceHTML, maxBytes, maxRows, taxFraction } from './invoice.js';
+import { asset, bytes, download, sources } from './projects.js';
 import { storeZip } from '../playground/zip-store.js';
 
 const root = document.querySelector('#invoice-app');
@@ -26,38 +27,16 @@ let dirty = false;
 let revision = 0;
 let pending, worker, timeout, invoice, pdf, pages = [], index = 0;
 let css;
-const projectFiles = new Map();
 const projectButtons = [$('#python-project'), $('#node-project')];
 
 function disableProjects(disabled) {
   for (const button of projectButtons) button.disabled = disabled;
 }
-const encoder = new TextEncoder();
-const bytes = text => encoder.encode(text);
 const json = () => bytes(JSON.stringify(invoice.data, null, 2) + '\n');
 
 function message(id, text) {
   $(id).textContent = text;
   $(id).hidden = !text;
-}
-
-function download(name, type, data) {
-  const link = document.createElement('a');
-  const url = URL.createObjectURL(new Blob([data], { type }));
-  link.href = url;
-  link.download = name;
-  document.body.append(link);
-  link.click();
-  link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 60000);
-}
-
-async function asset(path) {
-  const response = await fetch(new URL(path, import.meta.url), { signal: AbortSignal.timeout(30000) });
-  if (!response.ok || response.headers.get('content-type')?.includes('text/html')) {
-    throw new Error('Missing project file');
-  }
-  return new Uint8Array(await response.arrayBuffer());
 }
 
 function addRow(item) {
@@ -223,31 +202,6 @@ $('#data-file').onchange = async event => {
     message('#import-message', 'Invoice unchanged. ' + reason);
   }
 };
-async function sources(language) {
-  if (projectFiles.has(language)) return projectFiles.get(language);
-  const paths = ['../playground/project/LICENSE.txt'];
-  const files = [];
-  if (language === 'python') {
-    paths.push('python/render.py', 'python/requirements.txt', 'python/README.txt');
-    for (const name of ['Inter-Variable.ttf', 'DMSerifDisplay-Regular.ttf',
-      'DMSerifDisplay-Italic.ttf', 'BebasNeue-Regular.ttf', 'Inter-OFL.txt',
-      'DMSerifDisplay-OFL.txt', 'BebasNeue-OFL.txt']) {
-      paths.push('../playground/fonts/' + name);
-    }
-    for (const [name, text] of Object.entries(pythonTemplates())) files.push({ name, bytes: bytes(text) });
-  } else {
-    paths.push('invoice.js', 'project/render.mjs', 'project/package.json',
-      'project/package-lock.json', 'project/README.txt');
-  }
-  const sourceFiles = await Promise.all(paths.map(async path => ({
-    name: path.includes('/fonts/') ? 'fonts/' + path.split('/').at(-1) : path.split('/').at(-1),
-    bytes: await asset(path),
-  })));
-  files.push(...sourceFiles);
-  projectFiles.set(language, files);
-  return files;
-}
-
 async function exportProject(language) {
   const id = revision;
   disableProjects(true);
