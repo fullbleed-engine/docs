@@ -3,7 +3,8 @@ description: Generate PDF invoices from JSON or CSV in Python with Fullbleed. Do
 ---
 # Generate PDF invoices from Python data
 
-For an editable Letter invoice, run `uvx fullbleed@2.5.55 demo` with uv.
+For an editable Letter invoice on Linux or macOS, run `uvx fullbleed@2.5.56 demo` with uv.
+On Windows, use the [2.5.56 wheel instructions](../getting-started/installation.md#windows-256).
 Open `fullbleed-demo/output/invoice.pdf`, then [change its data or
 styles](../cli/commands.md#demo) and run the Python script again.
 

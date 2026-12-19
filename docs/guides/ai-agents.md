@@ -13,9 +13,10 @@ is optional. If you already have a Python environment, you can
 
 In an empty project folder, use [uv](https://docs.astral.sh/uv/) to create
 a sample invoice with fictional data. Stay in this folder for the setup.
+The `--find-links` option lets uv use the [Windows wheels on GitHub](../getting-started/installation.md#windows-256).
 
 ```sh
-uvx fullbleed@2.5.55 demo
+uvx --find-links https://github.com/fullbleed-engine/fullbleed-official/releases/expanded_assets/v2.5.56 fullbleed@2.5.56 demo
 ```
 
 Open `fullbleed-demo/output/invoice.pdf`. Pick **one** setup below.
@@ -28,7 +29,7 @@ Your agent's other tools and data-sharing settings still apply.
     Open the folder **containing** `fullbleed-demo` in VS Code.
     Review the command and document folder before installing.
 
-    [Install in VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522fullbleed%2522%252C%2522type%2522%253A%2522stdio%2522%252C%2522command%2522%253A%2522uvx%2522%252C%2522args%2522%253A%255B%2522--no-config%2522%252C%2522--with%2522%252C%2522fullbleed%253D%253D2.5.55%2522%252C%2522fullbleed-mcp%25400.2.0%2522%252C%2522--root%2522%252C%2522%2524%257BworkspaceFolder%257D%252Ffullbleed-demo%2522%255D%257D){ .md-button .md-button--primary }
+    [Install in VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522fullbleed%2522%252C%2522type%2522%253A%2522stdio%2522%252C%2522command%2522%253A%2522uvx%2522%252C%2522args%2522%253A%255B%2522--no-config%2522%252C%2522--find-links%2522%252C%2522https%253A%252F%252Fgithub.com%252Ffullbleed-engine%252Ffullbleed-official%252Freleases%252Fexpanded_assets%252Fv2.5.56%2522%252C%2522--with%2522%252C%2522fullbleed%253D%253D2.5.56%2522%252C%2522fullbleed-mcp%25400.2.0%2522%252C%2522--root%2522%252C%2522%2524%257BworkspaceFolder%257D%252Ffullbleed-demo%2522%255D%257D){ .md-button .md-button--primary }
 
     If the link doesn't open, use this workspace configuration in
     `.vscode/mcp.json`. If you already have a `servers` object, add just the
@@ -41,7 +42,9 @@ Your agent's other tools and data-sharing settings still apply.
           "type": "stdio",
           "command": "uvx",
           "args": [
-            "--no-config", "--with", "fullbleed==2.5.55",
+            "--no-config", "--find-links",
+            "https://github.com/fullbleed-engine/fullbleed-official/releases/expanded_assets/v2.5.56",
+            "--with", "fullbleed==2.5.56",
             "fullbleed-mcp@0.2.0", "--root", "${workspaceFolder}/fullbleed-demo"
           ]
         }
@@ -58,7 +61,7 @@ Your agent's other tools and data-sharing settings still apply.
     It keeps pointing at this demo folder even in other projects.
 
     ```sh
-    codex mcp add fullbleed -- uvx --no-config --with fullbleed==2.5.55 fullbleed-mcp@0.2.0 --root "$PWD/fullbleed-demo"
+    codex mcp add fullbleed -- uvx --no-config --find-links https://github.com/fullbleed-engine/fullbleed-official/releases/expanded_assets/v2.5.56 --with fullbleed==2.5.56 fullbleed-mcp@0.2.0 --root "$PWD/fullbleed-demo"
     codex mcp get fullbleed
     ```
 
@@ -71,7 +74,7 @@ Your agent's other tools and data-sharing settings still apply.
     saves the server for you in this project.
 
     ```sh
-    claude mcp add --scope local --transport stdio fullbleed -- uvx --no-config --with fullbleed==2.5.55 fullbleed-mcp@0.2.0 --root "$PWD/fullbleed-demo"
+    claude mcp add --scope local --transport stdio fullbleed -- uvx --no-config --find-links https://github.com/fullbleed-engine/fullbleed-official/releases/expanded_assets/v2.5.56 --with fullbleed==2.5.56 fullbleed-mcp@0.2.0 --root "$PWD/fullbleed-demo"
     claude mcp get fullbleed
     ```
 
@@ -95,7 +98,7 @@ Call fullbleed_render_preview with these arguments, relative to the MCP root.
   "font_paths": ["vendor/fonts/Inter-Variable.ttf"],
   "document_title": "Invoice",
   "document_lang": "en",
-  "css": ".totals .total-amount { background: #473394 !important; } h1 { color: #473394 !important; font-weight: 400 !important; }",
+  "css": ".totals .total-amount { background: #473394 !important; } h1 { color: #473394 !important; }",
   "output_dir": "review",
   "image_dpi": 120
 }
@@ -112,9 +115,9 @@ and `fullbleed-demo/review/pages/preview_page1.png` if the chat doesn't
 show the files. [How file retrieval works](#create-your-first-pdf-through-mcp).
 
 The inline CSS loads before the template stylesheet. `!important` keeps these
-two overrides in effect. On 2.5.55, verifying the original 54 pt bold title
-can report left overflow even when it fits. This example uses regular Inter.
-Review the preview alongside any warning.
+two overrides in effect. Fullbleed 2.5.56 checks the ink in the original bold
+heading, so you can keep the template's font weight. To check the invoice
+without an agent, [run the CLI check](../cli/commands.md#check-the-invoice).
 
 To change the customer or prices, [edit the sample data and rerun the report](../cli/commands.md#demo)
 before repeating the request. The MCP example reads the generated HTML.
@@ -142,10 +145,10 @@ With a [GitHub CLI release that includes `gh skill`](https://cli.github.com/manu
 run this from your project directory:
 
 ```bash
-gh skill install fullbleed-engine/fullbleed-official fullbleed --pin v2.5.55 --dir .agents/skills
+gh skill install fullbleed-engine/fullbleed-official fullbleed --pin v2.5.56 --dir .agents/skills
 ```
 
-This installs the Skill and its reference files from the `v2.5.55` release into
+This installs the Skill and its reference files from the `v2.5.56` release into
 `.agents/skills/fullbleed`. Check the installed source and version with:
 
 ```bash

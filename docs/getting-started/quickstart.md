@@ -7,7 +7,9 @@ search:
 # Create your first PDF in Python
 
 Want to open a finished PDF first? With [uv](https://docs.astral.sh/uv/),
-run `uvx fullbleed@2.5.55 demo`. Open `fullbleed-demo/output/invoice.pdf`.
+run `uvx fullbleed@2.5.56 demo` on Linux or macOS.
+On Windows, use the [2.5.56 wheel instructions](installation.md#windows-256).
+Open `fullbleed-demo/output/invoice.pdf`.
 [Edit the data, template and colors](../cli/commands.md#demo) or
 [restyle the invoice in VS Code, Codex or Claude Code](../guides/ai-agents.md#editor-setup).
 
@@ -100,6 +102,22 @@ explicit installation instructions; the examples above use the stable
 `fullbleed.ui` API. The [release-status guide](../guides/component-status.md)
 explains the distinction and the remaining stabilization work.
 
+## Print a 4 × 3 inch receipt
+
+[![Northstar Studio receipt for three archival prints, USD 48.00.](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.56/fullbleed-2.5.56-receipt.png){ width="288" }](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.56/fullbleed-2.5.56-receipt.pdf)
+
+[Download the receipt examples](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.56/fullbleed-2.5.56-receipt.zip){ .md-button }
+[Open the PDF](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.56/fullbleed-2.5.56-receipt.pdf)
+
+Compare the HTML and CSS in `receipt.py` with the Python functions in
+`component.py`. The component sets `class_name="total"` to pick up the
+`.total` rule from the document stylesheet.
+The three examples produced the same PDF bytes with
+[Fullbleed 2.5.56 on Windows](https://github.com/fullbleed-engine/fullbleed-official/releases/tag/v2.5.56).
+
+Run `python receipt.py` or `python component.py` from the extracted folder.
+Change `USD 48.00` and run it again to update `receipt.pdf`.
+
 ## Start with a complete project
 
 For a component-based report with vendored assets and verification output, run these commands in a new directory:
@@ -114,7 +132,7 @@ python report.py
 Open `output/report.pdf`. The project includes Python components, CSS, bundled Inter, Bootstrap assets, a PNG preview, and structured diagnostics. Read its `SCAFFOLDING.md` before reorganizing the project.
 
 The first command creates an editable invoice project. The second renders it.
-The [demo command](../cli/commands.md#demo) combines both steps in 2.5.55.
+The [demo command](../cli/commands.md#demo) combines both steps starting in 2.5.55.
 
 ```bash
 python -m fullbleed new local invoice my-invoice
