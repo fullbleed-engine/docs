@@ -8,7 +8,8 @@ search:
 
 Want to open a finished PDF first? With [uv](https://docs.astral.sh/uv/),
 run `uvx fullbleed@2.5.55 demo`. Open `fullbleed-demo/output/invoice.pdf`.
-[Edit the data, template and colors](../cli/commands.md#demo) and render it again.
+[Edit the data, template and colors](../cli/commands.md#demo) or
+[restyle the invoice in VS Code, Codex or Claude Code](../guides/ai-agents.md#editor-setup).
 
 Prefer to try it before setting up Python? [Open the browser playground](../playground.md)
 to edit HTML/CSS and download a PDF or runnable project. Use the
