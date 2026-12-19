@@ -1,8 +1,39 @@
 ---
 title: Fullbleed CSS comparison on the IronPress corpus
-description: "Inspect the Fullbleed 2.5.55 CSS comparison evidence: 1,662 fixtures, tested PDFs, original verdicts and a standalone verifier. Earlier browser results remain available."
+description: "Inspect the Fullbleed 2.5.56 CSS comparison evidence: 1,662 fixtures, tested PDFs, original verdicts and a standalone verifier. Earlier browser results remain available."
 ---
 # Inspect the CSS comparison
+
+## Published-wheel comparison 2.5.56
+
+The [published 2.5.56 Linux wheel](https://github.com/fullbleed-engine/fullbleed-official/actions/runs/50541398852) produced the same PDF bytes
+as [2.5.55](https://github.com/fullbleed-engine/fullbleed-official/actions/runs/50510527984) on all **1,662 cases**. Each difference score
+and verdict stayed the same. **1,643 passed, three failed and 16 had disputed
+references.** The comparison still fails.
+
+The remaining failures involve repeated and rounded border images and a
+blurred inset shadow. Open `review.html` from the smaller ZIP to see the
+expected image, Fullbleed output and difference for each page.
+[Follow the investigation](https://github.com/fullbleed-engine/fullbleed-official/issues/54).
+
+[Review 19 open cases offline](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.56/fullbleed-2.5.56-css-review.zip){ .md-button .md-button--primary }
+[Download the complete archive](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.56/fullbleed-2.5.56-published-css-corpus.zip){ .md-button }
+
+### Verify 2.5.56
+
+Save the complete archive above, the [2.5.55 archive](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.55/fullbleed-2.5.55-published-css-corpus.zip),
+the [summary](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.56/fullbleed-2.5.56-published-css-summary.json) and the
+[Python verifier](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.56/verify_css_comparison.py)
+in one directory. Run this command there.
+
+```sh
+python verify_css_comparison.py fullbleed-2.5.56-published-css-summary.json fullbleed-2.5.55-published-css-corpus.zip fullbleed-2.5.56-published-css-corpus.zip
+```
+
+The verifier checks the recorded hashes and results, including the same
+1,662 HTML inputs and 1,913 reference images at 300 dpi. Expect `verified: true`
+and `gatePassed: false`. The 2.5.56 change to [invoice overflow checks](../cli/commands.md#check-the-invoice)
+affects diagnostics.
 
 ## Published-wheel comparison 2.5.55
 

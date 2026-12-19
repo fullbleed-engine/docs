@@ -14,6 +14,25 @@ python -m fullbleed doctor --strict --json
 
 Use `python3` if that is your Python command. The wheel bundles the engine and fonts; the core package has no required third-party Python runtime dependencies.
 
+## Windows wheels for 2.5.56 { #windows-256 }
+
+The Linux and macOS wheels are on PyPI. A [storage limit](https://github.com/pypi/support/issues/13657)
+interrupted the upload before the Windows wheels and source archive reached PyPI.
+The [GitHub release](https://github.com/fullbleed-engine/fullbleed-official/releases/tag/v2.5.56) has the complete set and
+[file hashes](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.56/DISTRIBUTIONS.sha256.txt).
+
+On Windows, let pip select the wheel for your Python installation.
+
+```powershell
+python -m pip install --only-binary=:all: --find-links https://github.com/fullbleed-engine/fullbleed-official/releases/expanded_assets/v2.5.56 fullbleed==2.5.56
+python -m fullbleed demo
+```
+
+Or download the wheel directly for [x86-64](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.56/fullbleed-2.5.56-cp310-abi3-win_amd64.whl#sha256=24ebabba92c35e558d1c26ecc5c5ad640e23bf3631105d45251e385a94171e25), [ARM64](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.56/fullbleed-2.5.56-cp310-abi3-win_arm64.whl#sha256=1aa3d2ad33119eb67e4068a6cc82e51078be8a4253498314c09e9e757c56612f) or [32-bit x86](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.56/fullbleed-2.5.56-cp310-abi3-win32.whl#sha256=f6ff0155b43376ef2bb5d4401aa3bf819df45f162af41fab448acbe0ff83076f).
+Use `python -m pip install` followed by the downloaded file path.
+If you prefer PyPI alone on Windows, `fullbleed==2.5.55` includes the
+editable demo. That version can flag a fully visible heading as overflow.
+
 ## Try the installed package
 
 In a folder where you can create a new project, run the following command

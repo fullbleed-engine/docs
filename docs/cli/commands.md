@@ -11,17 +11,18 @@ resulting PDF from a script or terminal.
 ## Generate a PDF in one command { #demo }
 
 With [uv](https://docs.astral.sh/uv/) installed, run the Python CLI in an
-empty folder. The first run downloads the Fullbleed package.
+empty folder. The first run downloads the Fullbleed package. The
+`--find-links` option lets uv use the [Windows wheels on GitHub](../getting-started/installation.md#windows-256).
 
 ```sh
-uvx fullbleed@2.5.55 demo
+uvx --find-links https://github.com/fullbleed-engine/fullbleed-official/releases/expanded_assets/v2.5.56 fullbleed@2.5.56 demo
 ```
 
-Already installed **Fullbleed 2.5.55** with pip? Use `python -m fullbleed demo`
+Already installed **Fullbleed 2.5.56** with pip? Use `python -m fullbleed demo`
 instead. Both commands create a new `fullbleed-demo` folder. Open
 `fullbleed-demo/output/invoice.pdf`. Select the preview for the sample PDF.
 
-[![Northstar Studio invoice with a mountain illustration, three design services and a total of USD 1,284.50.](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.55/fullbleed-2.5.55-demo.png){ width="360" }](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.55/fullbleed-2.5.55-demo.pdf)
+[![Northstar Studio invoice with a mountain illustration, three design services and a total of USD 1,284.50.](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.56/fullbleed-2.5.56-demo.png){ width="360" }](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.56/fullbleed-2.5.56-demo.pdf)
 
 ### Make it yours
 
@@ -35,7 +36,7 @@ instead. Both commands create a new `fullbleed-demo` folder. Open
 3. From the directory where you created the project, rerun its Python script.
 
 ```sh
-uv run --with fullbleed==2.5.55 fullbleed-demo/report.py
+uv run --find-links https://github.com/fullbleed-engine/fullbleed-official/releases/expanded_assets/v2.5.56 --with fullbleed==2.5.56 fullbleed-demo/report.py
 ```
 
 With pip, use `python fullbleed-demo/report.py`. With the original three
@@ -51,6 +52,27 @@ sources, use `fullbleed new invoice my-invoice`.
 For automation, `fullbleed demo my-project --json` returns paths to the
 PDF, page previews and project files. Inspect the result format with
 `fullbleed --schema demo`.
+
+### Check the invoice
+
+Run this from the directory that contains `fullbleed-demo`. It checks for
+content outside the page and missing glyphs with the bundled Inter font.
+
+```sh
+uvx --find-links https://github.com/fullbleed-engine/fullbleed-official/releases/expanded_assets/v2.5.56 fullbleed@2.5.56 --json verify --html fullbleed-demo/output/invoice.html --css fullbleed-demo/templates/invoice.css --asset "@inter" --fail-on overflow --fail-on missing-glyphs
+```
+
+With pip, start with `python -m fullbleed --json verify` and use the same options after `verify`. The
+unchanged invoice should return `"ok": true`. The HTML also links to a
+stylesheet for browser previews. You may see a warning on stderr that
+Fullbleed ignores that link. The command supplies the CSS with `--css`.
+
+Read the JSON from stdout. If either check fails, the command returns a
+nonzero exit code. Inspect the preview to see what moved.
+
+In 2.5.55 the bold title could trigger a false overflow warning. Version
+2.5.56 [checks the visible glyphs](https://github.com/fullbleed-engine/fullbleed-official/pull/206),
+so the original 54 pt title can stay bold.
 
 ## Render the Northstar invoice
 
@@ -98,7 +120,7 @@ preview-refresh behavior, see the [watch-mode walkthrough](../guides/render-watc
 
 ## Command reference
 
-The reference below was imported from [v2.5.48](https://github.com/fullbleed-engine/fullbleed-official/blob/0997487693615434e8f3d45422ab5a89e67f4d71/docs/cli.md). The standalone Northstar ZIP uses **2.5.52**. The [demo command](#demo) uses **2.5.55**. Check the installed runtime for your exact version.
+The reference below was imported from [v2.5.48](https://github.com/fullbleed-engine/fullbleed-official/blob/0997487693615434e8f3d45422ab5a89e67f4d71/docs/cli.md). The standalone Northstar ZIP uses **2.5.52**. The [demo command](#demo) uses **2.5.56**. Check the installed runtime for your exact version.
 
 Executable entrypoint:
 

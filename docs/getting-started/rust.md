@@ -63,6 +63,21 @@ This first example uses standard PDF fonts. For explicit typography and
 broader character coverage, register the font files your document uses.
 The Python wheel's bundled fonts are not included in the Rust crate.
 
+## Print a 4 × 3 inch receipt
+
+[![Northstar Studio receipt for three archival prints, USD 48.00.](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.56/fullbleed-2.5.56-receipt.png){ width="288" }](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.56/fullbleed-2.5.56-receipt.pdf)
+
+[Download the receipt examples](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.56/fullbleed-2.5.56-receipt.zip){ .md-button }
+[Open the PDF](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.56/fullbleed-2.5.56-receipt.pdf)
+
+Open `src/main.rs` for a complete Cargo example. The same ZIP includes
+the HTML and Python component examples so you can compare the three versions.
+The three examples produced the same PDF bytes with
+[Fullbleed 2.5.56 on Windows](https://github.com/fullbleed-engine/fullbleed-official/releases/tag/v2.5.56).
+
+From the extracted folder, run `cargo run --locked --release`.
+Change `USD 48.00` and run it again to update `receipt.pdf`.
+
 ## Render a designed invoice or report
 
 The standalone project includes font registration, missing-glyph checking, and
