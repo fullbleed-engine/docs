@@ -49,6 +49,7 @@ self.onmessage = async ({ data }) => {
     const result = await render(module, {
       'input.html': html, 'style.css': css, ...Object.fromEntries(fonts), ...local,
       ...(fontPaths ? { 'local-fonts.txt': encoder.encode(fontPaths) } : {}),
+      ...(data.receiptDots !== undefined ? { 'receipt-dots.txt': encoder.encode(data.receiptDots) } : {}),
     });
     const report = JSON.parse(new TextDecoder().decode(result.outputs['result.json']));
     const pdf = result.outputs['output.pdf'];

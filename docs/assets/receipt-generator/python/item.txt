@@ -1,0 +1,1 @@
+<div class="item"><h3>$description</h3><table><tr><td>$quantity × $unit</td><td class="amount">$amount</td></tr></table></div>

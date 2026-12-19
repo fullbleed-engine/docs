@@ -26,6 +26,8 @@ Python, Rust, Node.js, C#, and browser JavaScript. One print engine.
 
 <p class="facts">HTML/CSS templates &nbsp; / &nbsp; Explicit fonts and assets &nbsp; / &nbsp; Repeatable output &nbsp; / &nbsp; Free for commercial use under MIT</p>
 
+[Make a thermal receipt](receipt-generator.md) with a 384- or 576-dot preview and download the Python project.
+
 Building a store? [Try the WooCommerce editor in a sample store](guides/woocommerce.md),
 then [evaluate an automated order workflow](guides/woocommerce.md#evaluate-an-automated-workflow)
 for email attachments or customer downloads.

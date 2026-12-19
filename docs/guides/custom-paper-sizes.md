@@ -19,6 +19,9 @@ is 101.6 × 152.4 mm. The project is pinned to **Fullbleed 2.5.46**.
 
 [![Fieldwork shelf card with large green type, a vector stoneware cup, a fictional price and a 20 mm scale line.](../assets/print-sizes/metric-card.png){ width="360" }](../assets/print-sizes/metric-card.pdf)
 
+Need a page that grows with each order? The [thermal receipt generator](../receipt-generator.md)
+measures the layout, then exports a variable-length PDF, a PNG and the Python project.
+
 ## Run the complete project
 
 Extract the ZIP and open a terminal in `fullbleed-print-sizes`. Use a

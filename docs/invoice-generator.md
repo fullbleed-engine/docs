@@ -14,7 +14,7 @@ search:
   <div class="inv-header">
     <div>
       <h1>Free invoice generator</h1>
-      <p>Edit the sample and download a PDF or a <a href="#invoice-projects">Python or Node.js project</a>. Your data stays in this tab until you save it. <a href="../bulk-invoice-generator/">Make several invoices from a CSV</a>.</p>
+      <p>Edit the sample and download a PDF or a <a href="#invoice-projects">Python or Node.js project</a>. Your data stays in this tab until you save it. <a href="../bulk-invoice-generator/">Make several invoices from a CSV</a> or <a href="../receipt-generator/">print a thermal receipt</a>.</p>
     </div>
     <div class="inv-actions">
       <button id="open-data" disabled>Open JSON</button>

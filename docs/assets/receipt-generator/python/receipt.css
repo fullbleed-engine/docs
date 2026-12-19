@@ -1,0 +1,24 @@
+/* Use normal flow. The renderer supplies @page and measures the whole block. */
+* { margin: 0; padding: 0; color: #101010; }
+body { font: 8pt/11pt "Inter"; }
+main { padding: 9pt 7pt 12pt; }
+h1, h3, .center, .note { overflow-wrap: anywhere; }
+.no-mark { display: none; }
+.mark { width: 27pt; margin: 0 auto; text-align: center; font: 18pt/20pt "Inter"; }
+h1 { text-align: center; font: 17pt/19pt "DM Serif Display"; margin: 3pt 0; }
+.center, .note, .label, .total { text-align: center; }
+.label { margin-top: 9pt; border-top: 1.4pt solid; padding: 5pt 0 3pt;
+  font-weight: 700; }
+table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+td { vertical-align: top; width: 50%; }
+.amount { text-align: right; }
+.details { font-size: 7pt; }
+section { margin: 5pt 0; border-top: 0.7pt dashed; border-bottom: 0.7pt dashed;
+  padding: 2pt 0 7pt; }
+.item { padding-top: 5pt; }
+h3 { font: bold 9pt/12pt "Inter"; }
+.bill { font-size: 8pt; }
+.total { margin: 7pt 0 6pt; border: 1.4pt solid; padding: 5pt 0; }
+.total p { font-weight: bold; }
+h2 { font: 23pt/25pt "Bebas Neue"; margin-top: 2pt; }
+.note { font: italic 10pt/13pt "DM Serif Display"; }

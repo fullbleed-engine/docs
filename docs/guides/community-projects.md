@@ -51,6 +51,9 @@ checklists, height limits, image attachments, retained files, and API responses
 with the printer call replaced by a test double. This listing records a source
 review, not a physical-printer test or a current-release compatibility check.
 
+For a separate Fullbleed example using measured layout boxes,
+[try the receipt generator](../receipt-generator.md) and download its Python source.
+
 - [HTML-to-PNG renderer](https://github.com/ukewea/receipt-task-printer/blob/31bef39d29024ea33943e960d4779e888124b9ba/src/task_card_generator/image_renderer.py)
 - [Python dependencies](https://github.com/ukewea/receipt-task-printer/blob/31bef39d29024ea33943e960d4779e888124b9ba/pyproject.toml)
 - [Renderer and API tests](https://github.com/ukewea/receipt-task-printer/blob/31bef39d29024ea33943e960d4779e888124b9ba/tests/test_renderer.py)
