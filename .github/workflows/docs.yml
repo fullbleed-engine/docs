@@ -1328,12 +1328,15 @@ jobs:
           retention-days: 14
       - name: Check invoice calculations, browser downloads and developer handoffs
         run: |
-          node --test tools/test_invoice_generator.mjs
+          node --test tools/test_invoice_generator.mjs tools/test_invoice_batch.mjs
           python -m venv output/invoice-env
           output/invoice-env/bin/python -m pip install --only-binary=:all: -r docs/assets/invoice-generator/python/requirements.txt
           python tools/check_invoice_generator.py --site site --out output/invoice-generator/chrome --python output/invoice-env/bin/python
           python tools/check_invoice_generator.py --site site --out output/invoice-generator/firefox --browser firefox
           python tools/check_invoice_generator.py --site site --out output/invoice-generator/webkit --browser webkit
+          python tools/check_invoice_batch.py --site site --out output/invoice-generator/batch/chrome --python output/invoice-env/bin/python
+          python tools/check_invoice_batch.py --site site --out output/invoice-generator/batch/firefox --browser firefox
+          python tools/check_invoice_batch.py --site site --out output/invoice-generator/batch/webkit --browser webkit
       - uses: actions/upload-artifact@v4
         if: always()
         with:

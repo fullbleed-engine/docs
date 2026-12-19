@@ -11,6 +11,19 @@ async function bytes(path) {
   return new Uint8Array(await response.arrayBuffer());
 }
 
+// A batch sends one job at a time to this worker. Share only the engine and
+// bundled font bytes. render() creates a new WASI filesystem and instance per job.
+let resources;
+async function loadResources() {
+  const names = ['Inter-Variable.ttf', 'DMSerifDisplay-Regular.ttf', 'DMSerifDisplay-Italic.ttf', 'BebasNeue-Regular.ttf'];
+  const [wasm, fonts] = await Promise.all([
+    bytes('fullbleed.wasm'),
+    Promise.all(names.map(async name => [name, await bytes(`fonts/${name}`)])),
+  ]);
+  const module = await WebAssembly.compile(wasm);
+  return { module, fonts };
+}
+
 self.onmessage = async ({ data }) => {
   let phase = 'loading';
   try {
@@ -27,12 +40,7 @@ self.onmessage = async ({ data }) => {
     const assets = validateAssets(data.assets ?? []);
     phase = 'loading';
     self.postMessage({ type: 'progress', message: 'Loading the engine and fonts…' });
-    const names = ['Inter-Variable.ttf', 'DMSerifDisplay-Regular.ttf', 'DMSerifDisplay-Italic.ttf', 'BebasNeue-Regular.ttf'];
-    const [wasm, fonts] = await Promise.all([
-      bytes('fullbleed.wasm'),
-      Promise.all(names.map(async name => [name, await bytes(`fonts/${name}`)])),
-    ]);
-    const module = await WebAssembly.compile(wasm);
+    const { module, fonts } = await (resources ??= loadResources());
     phase = 'rendering';
     self.postMessage({ type: 'progress', message: 'Rendering your PDF…' });
     const started = performance.now();

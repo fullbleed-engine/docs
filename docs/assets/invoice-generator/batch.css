@@ -1,0 +1,141 @@
+/* The editor uses the docs theme. Only invoice.css goes into the PDFs. */
+#batch-app {
+  --ink: #153e34;
+  --muted: #48665f;
+  --edge: #c3d4cc;
+  --panel: #fff;
+  --paper: #edf3ef;
+  --field: #fbfcfa;
+  --accent: #146254;
+  --alert: #a03924;
+  color: var(--ink);
+  font-size: .75rem;
+  line-height: 1.45;
+  margin-bottom: 2rem;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+[data-md-color-scheme="slate"] #batch-app {
+  --ink: #ddf2e9;
+  --muted: #bbd0ca;
+  --edge: #47625b;
+  --panel: #172c2a;
+  --paper: #0e211e;
+  --field: #112220;
+  --accent: #89dfbd;
+  --alert: #ffbca8;
+  color-scheme: dark;
+}
+#batch-app [hidden] { display: none !important; }
+#batch-app :is(p, h1, h2) { margin: 0; color: inherit; }
+#batch-app h1 { font-size: clamp(1.45rem, 3.6vw, 2.1rem); letter-spacing: -.04em; font-weight: 720; }
+#batch-app h2 { font-size: .91rem; font-weight: 680; letter-spacing: -.02em; margin-right: auto; }
+#batch-app p { color: var(--muted); }
+#batch-app .batch-intro { margin-bottom: 1rem; }
+#batch-app .batch-intro p { margin-top: .18rem; font-size: .83rem; }
+#batch-app .batch-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+}
+#batch-app :is(.batch-controls, .batch-preview) {
+  border: 1px solid var(--edge);
+  background: var(--panel);
+  border-radius: .65rem;
+  min-width: 0;
+}
+#batch-app .batch-controls > div { padding: .9rem 1rem; display: grid; gap: .55rem; }
+#batch-app .batch-controls > div + div { border-top: 1px solid var(--edge); }
+#batch-app :is(.batch-bar, .batch-actions, .batch-code) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .45rem;
+}
+#batch-app .batch-actions { gap: .55rem; margin: .12rem 0; }
+#batch-app .batch-actions a { margin-left: .15rem; font-weight: 600; }
+#batch-app :is(button, textarea) {
+  font: inherit;
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  border-radius: .38rem;
+  background: var(--field);
+  min-width: 0;
+  padding: .45rem .72rem;
+}
+#batch-app :is(button, textarea, a):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#batch-app button { font-weight: 650; cursor: pointer; min-height: 2rem; }
+#batch-app button:enabled:hover { border-color: var(--accent); background: var(--paper); }
+#batch-app button:disabled { opacity: .6; cursor: default; }
+#batch-app .batch-accent { background: #146254; color: white; border-color: transparent; }
+#batch-app .batch-accent:enabled:hover { background: #104d42; }
+#batch-app :is(.batch-text, .batch-text:enabled:hover) {
+  border: none;
+  background: none;
+  color: var(--accent);
+  font-size: .7rem;
+  padding: 0 .15rem;
+}
+#batch-app .batch-text:enabled:hover { text-decoration: underline; }
+#batch-app .batch-small { font-size: .68rem; }
+#batch-app #paste-area { display: grid; gap: .45rem; }
+#batch-app textarea { width: 100%; font: .72rem/1.5 var(--md-code-font-family, monospace); resize: vertical; white-space: pre; overflow: auto; }
+#batch-app [role="alert"] { border-left: .15rem solid; padding-left: .5rem; color: var(--alert); }
+#batch-app #invoice-list {
+  display: grid;
+  gap: .35rem;
+  max-height: 16rem;
+  overflow-y: auto;
+  scroll-padding: .22rem;
+  padding: .22rem;
+  margin: -.22rem;
+}
+#batch-app #invoice-list:empty { display: none; }
+#batch-app #invoice-list button {
+  display: grid;
+  gap: .05rem .6rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  text-align: left;
+  font-size: .74rem;
+}
+#batch-app #invoice-list [aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--paper);
+  box-shadow: inset .16rem 0 var(--accent);
+}
+#batch-app #invoice-list span:nth-child(2) { grid-column: 1; color: var(--muted); font-weight: 450; }
+#batch-app #invoice-list span:last-child { grid-area: 1 / 2 / 3 / 3; }
+#batch-app #batch-status { margin-right: auto; font-size: .7rem; }
+#batch-app progress { accent-color: #146254; width: 100%; height: .42rem; }
+#batch-app #all-pdfs { min-height: 2.25rem; }
+#batch-app .batch-code { padding-top: .85rem; border-top: 1px solid var(--edge); margin-top: .3rem; gap: .65rem; }
+#batch-app .batch-code > div { flex: 1 1 11rem; }
+#batch-app .batch-code p { font-size: .7rem; margin-top: .2rem; }
+#batch-app .batch-preview { position: sticky; top: 5.2rem; }
+#batch-app .batch-preview .batch-bar { padding: .65rem .85rem; }
+#batch-app .batch-sheet {
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  padding: clamp(.55rem, 2vw, 1.4rem);
+  border-radius: 0 0 .65rem .65rem;
+}
+#batch-app #empty-page { color: var(--muted); min-height: 12rem; display: grid; align-items: center; }
+#batch-app #page-image { width: 100%; height: auto; display: block; box-shadow: 0 .15rem .55rem #142d2429; }
+#batch-app #pagination { justify-content: space-between; font-size: .68rem; }
+#batch-app .batch-return { display: none; }
+@media (max-width: 46rem) {
+  #batch-app .batch-return { display: block; margin-right: auto; }
+  #batch-app :is(#preview-title, #batch-title) { flex-basis: 100%; scroll-margin-top: 5rem; }
+  #batch-app .batch-review .batch-bar:first-child { column-gap: .75rem; row-gap: 0; }
+  #batch-app .batch-grid { grid-template-columns: minmax(0, 1fr); }
+  #batch-app .batch-preview { position: static; }
+  #batch-app .batch-controls > div { padding: .75rem; }
+  #batch-app button { min-height: 2.2rem; }
+  #batch-app #invoice-list button { grid-template-columns: minmax(0, 1fr) minmax(0, auto); }
+  #batch-app #invoice-list span:last-child { text-align: right; }
+  #batch-app #page-count { order: -1; flex: 0 0 100%; text-align: center; }
+  #batch-app #pagination button { flex: 1; }
+}
