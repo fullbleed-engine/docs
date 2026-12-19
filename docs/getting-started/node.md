@@ -11,7 +11,8 @@ Fullbleed renders static HTML and CSS locally using a bundled WebAssembly engine
 and fonts. This guide uses **Node package 0.12.0** and **Fullbleed 2.5.51**.
 
 Have a Markdown file? [Print your README](../guides/markdown-pdf.md#print-a-readme-from-the-terminal)
-in one command or [convert it in JavaScript](../guides/markdown-pdf.md#convert-markdown-in-javascript).
+in one command, [convert it in JavaScript](../guides/markdown-pdf.md#convert-markdown-in-javascript)
+or [preview the PDF in VS Code](../guides/markdown-pdf.md#convert-markdown-to-pdf-in-vs-code).
 
 ## Try the invoice
 

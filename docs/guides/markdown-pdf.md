@@ -1,6 +1,6 @@
 ---
-title: Markdown to PDF online, with npx or in Python
-description: Convert a README to PDF with one npx command, use the browser editor or run Python. Choose a print theme, add CSS and include local images and fonts.
+title: Markdown to PDF in VS Code, online, with npx or in Python
+description: Preview Markdown as PDF in VS Code or the browser. Print a README with npx or Python. Choose A4 or Letter, add custom CSS and include images and fonts.
 ---
 
 # Markdown to PDF
@@ -10,6 +10,7 @@ design, check each printed page, and download the PDF. The browser fetches
 the editor, engine, and bundled fonts. Your document stays on your device.
 
 [Open the Markdown editor](https://fullbleed-engine.github.io/fullbleed-node/){ .md-button .md-button--primary }
+[Use VS Code](#convert-markdown-to-pdf-in-vs-code){ .md-button }
 [Use npx](#print-a-readme-from-the-terminal){ .md-button }
 [Use Python](#convert-a-markdown-file-with-custom-css){ .md-button }
 
@@ -33,6 +34,42 @@ their text, and raw HTML appears literally.
 The editor supports up to 20 pages, 200 KiB of Markdown and 32 KiB of custom
 CSS. You can attach up to 12 pictures and 20 MiB of assets including the font.
 Save your work before leaving the tab.
+
+## Convert Markdown to PDF in VS Code
+
+Keep the printed pages beside your draft. The preview follows unsaved edits.
+Compare the [one-page field guide](https://github.com/fullbleed-engine/fullbleed-node/releases/download/vscode-v0.1.0/field.pdf)
+with its [Markdown source](https://github.com/fullbleed-engine/fullbleed-node/releases/download/vscode-v0.1.0/field-guide.md).
+To print the same file in a terminal, use the [npx command below](#print-a-readme-from-the-terminal)
+with `field-guide.md` in place of `README.md`.
+
+[Download the VSIX](https://github.com/fullbleed-engine/fullbleed-node/releases/download/vscode-v0.1.0/fullbleed-markdown-pdf.vsix){ .md-button .md-button--primary }
+[Release notes](https://github.com/fullbleed-engine/fullbleed-node/releases/tag/vscode-v0.1.0)
+
+1. In desktop VS Code 1.101 or newer, open **Extensions**. Use the **…**
+   menu to choose **Install from VSIX…** and select the downloaded file.
+2. Open a Markdown editor and run **Fullbleed: Preview Markdown as PDF**
+   from the Command Palette. Starting from scratch? Run **Fullbleed: Try
+   the Markdown PDF Sample** to open an editable copy of the field guide.
+3. Choose **Field**, **Studio** or **Ink** and check the page breaks on
+   **A4** or **Letter**. Select **Save PDF…** to choose the destination.
+   To skip the preview, run **Fullbleed: Export Markdown to PDF…** from the editor.
+
+For `![Sales](charts/sales.png)` in a saved file, use **+ Images** to select
+`charts/sales.png`. The extension only reads pictures you select. Unmatched
+images print as text after a warning. **+ Body font** accepts a TTF or OTF
+file. Close the preview to clear its selections.
+
+Set `fullbleed.printCss` to `h2 { color: #23568a }` in VS Code settings to
+change the heading color. Restricted Mode ignores that setting. The VSIX
+includes the engine and fonts and runs on the extension host, which can be
+remote for remote workspaces. A local workspace needs no PDF service or
+separate Node installation.
+
+The extension supports up to 50 pages, 200 KiB of Markdown, 32 KiB of
+custom CSS and 20 MiB of selected files including up to 12 images.
+[See the panel controls](https://github.com/fullbleed-engine/fullbleed-node/releases/download/vscode-v0.1.0/preview-dark.png) or
+[read the extension guide](https://github.com/fullbleed-engine/fullbleed-node/tree/main/extensions/vscode).
 
 ## Print a README from the terminal
 
