@@ -273,9 +273,9 @@ Pick your application stack. Generate a PDF locally or download one from the bro
 
 - **Markdown to PDF**
 
-    Print a README with one terminal command or edit a Markdown file and preview the pages in your browser.
+    Preview printed pages as you write in VS Code or your browser. Print a README with one terminal command.
 
-    [Open the editor →](https://fullbleed-engine.github.io/fullbleed-node/) · [Print with npx](guides/markdown-pdf.md#print-a-readme-from-the-terminal) · [Python guide](guides/markdown-pdf.md#convert-a-markdown-file-with-custom-css)
+    [Open the editor →](https://fullbleed-engine.github.io/fullbleed-node/) · [Use VS Code](guides/markdown-pdf.md#convert-markdown-to-pdf-in-vs-code) · [Print with npx](guides/markdown-pdf.md#print-a-readme-from-the-terminal) · [Python guide](guides/markdown-pdf.md#convert-a-markdown-file-with-custom-css)
 
 - **CSV to PDF**
 
