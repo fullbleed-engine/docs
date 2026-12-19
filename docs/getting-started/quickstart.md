@@ -6,6 +6,10 @@ search:
 ---
 # Create your first PDF in Python
 
+Want to open a finished PDF first? With [uv](https://docs.astral.sh/uv/),
+run `uvx fullbleed@2.5.55 demo`. Open `fullbleed-demo/output/invoice.pdf`.
+[Edit the data, template and colors](../cli/commands.md#demo) and render it again.
+
 Prefer to try it before setting up Python? [Open the browser playground](../playground.md)
 to edit HTML/CSS and download a PDF or runnable project. Use the
 [invoice notebook](notebook.md) to work with Python data in Colab, or
@@ -108,7 +112,8 @@ python report.py
 
 Open `output/report.pdf`. The project includes Python components, CSS, bundled Inter, Bootstrap assets, a PNG preview, and structured diagnostics. Read its `SCAFFOLDING.md` before reorganizing the project.
 
-For an invoice with editable sample data:
+The first command creates an editable invoice project. The second renders it.
+The [demo command](../cli/commands.md#demo) combines both steps in 2.5.55.
 
 ```bash
 python -m fullbleed new local invoice my-invoice

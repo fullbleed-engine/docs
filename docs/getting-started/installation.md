@@ -14,6 +14,18 @@ python -m fullbleed doctor --strict --json
 
 Use `python3` if that is your Python command. The wheel bundles the engine and fonts; the core package has no required third-party Python runtime dependencies.
 
+## Try the installed package
+
+In a folder where you can create a new project, run the following command
+with Fullbleed 2.5.55 or later.
+
+```sh
+python -m fullbleed demo
+```
+
+Open `fullbleed-demo/output/invoice.pdf`. [Try changing the tax and
+colors](../cli/commands.md#demo) to generate a second version.
+
 ## Use a virtual environment
 
 ```bash

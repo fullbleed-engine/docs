@@ -8,6 +8,50 @@ The Python wheel includes the `fullbleed` command, print engine and bundled
 fonts. Use the CLI to render local HTML/CSS, emit page previews and inspect the
 resulting PDF from a script or terminal.
 
+## Generate a PDF in one command { #demo }
+
+With [uv](https://docs.astral.sh/uv/) installed, run the Python CLI in an
+empty folder. The first run downloads the Fullbleed package.
+
+```sh
+uvx fullbleed@2.5.55 demo
+```
+
+Already installed **Fullbleed 2.5.55** with pip? Use `python -m fullbleed demo`
+instead. Both commands create a new `fullbleed-demo` folder. Open
+`fullbleed-demo/output/invoice.pdf`. Select the preview for the sample PDF.
+
+[![Northstar Studio invoice with a mountain illustration, three design services and a total of USD 1,284.50.](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.55/fullbleed-2.5.55-demo.png){ width="360" }](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.55/fullbleed-2.5.55-demo.pdf)
+
+### Make it yours
+
+1. Edit `fullbleed-demo/data.json`. For a quick check, change `tax_rate`
+   from `"0"` to `"0.075"`. Or choose **Save JSON** in the
+   [invoice editor](../invoice-generator.md) and replace `data.json` with
+   that file. The local template uses Letter paper and its own design.
+2. Edit `templates/invoice.css` inside the project. Try changing the total's
+   background from `#143e36` to `#34266b`. The illustration is inline SVG in
+   `templates/invoice.html`.
+3. From the directory where you created the project, rerun its Python script.
+
+```sh
+uv run --with fullbleed==2.5.55 fullbleed-demo/report.py
+```
+
+With pip, use `python fullbleed-demo/report.py`. With the original three
+items and 7.5% tax, the subtotal is USD 1,284.50, tax is USD 96.34 and
+the total is **USD 1,380.84**. Open `output/preview/invoice_page1.png`
+inside the project to see the result rendered from the saved PDF.
+
+The script replaces generated files in `output/`. Keep your edits in the
+templates and `data.json`. Running `demo` again refuses an existing destination.
+Use `fullbleed demo second` for a separate copy. To start with just the
+sources, use `fullbleed new invoice my-invoice`.
+
+For automation, `fullbleed demo my-project --json` returns paths to the
+PDF, page previews and project files. Inspect the result format with
+`fullbleed --schema demo`.
+
 ## Render the Northstar invoice
 
 [Download the runnable CLI project](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.52/fullbleed-2.5.52-cli-demo.zip){ .md-button .md-button--primary }
@@ -54,7 +98,7 @@ preview-refresh behavior, see the [watch-mode walkthrough](../guides/render-watc
 
 ## Command reference
 
-The reference below was imported from [v2.5.48](https://github.com/fullbleed-engine/fullbleed-official/blob/0997487693615434e8f3d45422ab5a89e67f4d71/docs/cli.md). The runnable example above is checked with **2.5.52**. Check the installed runtime for your exact version.
+The reference below was imported from [v2.5.48](https://github.com/fullbleed-engine/fullbleed-official/blob/0997487693615434e8f3d45422ab5a89e67f4d71/docs/cli.md). The standalone Northstar ZIP uses **2.5.52**. The [demo command](#demo) uses **2.5.55**. Check the installed runtime for your exact version.
 
 Executable entrypoint:
 
@@ -105,6 +149,7 @@ Asset/cache:
 
 Project generation:
 
+- [`demo`](#demo) (create and render an invoice)
 - `init`
 - `new`
 
