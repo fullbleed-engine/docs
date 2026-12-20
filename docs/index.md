@@ -38,6 +38,7 @@ for email attachments or customer downloads.
 
 Pick your application stack below, or [print HTML to PDF from the terminal](guides/html-to-pdf-cli.md)
 with a single download for Windows, macOS or Linux.
+With Pandoc you can [print Word and Markdown files with the same CSS](guides/pandoc-pdf.md).
 
 === "Browser"
 

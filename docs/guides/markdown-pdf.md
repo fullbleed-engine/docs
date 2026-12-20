@@ -15,6 +15,8 @@ browser and keeps your edits on your device.
 [Use npx](#print-a-readme-from-the-terminal){ .md-button }
 [Use Python](#convert-a-markdown-file-with-custom-css){ .md-button }
 
+Working with Word and Markdown together? [Print both with Pandoc and a shared stylesheet](pandoc-pdf.md).
+
 Already writing in a repository? [Attach a PDF to each GitHub Actions run](#print-on-github-actions).
 
 ## Print a Markdown file in your browser
