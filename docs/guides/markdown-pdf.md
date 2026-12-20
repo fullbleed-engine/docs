@@ -1,6 +1,6 @@
 ---
 title: Markdown to PDF from GitHub, VS Code, npx or Python
-description: Print a GitHub README or one section as a PDF. Add a print badge to your project, preview a local Markdown file in VS Code or use npx and Python.
+description: Print a GitHub README, a section or a Mermaid diagram as a PDF. Try the browser editor, export a Node.js project or convert Markdown with VS Code, npx and Python.
 ---
 
 # Markdown to PDF
@@ -11,6 +11,7 @@ browser and keeps your edits on your device.
 
 [Open the Markdown editor](https://fullbleed-engine.github.io/fullbleed-node/){ .md-button .md-button--primary }
 [Print from GitHub](#print-a-github-readme-as-a-pdf){ .md-button }
+[Print diagrams](#print-mermaid-diagrams-from-markdown){ .md-button }
 [Use VS Code](#convert-markdown-to-pdf-in-vs-code){ .md-button }
 [Use npx](#print-a-readme-from-the-terminal){ .md-button }
 [Use Python](#convert-a-markdown-file-with-custom-css){ .md-button }
@@ -38,6 +39,40 @@ The editor supports up to 20 pages, 200 KiB of Markdown and 32 KiB of custom
 CSS. You can attach up to 12 pictures and 20 MiB of assets including the font.
 Save your work before leaving the tab.
 
+## Print Mermaid diagrams from Markdown
+
+[Try the dispatch guide](https://fullbleed-engine.github.io/fullbleed-node/#mermaid){ .md-button .md-button--primary }
+
+Change `Pack` to `Ship` in the first diagram. The label on the **Yes** branch
+changes in the PDF preview. The diagram below it shows the store booking a
+pickup and the carrier returning a tracking number.
+
+For your own file, open the Markdown, turn on **Mermaid diagrams** below the
+editor and put the diagram in a code block marked `mermaid`.
+
+````markdown
+```mermaid
+flowchart LR
+    A[New order] --> B{In stock?}
+    B -->|Yes| C[Pack]
+    B -->|No| D[Hold]
+```
+````
+
+Choose **Download PDF** or **Export project**. The project includes the
+diagram converter and a lockfile. With Node.js 22 or newer, run
+`npm ci --ignore-scripts` in the extracted folder, then `npm run render`.
+Edit the diagram in `document.md` and run the second command again to
+regenerate `document.pdf`.
+
+The [converter](https://github.com/fullbleed-engine/fullbleed-node/tree/main/examples/markdown#print-mermaid-diagrams)
+handles a subset of flowcharts, sequence, state, class and entity relationship
+diagrams. Use up to six per file, each within 80 lines and 8,192 characters.
+Leave out custom styles and actions. Check the labels and connectors against
+the source and include a text description for readers who cannot see the diagram.
+Turn off **Mermaid diagrams** to print the code. The standard Markdown CLI
+also prints the code.
+
 ## Print a GitHub README as a PDF
 
 Give readers a printable copy of your setup instructions or release notes.
@@ -57,7 +92,9 @@ Try the sample, then choose **Open file** to load the Markdown from GitHub.
 
 ### Add a print badge to your README
 
-Select **Copy README badge** and paste the Markdown into your project. For a
+If your file includes diagrams, enable **Mermaid diagrams** to save the
+setting in the link. Select **Copy README badge** and paste the Markdown
+into your project. For a
 plain link, use **Copy print link**. Readers see the file name and choose
 whether to load it. No build step or GitHub account is required to read it.
 
