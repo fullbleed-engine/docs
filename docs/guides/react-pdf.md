@@ -1,9 +1,114 @@
 ---
 title: React PDF components with live previews
-description: Build PDFs with typed components in React. Edit invoice data, preview and download locally, or customize the JSX document and styles in the complete online project.
+description: Print a React component to PDF with JSX and CSS in a browser or Node.js. Try a live ticket, download the project or customize a TypeScript invoice.
 ---
 
 # Build PDFs with components in React
+
+Print a component from an existing React app, or generate the same design on a
+Node.js server. Both paths accept ordinary JSX and a print stylesheet. The
+[TypeScript invoice starter](#build-an-invoice-with-document-components) below
+also shows how to build a dedicated template with Fullbleed UI.
+
+## Print an existing React component
+
+[Edit a workshop ticket](https://fullbleed-engine.github.io/fullbleed-node/react/){ .md-button .md-button--primary }
+[Download the React project](https://fullbleed-engine.github.io/fullbleed-node/react/fullbleed-react.zip){ .md-button }
+
+Change the guest name or seat, then choose **Preview printed page** and
+**Download PDF**. Compare your ticket with the
+[sample PDF](https://fullbleed-engine.github.io/fullbleed-node/react/ticket.pdf).
+Look in [Ticket.jsx](https://github.com/fullbleed-engine/fullbleed-node/blob/v0.14.0/examples/react-print/Ticket.jsx)
+for the markup and [ticket.css](https://github.com/fullbleed-engine/fullbleed-node/blob/v0.14.0/examples/react-print/ticket.css)
+for the 6&nbsp;×&nbsp;3½ inch page. To run the project with Node.js 22 or newer,
+extract the ZIP and run these commands inside `fullbleed-react`.
+
+```sh
+npm ci
+npm run pdf
+npm start
+```
+
+Open `ticket.pdf` for the server result. Visit http://127.0.0.1:5080/ for the
+interactive version. The project uses Fullbleed **0.14.0** and React **19.3.0**.
+
+### Add a download button to your app
+
+In an app with React and React DOM 18.2 or 19, install Fullbleed and copy
+the browser worker, engine and fonts into your static files.
+
+```sh
+npm install fullbleed@0.14.0
+npx fullbleed-browser-assets public/fullbleed
+```
+
+Serve `public/` at the site root on HTTPS or localhost. Recopy the assets when
+you upgrade. For an app under a subpath, pass a same-origin folder ending in
+a slash, such as `assetBaseUrl="/shop/fullbleed/"`.
+
+Save this shared design as `Pass.jsx`.
+
+```jsx
+export const css = `@page { size: 6in 3.5in; margin: 12mm }
+  .guest { color: #17365c; font: bold 24pt Inter }
+  .seat { border-top: 2pt solid #dd4726; padding-top: 10pt }`;
+
+export function Pass({ guest, seat }) {
+  return <article>
+    <h1 className="guest">{guest}</h1>
+    <p className="seat">Print workshop · Seat {seat}</p>
+  </article>;
+}
+```
+
+React turns `className="guest"` into `class="guest"`. The **`.guest` rule in
+`css`** sets the PDF heading color and size. Inline styles also travel with the
+markup. The app’s stylesheets and computed layout stay on screen.
+
+In a client component, put a ref around the part you want to print.
+
+```jsx
+'use client';
+import { useRef } from 'react';
+import { PdfDownloadButton } from 'fullbleed/react';
+import { Pass, css } from './Pass.jsx';
+
+export default function DownloadPass({ guest = 'Ellis', seat = 'B07' }) {
+  const target = useRef(null);
+  return <>
+    <div ref={target}><Pass guest={guest} seat={seat} /></div>
+    <PdfDownloadButton targetRef={target} css={css} fileName="pass.pdf">
+      Save pass
+    </PdfDownloadButton>
+  </>;
+}
+```
+
+The button reads the selected HTML on click and renders locally in a worker.
+If the content changes mid-render, click again to get the current version.
+Keep inputs and private fields outside the print tree. Print form values
+as text. For custom previews and cancellation, see
+[the `usePdf` hook](https://github.com/fullbleed-engine/fullbleed-node/blob/v0.14.0/docs/react.md#custom-controls-and-previews).
+
+### Generate the PDF on the server
+
+In a Node.js project with a JSX build, pass the same component and CSS to
+`renderReactPdf`. The server path needs no public assets directory.
+
+```jsx
+import { writeFile } from 'node:fs/promises';
+import { renderReactPdf } from 'fullbleed/react/server';
+import { Pass, css } from './Pass.jsx';
+
+const { pdf } = await renderReactPdf(<Pass guest="Ellis" seat="B07" />, { css });
+await writeFile('pass.pdf', pdf, { flag: 'wx' });
+```
+
+Fetch the data first. React produces static markup on the calling thread
+and can print a Suspense fallback. Use trusted, synchronous components.
+Browser-only filters such as `data-fullbleed-skip` do not apply on the server.
+
+## Build an invoice with document components
 
 Write a PDF template with typed function components and connect it to a React
 form. Change line items, mark an invoice paid, or choose a color and watch the
