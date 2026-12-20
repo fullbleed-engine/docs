@@ -69,8 +69,9 @@ With Pandoc you can [print Word and Markdown files with the same CSS](guides/pan
     and report, editable templates, previews, cancellation, and PDF downloads.
     Build it with `npm run build` and serve the result as a static site.
 
-    Using React? [Edit the complete React project online](assets/react-starter/edit-online.html)
-    in StackBlitz, with TypeScript and automatic PDF previews.
+    Using React? [Print a component with JSX and CSS](guides/react-pdf.md#print-an-existing-react-component)
+    or [edit the workshop ticket](https://fullbleed-engine.github.io/fullbleed-node/react/).
+    You can also [edit the TypeScript invoice in StackBlitz](assets/react-starter/edit-online.html).
 
     Using Vue? [Edit the complete Vue project online](assets/vue-starter/edit-online.html)
     with reactive form fields, automatic previews, and a reusable composable.
@@ -129,7 +130,7 @@ With Pandoc you can [print Word and Markdown files with the same CSS](guides/pan
     With Node.js 22 or newer, generate the Northstar invoice and its editable project in one command.
 
     ```sh
-    npx fullbleed@0.13.0 demo
+    npx fullbleed@0.14.0 demo
     ```
 
     Open `fullbleed-demo/invoice.pdf`. [Edit the invoice or render your own HTML](getting-started/node.md#try-the-invoice).

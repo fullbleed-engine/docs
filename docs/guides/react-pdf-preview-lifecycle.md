@@ -5,6 +5,11 @@ description: Connect React form state to a PDF download with debouncing, cancell
 
 # Keep a React PDF download in sync with your form
 
+Using Fullbleed 0.14.0 or newer? [Print a component with `PdfDownloadButton`](react-pdf.md#print-an-existing-react-component)
+or use [`usePdf`](https://github.com/fullbleed-engine/fullbleed-node/blob/v0.14.0/docs/react.md#custom-controls-and-previews)
+for custom controls. This guide walks through the lifecycle in the older
+TypeScript starter.
+
 A customer name changes while a PDF is rendering. The old document must not
 become the download for the new form. Closing the editor should also stop its
 pending work and release its preview URLs.
