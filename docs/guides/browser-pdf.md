@@ -18,25 +18,36 @@ to manage the worker assets yourself.
 Set the journal quantity to four and choose **Download PDF**. Look for
 **$86.00** in the A5 receipt. Try selecting the item names in your PDF reader.
 
-Extract the ZIP. Open `minimal.html` for a small example or `index.html`
-for the complete receipt. Copy `fullbleed.js` next to your own page and
-give the content a unique ID. The button reads the article when clicked.
+### Copy this into a page
+
+Paste this example into a page served over HTTPS or localhost. Choose
+**Download PDF** to save a 105 × 52 mm receipt as `receipt.pdf`. Edit the price in the article and
+click again to print the updated amount.
 
 ```html
 <article id="order">
+  <small>FERN PRESS / PAID</small>
   <h1>Order 1042</h1>
   <p>Field journal · $18.00</p>
   <p data-fullbleed-skip>Internal note</p>
 </article>
 <style id="paper" media="print">
-  @page { size: A5; margin: 14mm; }
-  h1 { font: 28pt "DM Serif Display"; color: #183933; }
+  @page { size: 105mm 52mm; margin: 0; }
+  #order {
+    box-sizing: border-box; height: 52mm; padding: 8mm 9mm;
+    color: #173d32; background: #f9f4e8; border-left: 4mm solid #ce4925;
+  }
+  #order small { color: #ad3b1c; font: bold 9pt Inter; letter-spacing: 1.2pt; }
+  #order h1 { font: 30pt "DM Serif Display"; margin: 3mm 0 4mm; }
+  #order p { border-top: 1pt solid; padding-top: 3mm; font-size: 13pt; }
 </style>
 <button type="button" data-fullbleed="order"
         data-fullbleed-style="paper" data-fullbleed-file="receipt.pdf">
   Download PDF
 </button>
-<script defer src="./fullbleed.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/fullbleed@0.13.0/dist/button.js"
+        integrity="sha384-OO2faLjtvXR3TKAlWGwLHNMoC7ss4wOFyaRXhwEiSNnpIjAe3mjkU5QfGQ90xyxY"
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 ```
 
 `data-fullbleed="order"` selects the article. `data-fullbleed-style="paper"`
@@ -49,13 +60,30 @@ to leave a section out, or target a separate `<template>` containing only
 the printable content. For a logo, use inline SVG or an embedded image.
 The renderer does not fetch image URLs.
 
-The self-hosted script includes the engine, fonts and notices in about
-9.6 MB before compression. Serve it over HTTPS or localhost. A click
-allows up to 40 pages and 30 seconds. Review the
-[hosting and JavaScript API guide](https://github.com/fullbleed-engine/fullbleed-node/tree/main/examples/button)
-for Blob worker permissions, previews and cancellation.
-[Check the script version and hashes](https://fullbleed-engine.github.io/fullbleed-node/button/checksums.json)
-before deploying your copy.
+The script is about 45 KB before compression. The first click loads the
+WebAssembly engine and four fonts from jsDelivr. The worker checks their
+hashes before rendering. The CDN sees requests for these files. The order
+and PDF stay in the browser. Keep the version and `integrity` value together
+when updating the script. Each click allows up to 40 pages and 30 seconds.
+
+### Host it yourself or work offline
+
+To keep requests on your domain, follow the [static hosting guide](https://github.com/fullbleed-engine/fullbleed-node/blob/v0.13.0/docs/browser.md#hosting-the-button).
+It covers the package layout, Blob worker permissions and caching.
+
+For offline use, extract the [example ZIP](https://fullbleed-engine.github.io/fullbleed-node/button/fullbleed-button.zip).
+Open `minimal.html` for the small example or `index.html` for the complete
+receipt. Copy `fullbleed.js` beside your own page and **replace** the script
+tag above with this one.
+
+```html
+<script defer src="./fullbleed.js"></script>
+```
+
+The offline file includes the engine, fonts and notices in about 9.6 MB
+before compression. [Check its hashes](https://fullbleed-engine.github.io/fullbleed-node/button/checksums.json)
+and see the [JavaScript API](https://github.com/fullbleed-engine/fullbleed-node/tree/v0.13.0/examples/button)
+for previews and cancellation.
 
 ## Try the browser starter
 
@@ -99,7 +127,7 @@ decorations through nested spans. See the
 [text-decoration checks](https://github.com/fullbleed-engine/fullbleed-node/blob/v0.8.4/docs/text-decorations.md).
 It also includes the earlier quotation, table-wrapping and pagination fixes.
 For an existing project, follow the
-[current browser installation guide](https://github.com/fullbleed-engine/fullbleed-node/blob/v0.8.4/docs/browser.md)
+[current browser installation guide](https://github.com/fullbleed-engine/fullbleed-node/blob/v0.13.0/docs/browser.md)
 and recopy the browser runtime after upgrading.
 
 ## Edit the project online

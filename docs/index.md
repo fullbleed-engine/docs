@@ -127,7 +127,7 @@ Pick your application stack. Generate a PDF locally or download one from the bro
     With Node.js 22 or newer, generate the Northstar invoice and its editable project in one command.
 
     ```sh
-    npx fullbleed@0.12.1 demo
+    npx fullbleed@0.13.0 demo
     ```
 
     Open `fullbleed-demo/invoice.pdf`. [Edit the invoice or render your own HTML](getting-started/node.md#try-the-invoice).
