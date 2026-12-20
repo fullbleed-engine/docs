@@ -31,6 +31,9 @@ For amounts calculated from application data, use the
 [Python invoice examples](invoices.md) or the
 [FastAPI, Flask, and Django starter](web-frameworks.md).
 
+Using **wkhtmltopdf or Python pdfkit**? [Compare a two-page report offline](wkhtmltopdf-to-fullbleed.md)
+and try the same page options with your HTML.
+
 Already have a WeasyPrint template? [Compare it with Fullbleed locally](weasyprint-to-fullbleed.md).
 The two-page example shows how a single item can move to a different sheet
 even when page counts match.

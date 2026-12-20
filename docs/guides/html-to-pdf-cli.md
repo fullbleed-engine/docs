@@ -105,6 +105,9 @@ fullbleed-print report.html report.pdf --css print.css --preview pages --dpi 144
 - Relative image paths start in the HTML file's directory. Command arguments
   are relative to the directory where you run the command.
 
+Moving a **wkhtmltopdf** job? [Translate its flags to print CSS](wkhtmltopdf-to-fullbleed.md#export-the-page-css-and-remove-the-adapter)
+and compare the paper size, margins and page numbers with your old PDF.
+
 ## Print from a pipe
 
 In a POSIX shell, use `-` for stdin. A template generator can take the place of `printf`.
