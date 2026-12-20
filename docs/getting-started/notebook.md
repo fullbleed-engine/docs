@@ -7,6 +7,9 @@ description: Edit invoice data, generate a PDF, preview it, and download it in a
 Make a real PDF invoice in a notebook. Edit the customer and line items, change
 the HTML/CSS, then render, preview, and download the result.
 
+To print a notebook you already have, [export a saved Jupyter notebook to PDF](../guides/matplotlib-pdf.md#export-a-jupyter-notebook-to-pdf).
+Keep the code for review or hide it for a report with the saved charts and tables.
+
 For an instant HTML/CSS editor with no sign-in, [try the local browser playground](../playground.md).
 
 To author with Python components, [try the component notebook](component-notebook.md).
