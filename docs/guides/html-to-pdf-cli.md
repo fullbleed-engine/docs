@@ -1,0 +1,100 @@
+---
+title: Print HTML to PDF from the command line
+description: Convert local HTML and CSS to PDF from the terminal on Windows, macOS and Linux. Download a single executable, edit an invoice and save PNG proofs.
+---
+
+# Print HTML to PDF from the command line
+
+Download one executable, open a terminal and run `fullbleed-print demo`.
+You get an invoice you can edit, a PDF you can send and a PNG you can inspect.
+The command runs locally with its own fonts and layout engine.
+
+[View the invoice PDF](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.1.0/invoice.pdf){ .md-button .md-button--primary }
+[Open the PNG preview](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.1.0/invoice.png){ .md-button }
+
+## Download for your computer
+
+Choose the 0.1.0 archive for your processor. These binaries are unsigned.
+Compare the archive's SHA-256 with [SHA256SUMS](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.1.0/SHA256SUMS)
+before extracting it.
+
+| System | Intel / AMD 64-bit | ARM64 |
+| --- | --- | --- |
+| Linux | [Linux x86_64](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.1.0/fullbleed-print-0.1.0-linux-x86_64.tar.gz) | [Linux arm64](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.1.0/fullbleed-print-0.1.0-linux-arm64.tar.gz) |
+| macOS | [macOS x86_64](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.1.0/fullbleed-print-0.1.0-macos-x86_64.tar.gz) | [macOS Apple silicon](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.1.0/fullbleed-print-0.1.0-macos-arm64.tar.gz) |
+| Windows | [Windows x86_64](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.1.0/fullbleed-print-0.1.0-windows-x86_64.zip) | [Windows arm64](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.1.0/fullbleed-print-0.1.0-windows-arm64.zip) |
+
+Open a terminal in the extracted folder. For Windows PowerShell, use
+`.\fullbleed-print.exe` in place of `./fullbleed-print` in the examples below.
+
+```sh
+./fullbleed-print demo
+```
+
+The command creates a new `fullbleed-demo` folder. Open `invoice.pdf` inside it.
+The heading uses Bebas Neue, the studio name uses DM Serif Display and the
+line items use Inter. All three families ship inside the executable.
+
+To build with Rust, extract the [source archive for 0.1.0](https://github.com/fullbleed-engine/fullbleed-official/archive/refs/tags/fullbleed-print-v0.1.0.tar.gz)
+and run `cargo install --locked --path packages/fullbleed-print` from the top
+directory of that checkout. Then use `fullbleed-print` from your PATH.
+[Read the source](https://github.com/fullbleed-engine/fullbleed-official/tree/fullbleed-print-v0.1.0/packages/fullbleed-print).
+
+## Edit the invoice and check that it fits
+
+Open `fullbleed-demo/invoice.html` in a text editor. Change `Maple &amp; Finch`
+to your customer's name. To try a different paper color, open
+`fullbleed-demo/invoice.css` and change `#f8f5ec` to `#ffffff`.
+From the same terminal, print the revision.
+
+```sh
+./fullbleed-print fullbleed-demo/invoice.html revision.pdf --css fullbleed-demo/invoice.css --max-pages 1 --preview proof
+```
+
+Open `proof/page-1.png`. That preview comes from the saved `revision.pdf`.
+If the output exceeds one page, the command stops before writing the PDF.
+This template has a fixed height, so check the preview for clipped text too.
+Use fresh output names. The command refuses to replace files or reuse a
+preview folder.
+
+## Print a local file
+
+```sh
+./fullbleed-print report.html report.pdf --css print.css --preview pages --dpi 144
+```
+
+- Use `@page { size: Letter; margin: 0.7in }` in `print.css` to set the paper and margins.
+  Repeat `--css` to add more stylesheets in order.
+- Register an extra font with `--font Brand.ttf` and select its family in CSS.
+  Repeat the flag for additional faces. Missing glyphs reported by the engine
+  stop the export and the error lists their Unicode values.
+- Relative image paths start in the HTML file's directory. Command arguments
+  are relative to the directory where you run the command.
+
+## Print from a pipe
+
+In a POSIX shell, use `-` for stdin. A template generator can take the place of `printf`.
+
+```sh
+printf '%s\n' '<h1>Receipt 1042</h1><p>Paid in full.</p>' | ./fullbleed-print - receipt.pdf
+```
+
+Use `-` as the second argument to send PDF bytes to a pipe. Diagnostics go to
+stderr. For Windows PowerShell, choose a PDF file as the destination. Preview
+generation requires a PDF file. With stdin, relative images come from the
+working directory.
+
+## Before automating
+
+Print **trusted local documents**. Templates can read local images.
+The command accepts static HTML and CSS. For a live website that depends
+on JavaScript, use a browser.
+
+Check the exit code before sending a document. Zero means success, 1 indicates
+a rendering or file error, and 2 indicates invalid arguments. A preview error
+can leave the PDF on disk. The page limit runs after layout and does not bound
+memory or execution time.
+
+For multiple recipients, see [batch PDFs in Python](compiled-batches.md).
+For [Python](../getting-started/quickstart.md) use the `fullbleed` package,
+which includes a separate CLI.
