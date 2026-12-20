@@ -1,6 +1,6 @@
 ---
-title: PDF generation for Python, Rust, JavaScript, and C#
-description: Generate PDFs from HTML/CSS in Python, Rust, JavaScript, and C#. Build invoices, reports, and print documents with bundled fonts, reusable templates, and local output.
+title: PDF generation for Python, Go, Rust, JavaScript and C#
+description: Generate PDFs from HTML and CSS in Python, Go, Rust, JavaScript and C#. Try editable invoices and reports with bundled fonts and local rendering.
 hide:
   - toc
 ---
@@ -16,7 +16,7 @@ hide:
 [Choose your language](#choose-your-language){ .md-button .md-button--primary }
 [Try the PDF playground](playground.md){ .md-button }
 
-Python, Rust, Node.js, C#, and browser JavaScript. One print engine.
+Python, Go, Rust, Node.js, C# and browser JavaScript. One print engine.
 </div>
 <figure markdown>
 [![Northstar Studio invoice with editorial typography, vermilion rules, and a forest-green total panel.](assets/showcase/invoice-1.png)](assets/showcase/invoice.pdf)
@@ -165,6 +165,20 @@ Pick your application stack. Generate a PDF locally or download one from the bro
     Open `invoice.pdf` or its `invoice.png` preview. This API covers ordinary PDF rendering and previews.
 
     [Node.js quickstart →](getting-started/node.md) · [Next.js PDF downloads](guides/nextjs-pdf.md)
+
+=== "Go"
+
+    With Go 1.25 or newer, print the Northstar invoice and save its editable template.
+
+    ```sh
+    go run github.com/fullbleed-engine/fullbleed-go/examples/invoice@v0.1.0
+    ```
+
+    Open `fullbleed-demo/invoice.pdf`. The same folder contains a PNG preview,
+    a Go HTML template and a stylesheet. Your binary includes the engine and fonts.
+    Rendering works offline with CGO disabled.
+
+    [Go quickstart →](getting-started/go.md) · [Go API](https://pkg.go.dev/github.com/fullbleed-engine/fullbleed-go)
 
 === "Rust"
 
