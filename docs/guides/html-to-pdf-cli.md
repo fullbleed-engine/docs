@@ -1,20 +1,45 @@
 ---
 title: Print HTML to PDF from the command line
-description: Convert local HTML and CSS to PDF from the terminal on Windows, macOS and Linux. Download a single executable, edit an invoice and save PNG proofs.
+description: Convert local HTML and CSS to PDF from the terminal on Windows, macOS and Linux. Install with Homebrew, Scoop or a direct download. Edit an invoice and preview the PDF.
 ---
 
 # Print HTML to PDF from the command line
 
-Download one executable, open a terminal and run `fullbleed-print demo`.
+Run `fullbleed-print demo` in an empty directory.
 You get an invoice you can edit, a PDF you can send and a PNG you can inspect.
 The command runs locally with its own fonts and layout engine.
 
 [View the invoice PDF](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.2.0/invoice.pdf){ .md-button .md-button--primary }
 [Open the PNG preview](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.2.0/invoice.png){ .md-button }
 
-## Download for your computer
+## Install Fullbleed Print
 
-Choose the 0.2.0 archive for your processor. These binaries are unsigned.
+### macOS and Linux
+
+With [Homebrew](https://brew.sh/), run
+
+```sh
+brew install fullbleed-engine/tap/fullbleed-print
+```
+
+### Windows
+
+With [Scoop](https://scoop.sh/), add the Fullbleed bucket once and install the command.
+
+```powershell
+scoop bucket add fullbleed https://github.com/fullbleed-engine/homebrew-tap
+scoop install fullbleed/fullbleed-print
+```
+
+Both installers use the [package definitions maintained by Fullbleed](https://github.com/fullbleed-engine/homebrew-tap).
+They choose the archive for your processor and check its SHA-256. The prebuilt
+executables are unsigned. [See the six installation tests](https://github.com/fullbleed-engine/homebrew-tap/actions/runs/50612405054).
+
+[Make your first PDF](#make-your-first-pdf) or choose another way to install.
+
+### Download for your computer
+
+For a direct download, choose the 0.2.0 archive for your processor.
 Compare the archive's SHA-256 with [SHA256SUMS](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.2.0/SHA256SUMS)
 before extracting it.
 
@@ -24,21 +49,28 @@ before extracting it.
 | macOS | [macOS x86_64](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.2.0/fullbleed-print-0.2.0-macos-x86_64.tar.gz) | [macOS Apple silicon](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.2.0/fullbleed-print-0.2.0-macos-arm64.tar.gz) |
 | Windows | [Windows x86_64](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.2.0/fullbleed-print-0.2.0-windows-x86_64.zip) | [Windows arm64](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.2.0/fullbleed-print-0.2.0-windows-arm64.zip) |
 
-Open a terminal in the extracted folder. For Windows PowerShell, use
-`.\fullbleed-print.exe` in place of `./fullbleed-print` in the examples below.
+Open a terminal in the extracted folder. In the examples below, replace
+`fullbleed-print` with `./fullbleed-print` on macOS and Linux or
+`.\fullbleed-print.exe` in Windows PowerShell.
 
-```sh
-./fullbleed-print demo
-```
-
-The command creates a new `fullbleed-demo` folder. Open `invoice.pdf` inside it.
-The heading uses Bebas Neue, the studio name uses DM Serif Display and the
-line items use Inter. All three families ship inside the executable.
+### Build from source
 
 To build with Rust, extract the [source archive for 0.2.0](https://github.com/fullbleed-engine/fullbleed-official/archive/refs/tags/fullbleed-print-v0.2.0.tar.gz)
 and run `cargo install --locked --path packages/fullbleed-print` from the top
 directory of that checkout. Then use `fullbleed-print` from your PATH.
 [Read the source](https://github.com/fullbleed-engine/fullbleed-official/tree/fullbleed-print-v0.2.0/packages/fullbleed-print).
+
+## Make your first PDF
+
+Run this once in a folder that doesn't already contain `fullbleed-demo`.
+
+```sh
+fullbleed-print demo
+```
+
+The command creates a new `fullbleed-demo` folder. Open `invoice.pdf` inside it.
+The heading uses Bebas Neue, the studio name uses DM Serif Display and the
+line items use Inter. All three families ship inside the executable.
 
 Have a draft instead of HTML? [Turn a Word document, OpenDocument file or Markdown draft into a report with Pandoc](pandoc-pdf.md).
 
@@ -50,7 +82,7 @@ to your customer's name. To try a different paper color, open
 From the same terminal, print the revision.
 
 ```sh
-./fullbleed-print fullbleed-demo/invoice.html revision.pdf --css fullbleed-demo/invoice.css --max-pages 1 --preview proof
+fullbleed-print fullbleed-demo/invoice.html revision.pdf --css fullbleed-demo/invoice.css --max-pages 1 --preview proof
 ```
 
 Open `proof/page-1.png`. That preview comes from the saved `revision.pdf`.
@@ -62,7 +94,7 @@ preview folder.
 ## Print a local file
 
 ```sh
-./fullbleed-print report.html report.pdf --css print.css --preview pages --dpi 144
+fullbleed-print report.html report.pdf --css print.css --preview pages --dpi 144
 ```
 
 - Use `@page { size: Letter; margin: 0.7in }` in `print.css` to set the paper and margins.
@@ -78,7 +110,7 @@ preview folder.
 In a POSIX shell, use `-` for stdin. A template generator can take the place of `printf`.
 
 ```sh
-printf '%s\n' '<h1>Receipt 1042</h1><p>Paid in full.</p>' | ./fullbleed-print - receipt.pdf
+printf '%s\n' '<h1>Receipt 1042</h1><p>Paid in full.</p>' | fullbleed-print - receipt.pdf
 ```
 
 Use `-` as the second argument to send PDF bytes to a pipe. Diagnostics go to

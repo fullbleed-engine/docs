@@ -19,16 +19,18 @@ Open the `rendered` folder to compare how the titles, images and tables flow.
 
 ## Print the Word draft
 
-1. [Download Fullbleed Print 0.2.0](html-to-pdf-cli.md#download-for-your-computer) and extract it.
+1. [Install Fullbleed Print](html-to-pdf-cli.md#install-fullbleed-print) with Homebrew,
+   Scoop or a [direct download](html-to-pdf-cli.md#download-for-your-computer).
 2. [Install Pandoc](https://pandoc.org/installing.html) and check `pandoc --version`.
    Use 3.6 or newer for the full example. The official binaries include the
    data files the readers need.
-3. Extract the example files beside the executable. Open a terminal in that
-   folder. In Windows PowerShell, replace `./fullbleed-print` with
-   `.\fullbleed-print.exe`.
+3. Extract the example files and open a terminal in the folder with `activity.docx`.
+   If you downloaded the executable directly, place it in the same folder.
+   In that case, use `./fullbleed-print` on macOS and Linux or `.\fullbleed-print.exe`
+   in Windows PowerShell in place of `fullbleed-print` below.
 
 ```sh
-./fullbleed-print activity.docx report.pdf --preview pages
+fullbleed-print activity.docx report.pdf --preview pages
 ```
 
 Open `report.pdf` and `pages/page-1.png`. The proof comes from the saved PDF.
@@ -44,8 +46,8 @@ Each `--css` file adds rules after those defaults. The included `handout.css`
 switches to US Letter paper, sans-serif headings and a darker table header.
 
 ```sh
-./fullbleed-print activity.odt handout.pdf --css handout.css
-./fullbleed-print activity.docx review.pdf --css handout.css
+fullbleed-print activity.odt handout.pdf --css handout.css
+fullbleed-print activity.docx review.pdf --css handout.css
 ```
 
 The files can have different title treatments because the readers can return
@@ -55,7 +57,7 @@ document gives the reader more information than a manually enlarged paragraph.
 ## Check the page count in a script
 
 ```sh
-./fullbleed-print activity.md notes.pdf --max-pages 1 --preview proof --dpi 144
+fullbleed-print activity.md notes.pdf --max-pages 1 --preview proof --dpi 144
 ```
 
 Keep `counts.png` beside `activity.md`. For your own Markdown, use paths
@@ -80,7 +82,7 @@ For stdin, pass `--from markdown`, `--from docx` or `--from odt`.
 For example, in a POSIX shell you can pipe an editor's output to the command.
 
 ```sh
-printf '%s\n' '# Weekly notes' '' 'The crossing reopened on Friday.' | ./fullbleed-print --from markdown - weekly.pdf
+printf '%s\n' '# Weekly notes' '' 'The crossing reopened on Friday.' | fullbleed-print --from markdown - weekly.pdf
 ```
 
 Use trusted files. Fullbleed Print asks Pandoc to read with `--sandbox` and
