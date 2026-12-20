@@ -1,6 +1,6 @@
 ---
 title: Numbered PDF reports with HTML and CSS in Python
-description: Build a PDF report with automatic numbering in Python and CSS. Download the example and learn how to show a logo once or on every page.
+description: Number chapters, table rows, footnotes and pages in a PDF with Python and print CSS. Download the editable report and try a short footnote example.
 ---
 
 # Numbered reports with print CSS
@@ -177,6 +177,73 @@ the package version, PDF hashes, and scoped checks.
 For data-driven documents, see [invoices](invoices.md) and
 [variable-data documents](bank-statements.md). For a Markdown content workflow,
 start with the [Markdown brief](markdown-pdf.md).
+
+## Add numbered footnotes to a PDF
+
+Put each note immediately after the text it explains. `float: footnote`
+leaves a numbered call in the sentence and moves the note to the bottom
+of the page. `@footnote` sets the rule and the space above the notes.
+
+Run this standalone Python example to make `survey.pdf`. The numbers in
+the sentence and the square brackets come from the same footnote counter.
+
+```python
+from pathlib import Path
+
+import fullbleed
+
+html = """
+<h1>Harbor survey</h1>
+<p>We saw 42 nests<span class="note">North spit.</span>
+and 17 chicks<span class="note">June log.</span>
+at low tide.<span class="note">Tide table, 08:20.</span></p>
+"""
+css = r"""
+@page {
+  size: 240pt 184pt;
+  margin: 20pt;
+  @footnote { border-top: 1pt solid #14706b; padding-top: 5pt; }
+}
+* { margin: 0 }
+body { font: 12pt/16pt Helvetica; color: #102d42 }
+h1 { font-size: 20pt; line-height: 26pt; margin-bottom: 6pt }
+p { width: 181pt }
+.note {
+  float: footnote;
+  footnote-display: compact;
+  font-size: 10pt;
+  line-height: 14pt;
+}
+.note::footnote-call {
+  color: #14706b;
+  vertical-align: super;
+  font-size: 8pt;
+}
+.note::footnote-marker {
+  content: "\00a0[" counter(footnote) "] ";
+  color: #14706b;
+}
+"""
+pdf = fullbleed.PdfEngine().render_pdf(html, css)
+Path("survey.pdf").write_bytes(pdf)
+```
+
+With `compact`, the first two notes share a row. The tide table starts
+the next row. The CSS escape `\00a0` inserts a nonbreaking space before
+each bracket. Keep the `r` on the CSS string so Python passes that escape
+through to the renderer.
+
+Try either change on its own and run the script again.
+
+| Change | What to look for in `survey.pdf` |
+| --- | --- |
+| Replace `compact` with `block` | Each of the three notes gets its own row on page 1. |
+| Add `max-height: 20pt` inside `@footnote` | The 1pt rule, 5pt padding and one 14pt row fit exactly. The third note moves to page 2 and keeps its number. |
+
+These results were checked with Fullbleed **2.5.56**. On that release,
+keep `footnote-display` with `float: footnote` in the same rule and use
+`compact` for notes that may need another row. A separate display rule
+can be dropped, and `inline` can clip the last note.
 
 ## Show a logo once or on every page
 
