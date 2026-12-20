@@ -10,6 +10,8 @@ them: headings, commentary, tables, explicit fonts and page numbers. This exampl
 generates a two-page operations brief from local JSON with **Fullbleed 2.5.14 and
 Matplotlib 3.11.2**. All names and data are fictional.
 
+Already have an `.ipynb` file? [Export the saved notebook](#export-a-jupyter-notebook-to-pdf) with its plots and tables.
+
 [Download the report project](../assets/matplotlib-report/project.zip){ .md-button .md-button--primary }
 [Open the two-page PDF](../assets/matplotlib-report/report.pdf){ .md-button }
 
@@ -124,6 +126,46 @@ between Windows and Linux. The project pins its dependencies, uses an explicit f
 file and verifies repeated SVG/PDF hashes. Updating Matplotlib, FreeType, fonts
 or the renderer can still change geometry or bytes; review new output before
 replacing a baseline.
+
+## Export a Jupyter notebook to PDF
+
+Save the notebook with its outputs. Fullbleed Notebook reads the `.ipynb`
+on your machine and prints the saved chart, table and Markdown. You can
+export without starting a kernel, installing TeX or opening a browser.
+
+Try the same analysis with two audiences. The
+[one-page report](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-notebook-v0.1.0/harbor.pdf)
+shows how ferry traffic changed over the weekend. The
+[two-page review copy](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-notebook-v0.1.0/harbor-code.pdf)
+includes the Python that produced the chart and table. The data is simulated.
+
+[Download harbor.ipynb](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-notebook-v0.1.0/harbor.ipynb){ .md-button .md-button--primary }
+
+In the download folder, use Python 3.11 in a fresh environment. Install the
+optional package from its GitHub release. Both commands use the same saved data.
+
+```sh
+python -m pip install "https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-notebook-v0.1.0/fullbleed_notebook-0.1.0-py3-none-any.whl"
+fullbleed-notebook harbor.ipynb --no-input -o report.pdf
+fullbleed-notebook harbor.ipynb -o review.pdf
+```
+
+If you already use **nbconvert**, install the Jupyter extra in its environment.
+
+```sh
+python -m pip install "fullbleed-notebook[jupyter] @ https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-notebook-v0.1.0/fullbleed_notebook-0.1.0-py3-none-any.whl"
+jupyter nbconvert --to fullbleed --no-input --output-dir reports harbor.ipynb
+```
+
+**Missing a figure or a row?** Check that the saved cell has a PNG or JPEG
+output and that pandas displayed all the rows you need. The exporter cannot
+recover omitted rows or rerun a cell. For a complete table from the original
+data, [print the DataFrame directly](pandas-to-pdf.md#use-your-existing-dataframe-and-include-every-row).
+
+Add `--strict` to the standalone command to stop on unsupported output
+or a missing glyph. Review the result before sharing. Hiding code leaves
+printed values and error messages visible.
+[See cell tags, math support and the Python API](https://github.com/fullbleed-engine/fullbleed-official/tree/fullbleed-notebook-v0.1.0/packages/fullbleed-notebook).
 
 ## Use your own data and design
 
