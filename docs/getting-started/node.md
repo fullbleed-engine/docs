@@ -10,7 +10,8 @@ With **Node.js 22 or newer**, you can make your first PDF from the terminal.
 Fullbleed renders static HTML and CSS locally using a bundled WebAssembly engine
 and fonts. This guide uses **Node package 0.15.0** and **Fullbleed 2.5.51**.
 
-Using Tailwind CSS? [Print an HTML label or a React certificate](../guides/tailwind-pdf.md)
+Using Tailwind CSS? [Preview your HTML](https://fullbleed-engine.github.io/fullbleed-node/tailwind/)
+in the browser or [print a label or a React certificate](../guides/tailwind-pdf.md)
 with the bundled compiler.
 
 Have a Markdown file? [Open a public GitHub file](../guides/markdown-pdf.md#print-a-github-readme-as-a-pdf),
