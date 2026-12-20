@@ -305,6 +305,12 @@ With Pandoc you can [print Word and Markdown files with the same CSS](guides/pan
 
     [Open the editor →](https://fullbleed-engine.github.io/fullbleed-node/) · [Print from GitHub](guides/markdown-pdf.md#print-a-github-readme-as-a-pdf) · [Use VS Code](guides/markdown-pdf.md#convert-markdown-to-pdf-in-vs-code) · [Print with npx](guides/markdown-pdf.md#print-a-readme-from-the-terminal) · [Python guide](guides/markdown-pdf.md#convert-a-markdown-file-with-custom-css)
 
+- **Tailwind CSS to PDF**
+
+    Paste HTML or edit a printable event pass or packing slip. Save the source and repeat the print with Node.js.
+
+    [Try your HTML →](https://fullbleed-engine.github.io/fullbleed-node/tailwind/) · [Use Tailwind with React or Node.js](guides/tailwind-pdf.md)
+
 - **CSV to PDF**
 
     Paste spreadsheet cells and choose which columns to print. Download the PDF and a project that can run next month’s report.

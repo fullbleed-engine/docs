@@ -1,11 +1,38 @@
 ---
 title: Tailwind CSS to PDF in React and Node.js
-description: Print a React component or HTML file using Tailwind CSS. Edit a certificate, download its HTML and PDF, or build a 4 × 2 inch label from the command line.
+description: Paste HTML with Tailwind classes, preview the PDF in your browser and print it again with Node.js. Try an event pass, packing slip or React certificate.
 ---
 
 # Tailwind CSS to PDF in React and Node.js
 
-[Edit a certificate](https://fullbleed-engine.github.io/fullbleed-node/react/tailwind/){ .md-button .md-button--primary }
+[Try your HTML](https://fullbleed-engine.github.io/fullbleed-node/tailwind/){ .md-button .md-button--primary }
+[Customize a certificate](#customize-a-react-certificate){ .md-button }
+
+## Print your HTML in the browser
+
+1. Open the editor and change `bg-[#ffd44d]` to `bg-[#9de6dc]` in the event
+   pass. Try **Packing slip** for a table on A5 paper.
+2. Choose **Your HTML** to paste a template or **Open file** to load a local
+   file. Use trusted static HTML up to 128 KiB and 10 pages. The editor
+   processes the markup in your browser. Use inline styles for page rules
+   and inline SVG for artwork. Linked images and site stylesheets stay out
+   of the print.
+3. Check each page and choose **Download PDF**. Choose **Save source** to
+   keep the markup in `document.txt`. Save any edits before leaving the page.
+
+Run this next to `document.txt` with Node.js 22 or later. If you already
+downloaded `document.pdf` to the same folder, choose a new output name.
+
+```sh
+npx fullbleed@0.15.0 render document.txt --tailwind -o document.pdf
+```
+
+The [editor source](https://github.com/fullbleed-engine/fullbleed-node/tree/main/examples/tailwind)
+shows how to compile classes in a worker and cancel a print when the HTML changes.
+
+## Customize a React certificate
+
+[Edit the certificate](https://fullbleed-engine.github.io/fullbleed-node/react/tailwind/){ .md-button }
 [Open the sample PDF](https://fullbleed-engine.github.io/fullbleed-node/react/tailwind/certificate.pdf){ .md-button }
 
 Change the name, course and color. Choose **Download PDF** for the finished
