@@ -9,20 +9,20 @@ Download one executable, open a terminal and run `fullbleed-print demo`.
 You get an invoice you can edit, a PDF you can send and a PNG you can inspect.
 The command runs locally with its own fonts and layout engine.
 
-[View the invoice PDF](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.1.0/invoice.pdf){ .md-button .md-button--primary }
-[Open the PNG preview](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.1.0/invoice.png){ .md-button }
+[View the invoice PDF](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.2.0/invoice.pdf){ .md-button .md-button--primary }
+[Open the PNG preview](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.2.0/invoice.png){ .md-button }
 
 ## Download for your computer
 
-Choose the 0.1.0 archive for your processor. These binaries are unsigned.
-Compare the archive's SHA-256 with [SHA256SUMS](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.1.0/SHA256SUMS)
+Choose the 0.2.0 archive for your processor. These binaries are unsigned.
+Compare the archive's SHA-256 with [SHA256SUMS](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.2.0/SHA256SUMS)
 before extracting it.
 
 | System | Intel / AMD 64-bit | ARM64 |
 | --- | --- | --- |
-| Linux | [Linux x86_64](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.1.0/fullbleed-print-0.1.0-linux-x86_64.tar.gz) | [Linux arm64](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.1.0/fullbleed-print-0.1.0-linux-arm64.tar.gz) |
-| macOS | [macOS x86_64](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.1.0/fullbleed-print-0.1.0-macos-x86_64.tar.gz) | [macOS Apple silicon](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.1.0/fullbleed-print-0.1.0-macos-arm64.tar.gz) |
-| Windows | [Windows x86_64](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.1.0/fullbleed-print-0.1.0-windows-x86_64.zip) | [Windows arm64](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.1.0/fullbleed-print-0.1.0-windows-arm64.zip) |
+| Linux | [Linux x86_64](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.2.0/fullbleed-print-0.2.0-linux-x86_64.tar.gz) | [Linux arm64](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.2.0/fullbleed-print-0.2.0-linux-arm64.tar.gz) |
+| macOS | [macOS x86_64](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.2.0/fullbleed-print-0.2.0-macos-x86_64.tar.gz) | [macOS Apple silicon](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.2.0/fullbleed-print-0.2.0-macos-arm64.tar.gz) |
+| Windows | [Windows x86_64](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.2.0/fullbleed-print-0.2.0-windows-x86_64.zip) | [Windows arm64](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.2.0/fullbleed-print-0.2.0-windows-arm64.zip) |
 
 Open a terminal in the extracted folder. For Windows PowerShell, use
 `.\fullbleed-print.exe` in place of `./fullbleed-print` in the examples below.
@@ -35,10 +35,12 @@ The command creates a new `fullbleed-demo` folder. Open `invoice.pdf` inside it.
 The heading uses Bebas Neue, the studio name uses DM Serif Display and the
 line items use Inter. All three families ship inside the executable.
 
-To build with Rust, extract the [source archive for 0.1.0](https://github.com/fullbleed-engine/fullbleed-official/archive/refs/tags/fullbleed-print-v0.1.0.tar.gz)
+To build with Rust, extract the [source archive for 0.2.0](https://github.com/fullbleed-engine/fullbleed-official/archive/refs/tags/fullbleed-print-v0.2.0.tar.gz)
 and run `cargo install --locked --path packages/fullbleed-print` from the top
 directory of that checkout. Then use `fullbleed-print` from your PATH.
-[Read the source](https://github.com/fullbleed-engine/fullbleed-official/tree/fullbleed-print-v0.1.0/packages/fullbleed-print).
+[Read the source](https://github.com/fullbleed-engine/fullbleed-official/tree/fullbleed-print-v0.2.0/packages/fullbleed-print).
+
+Have a draft instead of HTML? [Turn a Word document, OpenDocument file or Markdown draft into a report with Pandoc](pandoc-pdf.md).
 
 ## Edit the invoice and check that it fits
 
@@ -87,7 +89,7 @@ working directory.
 ## Before automating
 
 Print **trusted local documents**. Templates can read local images.
-The command accepts static HTML and CSS. For a live website that depends
+HTML input uses static markup and CSS. For a live website that depends
 on JavaScript, use a browser.
 
 Check the exit code before sending a document. Zero means success, 1 indicates
