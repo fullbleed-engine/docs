@@ -146,4 +146,5 @@ when rows overflow onto another page. To keep two identifying columns,
 set `repeatColumns: 2` and allow space for at least one more column.
 
 See [themes, cell limits and print CSS](https://github.com/fullbleed-engine/fullbleed-node/blob/v0.16.0/docs/tables.md#columns-pages-and-styles)
-or [print a React component](react-pdf.md).
+or [print a React component](react-pdf.md). For a dashboard with both a graph
+and its underlying values, [try the Recharts report](recharts-pdf.md).
