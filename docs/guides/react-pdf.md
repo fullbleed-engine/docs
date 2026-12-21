@@ -10,6 +10,8 @@ Node.js server. Both paths accept ordinary JSX and a print stylesheet. The
 [TypeScript invoice starter](#build-an-invoice-with-document-components) below
 also shows how to build a dedicated template with Fullbleed UI.
 
+Working with a data grid? [Export sorted, filtered or selected rows from TanStack Table](tanstack-table-pdf.md).
+
 Using Tailwind? [Print a component with utility classes](tailwind-pdf.md)
 or [edit a certificate](https://fullbleed-engine.github.io/fullbleed-node/react/tailwind/).
 
@@ -21,8 +23,8 @@ or [edit a certificate](https://fullbleed-engine.github.io/fullbleed-node/react/
 Change the guest name or seat, then choose **Preview printed page** and
 **Download PDF**. Compare your ticket with the
 [sample PDF](https://fullbleed-engine.github.io/fullbleed-node/react/ticket.pdf).
-Look in [Ticket.jsx](https://github.com/fullbleed-engine/fullbleed-node/blob/v0.15.0/examples/react-print/Ticket.jsx)
-for the markup and [ticket.css](https://github.com/fullbleed-engine/fullbleed-node/blob/v0.15.0/examples/react-print/ticket.css)
+Look in [Ticket.jsx](https://github.com/fullbleed-engine/fullbleed-node/blob/v0.16.0/examples/react-print/Ticket.jsx)
+for the markup and [ticket.css](https://github.com/fullbleed-engine/fullbleed-node/blob/v0.16.0/examples/react-print/ticket.css)
 for the 6&nbsp;×&nbsp;3½ inch page. To run the project with Node.js 22 or newer,
 extract the ZIP and run these commands inside `fullbleed-react`.
 
@@ -33,7 +35,7 @@ npm start
 ```
 
 Open `ticket.pdf` for the server result. Visit http://127.0.0.1:5080/ for the
-interactive version. The project uses Fullbleed **0.15.0** and React **19.3.0**.
+interactive version. The project uses Fullbleed **0.16.0** and React **19.3.0**.
 
 ### Add a download button to your app
 
@@ -41,7 +43,7 @@ In an app with React and React DOM 18.2 or 19, install Fullbleed and copy
 the browser worker, engine and fonts into your static files.
 
 ```sh
-npm install fullbleed@0.15.0
+npm install fullbleed@0.16.0
 npx fullbleed-browser-assets public/fullbleed
 ```
 
@@ -91,7 +93,7 @@ The button reads the selected HTML on click and renders locally in a worker.
 If the content changes mid-render, click again to get the current version.
 Keep inputs and private fields outside the print tree. Print form values
 as text. For custom previews and cancellation, see
-[the `usePdf` hook](https://github.com/fullbleed-engine/fullbleed-node/blob/v0.15.0/docs/react.md#custom-controls-and-previews).
+[the `usePdf` hook](https://github.com/fullbleed-engine/fullbleed-node/blob/v0.16.0/docs/react.md#custom-controls-and-previews).
 
 ### Generate the PDF on the server
 
