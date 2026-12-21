@@ -5,6 +5,8 @@ description: Move a static HTML document to Fullbleed with local fonts, print CS
 
 # HTML to PDF in Node.js without Puppeteer
 
+Already have a **PDF**? [Place styled HTML on a page or append a section with pdf-lib](pdf-lib-html.md).
+
 Already have a local HTML file? With Node.js 22 or newer, run this in its
 directory to create `order.pdf`.
 
