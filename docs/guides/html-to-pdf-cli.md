@@ -5,12 +5,14 @@ description: Convert local HTML and CSS to PDF from the terminal on Windows, mac
 
 # Print HTML to PDF from the command line
 
-Run `fullbleed-print demo` in an empty directory.
-You get an invoice you can edit, a PDF you can send and a PNG you can inspect.
-The command runs locally with its own fonts and layout engine.
+Run `fullbleed-print report.html` to create `report.pdf` in the same folder.
+The command uses the print CSS in your document and runs offline with its own
+fonts. Try the invoice below or use a local HTML file you trust.
 
-[View the invoice PDF](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.2.0/invoice.pdf){ .md-button .md-button--primary }
-[Open the PNG preview](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.2.0/invoice.png){ .md-button }
+[Download the HTML invoice](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.3.0/northstar.html){ .md-button .md-button--primary }
+[View the invoice PDF](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.3.0/invoice.pdf){ .md-button }
+
+[Open the PNG preview](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.3.0/invoice.png) or [print your first copy](#make-your-first-pdf).
 
 ## Install Fullbleed Print
 
@@ -33,21 +35,21 @@ scoop install fullbleed/fullbleed-print
 
 Both installers use the [package definitions maintained by Fullbleed](https://github.com/fullbleed-engine/homebrew-tap).
 They choose the archive for your processor and check its SHA-256. The prebuilt
-executables are unsigned. [See the six installation tests](https://github.com/fullbleed-engine/homebrew-tap/actions/runs/50612405054).
+executables are unsigned. [See the installation tests](https://github.com/fullbleed-engine/homebrew-tap/actions/workflows/install.yml).
 
 [Make your first PDF](#make-your-first-pdf) or choose another way to install.
 
 ### Download for your computer
 
-For a direct download, choose the 0.2.0 archive for your processor.
-Compare the archive's SHA-256 with [SHA256SUMS](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.2.0/SHA256SUMS)
+For a direct download, choose the 0.3.0 archive for your processor.
+Compare the archive's SHA-256 with [SHA256SUMS](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.3.0/SHA256SUMS)
 before extracting it.
 
 | System | Intel / AMD 64-bit | ARM64 |
 | --- | --- | --- |
-| Linux | [Linux x86_64](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.2.0/fullbleed-print-0.2.0-linux-x86_64.tar.gz) | [Linux arm64](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.2.0/fullbleed-print-0.2.0-linux-arm64.tar.gz) |
-| macOS | [macOS x86_64](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.2.0/fullbleed-print-0.2.0-macos-x86_64.tar.gz) | [macOS Apple silicon](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.2.0/fullbleed-print-0.2.0-macos-arm64.tar.gz) |
-| Windows | [Windows x86_64](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.2.0/fullbleed-print-0.2.0-windows-x86_64.zip) | [Windows arm64](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.2.0/fullbleed-print-0.2.0-windows-arm64.zip) |
+| Linux | [Linux x86_64](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.3.0/fullbleed-print-0.3.0-linux-x86_64.tar.gz) | [Linux arm64](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.3.0/fullbleed-print-0.3.0-linux-arm64.tar.gz) |
+| macOS | [macOS x86_64](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.3.0/fullbleed-print-0.3.0-macos-x86_64.tar.gz) | [macOS Apple silicon](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.3.0/fullbleed-print-0.3.0-macos-arm64.tar.gz) |
+| Windows | [Windows x86_64](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.3.0/fullbleed-print-0.3.0-windows-x86_64.zip) | [Windows arm64](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.3.0/fullbleed-print-0.3.0-windows-arm64.zip) |
 
 Open a terminal in the extracted folder. In the examples below, replace
 `fullbleed-print` with `./fullbleed-print` on macOS and Linux or
@@ -55,14 +57,37 @@ Open a terminal in the extracted folder. In the examples below, replace
 
 ### Build from source
 
-To build with Rust, extract the [source archive for 0.2.0](https://github.com/fullbleed-engine/fullbleed-official/archive/refs/tags/fullbleed-print-v0.2.0.tar.gz)
+To build with Rust, extract the [source archive for 0.3.0](https://github.com/fullbleed-engine/fullbleed-official/archive/refs/tags/fullbleed-print-v0.3.0.tar.gz)
 and run `cargo install --locked --path packages/fullbleed-print` from the top
 directory of that checkout. Then use `fullbleed-print` from your PATH.
-[Read the source](https://github.com/fullbleed-engine/fullbleed-official/tree/fullbleed-print-v0.2.0/packages/fullbleed-print).
+[Read the source](https://github.com/fullbleed-engine/fullbleed-official/tree/fullbleed-print-v0.3.0/packages/fullbleed-print).
 
 ## Make your first PDF
 
-Run this once in a folder that doesn't already contain `fullbleed-demo`.
+Open a terminal in the folder containing `northstar.html`. You’ll find it in
+the [direct download](#download-for-your-computer). If you installed the
+command with a package manager, [save the HTML invoice](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.3.0/northstar.html)
+first. The stylesheet is inside the file.
+
+```sh
+fullbleed-print northstar.html
+```
+
+Open `northstar.pdf`. To try a revision, change `#f8f5ec` to `#ffffff` in
+the HTML file and give the second PDF its own name.
+
+```sh
+fullbleed-print northstar.html white.pdf --preview white-pages
+```
+
+Compare `white-pages/page-1.png` with the original PDF. Repeating a command
+with an existing destination leaves the original file in place. Fullbleed
+Print 0.3.0 also shows help when you run `fullbleed-print` by itself.
+
+### Keep the HTML and CSS separate
+
+To start with two editable files, run this once in a folder that doesn't
+already contain `fullbleed-demo`.
 
 ```sh
 fullbleed-print demo
@@ -93,8 +118,14 @@ preview folder.
 
 ## Print a local file
 
+For a single `.html` or `.htm` file, the command replaces just the last
+extension. A file named `June.v2.html` becomes `June.v2.pdf`. For HTML
+with an unfamiliar extension, use `--from html` or give the output path.
+To add a separate stylesheet, put `report.html` and `print.css` in the
+current folder and run
+
 ```sh
-fullbleed-print report.html report.pdf --css print.css --preview pages --dpi 144
+fullbleed-print report.html --css print.css --preview pages --dpi 144
 ```
 
 - Use `@page { size: Letter; margin: 0.7in }` in `print.css` to set the paper and margins.
@@ -110,6 +141,7 @@ and compare the paper size, margins and page numbers with your old PDF.
 
 ## Print from a pipe
 
+Stdin needs an explicit output name or a second `-` for stdout.
 In a POSIX shell, use `-` for stdin. A template generator can take the place of `printf`.
 
 ```sh

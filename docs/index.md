@@ -37,7 +37,8 @@ for email attachments or customer downloads.
 ## Choose your language
 
 Prefer the terminal? [Install Fullbleed Print](guides/html-to-pdf-cli.md#install-fullbleed-print)
-with Homebrew, Scoop or a direct download and print HTML to PDF.
+with Homebrew, Scoop or a direct download. Run `fullbleed-print report.html`
+to save `report.pdf` beside it.
 With Pandoc you can [print Word and Markdown files with the same CSS](guides/pandoc-pdf.md).
 
 === "Browser"
