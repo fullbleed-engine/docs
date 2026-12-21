@@ -84,14 +84,17 @@ With Pandoc you can [print Word and Markdown files with the same CSS](guides/pan
 
 === "Python"
 
-    Use standard-GIL CPython 3.10–3.15. The wheel includes the engine, CLI, and fonts.
+    Install 2.5.57 on standard CPython 3.10–3.15. The
+    [Fullbleed index](getting-started/installation.md#python-257) provides the
+    engine, CLI and fonts in a single wheel for Windows, macOS or Linux.
 
-    ```bash
-    python -m pip install fullbleed
+    ```sh
+    python -m pip install -i https://docs.fullbleed.dev/simple fullbleed==2.5.57
+    python -m fullbleed demo
     ```
 
-    For an editable invoice and PNG preview, run `python -m fullbleed demo`
-    with 2.5.55 or later. For 2.5.56 on Windows, use the [Windows wheels](getting-started/installation.md#windows-256).
+    Open `fullbleed-demo/output/invoice.pdf` to see the sample.
+    Edit `fullbleed-demo/data.json` to change the invoice.
     [Try it with uv in one command](cli/commands.md#demo) or
     [restyle the invoice in VS Code, Codex or Claude Code](guides/ai-agents.md#editor-setup).
 
@@ -366,7 +369,7 @@ Fullbleed uses static HTML/CSS as its layout language. Read the [CSS coverage](c
 
 ## Open source, with inspectable evidence
 
-Fullbleed is [MIT licensed](https://github.com/fullbleed-engine/fullbleed-official/blob/master/LICENSE). The [2.5.54 release](https://github.com/fullbleed-engine/fullbleed-official/releases/tag/v2.5.54) improves [text selection and printed layouts](css-coverage.md). [Print a work order](guides/python-components.md#print-a-work-order) with Python components or edit the HTML and CSS in the same download. See the [smaller-PDF before/after check](guides/pdf-size.md) and the [performance report](guides/performance.md) for measured workloads and their limits.
+Fullbleed is [MIT licensed](https://github.com/fullbleed-engine/fullbleed-official/blob/master/LICENSE). The [2.5.57 release](https://github.com/fullbleed-engine/fullbleed-official/releases/tag/v2.5.57) fixes grid and flex layouts on lists and improves [print colors](css-coverage.md). [Print a work order](guides/python-components.md#print-a-work-order) with Python components or edit the HTML and CSS in the same download. See the [smaller-PDF before/after check](guides/pdf-size.md) and the [performance report](guides/performance.md) for measured workloads and their limits.
 
 [Browse the CSS comparison](guides/css-explorer.md) to inspect printed pages and
 download PDFs from all 1,662 fixtures, including failures and disputed references.

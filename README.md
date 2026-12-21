@@ -157,6 +157,29 @@ each run. `--refresh-assets` replaces the specimen, PDFium thumbnails, app
 screenshot and verification record after the checks pass; review those images
 before committing. Windows and Linux checks gate deployment.
 
+## Publishing Python wheels
+
+The MkDocs hook in `tools/python_wheels.py` builds `/simple/`, the wheel list at
+`/simple/fullbleed/` and the per-version pip requirements under `/install/`.
+It builds offline from `tools/python-releases/<version>.json`. The binaries
+stay on the official GitHub release. Keep older inventories so that a pinned
+install continues to work.
+
+Before adding a stable release, verify its tag object, commit and workflow
+run against the release repository. Match every file name, byte count and
+SHA-256 against the original distribution artifact and the published downloads.
+Check the wheel metadata for Python support and runtime dependencies. Include
+the source archive in the inventory for comparison. The index offers only
+wheels. Review the platform list, ABI, Python requirement and generated install
+instructions when support changes.
+
+Run `python tools/test_python_wheels.py` and the strict site build. Update
+the installation guide, home page, Python and CLI examples, and the invoice
+install step in the full documentation workflow. The introductory examples
+also retain an independent PyPI compatibility check. Use the full Pages build
+for an inventory change. After deployment, check a clean pip install, the
+versioned requirements and the uv example against the live site.
+
 ## Search discovery
 
 The site publishes an XML sitemap and crawlable canonical URLs. When the optional
