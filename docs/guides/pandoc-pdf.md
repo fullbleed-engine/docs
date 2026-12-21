@@ -10,8 +10,8 @@ reports to use the same typefaces, page numbers and table styles.
 Fullbleed Print reads the content through Pandoc and applies a print stylesheet.
 Everything runs on your computer.
 
-[Download the editable report](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.2.0/field-notes.zip){ .md-button .md-button--primary }
-[View the finished PDF](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.2.0/activity.pdf){ .md-button }
+[Download the editable report](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.3.0/field-notes.zip){ .md-button .md-button--primary }
+[View the finished PDF](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.3.0/activity.pdf){ .md-button }
 
 The ZIP includes the same fictional bicycle count in DOCX, ODT and Markdown,
 the chart and its HTML source, a second stylesheet, and three rendered PDFs.
@@ -30,10 +30,13 @@ Open the `rendered` folder to compare how the titles, images and tables flow.
    in Windows PowerShell in place of `fullbleed-print` below.
 
 ```sh
-fullbleed-print activity.docx report.pdf --preview pages
+fullbleed-print activity.docx --preview pages
 ```
 
-Open `report.pdf` and `pages/page-1.png`. The proof comes from the saved PDF.
+Open `activity.pdf` and `pages/page-1.png`. The proof comes from the saved PDF.
+Fullbleed Print 0.3.0 uses the name of the input when you omit the output.
+Here the Word document, Markdown file and OpenDocument file share the name
+`activity`, so give the other PDFs distinct names to keep all three.
 You can edit the Word file and print it again to a new filename. Keep an eye
 on headings, tables, pictures and page breaks. The document gets a new layout.
 For an exact copy of the Word layout, use Word's own PDF export.
@@ -41,7 +44,7 @@ For an exact copy of the Word layout, use Word's own PDF export.
 ## Use a second stylesheet
 
 The default layout uses Inter for text and DM Serif Display for headings.
-[Read the print CSS](https://github.com/fullbleed-engine/fullbleed-official/blob/fullbleed-print-v0.2.0/packages/fullbleed-print/assets/manuscript.css).
+[Read the print CSS](https://github.com/fullbleed-engine/fullbleed-official/blob/fullbleed-print-v0.3.0/packages/fullbleed-print/assets/manuscript.css).
 Each `--css` file adds rules after those defaults. The included `handout.css`
 switches to US Letter paper, sans-serif headings and a darker table header.
 
