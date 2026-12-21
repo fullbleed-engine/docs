@@ -352,7 +352,10 @@ longer needed by the current source API.
 
 Paged-media named strings accept both `string-set: title content()` and the commonly authored
 `string-set: title content(text)` form. `content: string(title)` in an `@page` margin box carries the
-most recent value onto continuation pages. Oversized `break-inside: avoid` boxes relax avoidance in
+most recent value onto continuation pages. Use `string(title, first-except)` to omit the
+label where a heading introduces it. See [running chapter titles in a four-page PDF](../guides/numbered-reports.md#repeat-the-chapter-title-on-continuation-pages).
+
+Oversized `break-inside: avoid` boxes relax avoidance in
 the current fragmentainer, and long splittable tables can start in the remainder after a kept
 heading instead of being retried wholesale on a fresh page.
 

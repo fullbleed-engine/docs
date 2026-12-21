@@ -158,6 +158,74 @@ Set the margin-box font with explicit `font-family` and `font-size`
 declarations, as the starter does for both footers. For a short example,
 [print a three-page route sheet with a repeating header and page numbers](weasyprint-to-fullbleed.md#print-a-route-sheet-with-a-header-and-page-numbers).
 
+## Repeat the chapter title on continuation pages
+
+When a chapter opens with a large heading, you can leave the top margin
+blank on that page and print a small copy of the heading on later pages.
+Use `string-set` on the heading to save its text. In the page margin,
+`string(aisle, first-except)` hides the label on any page that sets a new
+value and carries it forward until the next heading.
+
+This stock sheet treats each aisle as a chapter. It uses the built-in
+Helvetica face. [Install Fullbleed](../getting-started/installation.md)
+in a fresh environment, save the example as `stock.py` and run `python stock.py`.
+The example was checked with 2.5.56.
+
+```python
+from pathlib import Path
+from fullbleed import PdfEngine
+
+html = ""
+for aisle in ("North", "South"):
+    html += f"<h2>{aisle} aisle</h2>"
+    for n in range(1, 11):
+        html += f"<p>Bin {n:02} / Count __________</p>"
+
+css = """
+@page {
+  size: 300pt 288pt;
+  margin: 36pt 24pt;
+  @top-left {
+    content: string(aisle, first-except);
+    font-family: Helvetica;
+    font-size: 11pt;
+    color: #006b60;
+  }
+  @bottom-right {
+    content: "STOCK CHECK / " counter(page) " of " counter(pages);
+    font-family: Helvetica;
+    font-size: 9pt;
+  }
+}
+* { margin: 0; box-sizing: border-box }
+body { font-family: Helvetica; color: #142d38 }
+h2 {
+  break-before: page;
+  string-set: aisle content(text);
+  font-size: 22pt;
+  line-height: 40pt;
+  color: #006b60;
+}
+p {
+  font-size: 12pt;
+  line-height: 34pt;
+  border-bottom: 1pt solid #c3d4d2;
+  break-inside: avoid;
+}
+"""
+Path("stock-check.pdf").write_bytes(PdfEngine().render_pdf(html, css))
+```
+
+Open `stock-check.pdf`. Pages 1 and 3 start with the large titles **North
+aisle** and **South aisle**. Pages 2 and 4 show those titles in the top
+margin above bin 06. Change `first-except` to `first` to include the
+margin label on opening pages too.
+
+On 2.5.56, keep `string-set` on the short `h2`. If you put it on an entire
+multi-page section, each fragment can set the title again and suppress the
+header. To use a shorter label, give the heading a `data-title` attribute
+and use `string-set: aisle attr(data-title)`.
+
 ## Check the result
 
 Review both PDF previews after changes. The starter stops before writing a PDF

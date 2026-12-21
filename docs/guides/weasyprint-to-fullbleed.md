@@ -94,6 +94,9 @@ Use `@top-left` for a label that repeats on every page. Put `counter(page)`
 and `counter(pages)` in `@bottom-right` to number the sheets after the
 document has been laid out. Reserve room for both in the page margins.
 
+If the label changes by chapter, [copy each heading into a running header](numbered-reports.md#repeat-the-chapter-title-on-continuation-pages).
+The example keeps the chapter opener clear and repeats its title on continuation pages.
+
 ### Print a route sheet with a header and page numbers
 
 In a virtual environment, install the version used for this example.
