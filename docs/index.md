@@ -198,7 +198,7 @@ With Pandoc you can [print Word and Markdown files with the same CSS](guides/pan
     ```bash
     cargo new invoice-demo
     cd invoice-demo
-    cargo add fullbleed@=2.5.52 --features svg_raster
+    cargo add fullbleed@=2.5.57 --features svg_raster
     ```
 
     Replace `src/main.rs` with:
@@ -222,7 +222,8 @@ With Pandoc you can [print Word and Markdown files with the same CSS](guides/pan
     cargo run --release
     ```
 
-    Open `invoice.pdf`. This first example uses standard PDF fonts; the guide adds explicit fonts and a designed invoice.
+    Open `invoice.pdf`. For a complete layout, [print an illustrated ferry schedule](getting-started/rust.md#island-loop)
+    with an ordered list, CSS Grid and an inline SVG. The same template works in Python.
 
     [Rust quickstart →](getting-started/rust.md) · [Latest hosted Rust API reference](https://docs.rs/fullbleed/latest/fullbleed/)
 

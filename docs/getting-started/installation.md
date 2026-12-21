@@ -14,6 +14,27 @@ python -m fullbleed doctor --strict --json
 
 Use `python3` if that is your Python command. The wheel bundles the engine and fonts; the core package has no required third-party Python runtime dependencies.
 
+## Install 2.5.57 from GitHub { #python-257 }
+
+Use this version for CSS Grid and flexbox on lists, inline-block links
+with block children and the print color in `light-dark()`. The complete
+[2.5.57 release](https://github.com/fullbleed-engine/fullbleed-official/releases/tag/v2.5.57)
+is on GitHub while the [PyPI storage request](https://github.com/pypi/support/issues/13657)
+is open. The plain pip command above can select an earlier version.
+
+On Windows, macOS or Linux, run this in a fresh environment. Pip chooses
+the wheel for your platform from the release assets.
+
+```sh
+python -m pip install --no-index --only-binary=:all: --find-links https://github.com/fullbleed-engine/fullbleed-official/releases/expanded_assets/v2.5.57 fullbleed==2.5.57
+python -m fullbleed --version
+```
+
+[Check the SHA-256 digests](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.57/DISTRIBUTIONS.sha256.txt)
+or try the [illustrated itinerary](rust.md#island-loop). The ZIP includes
+a standalone Python script. Run `python print_island.py` in the extracted
+folder to create `island.pdf` and `island.png`.
+
 ## Windows wheels for 2.5.56 { #windows-256 }
 
 The Linux and macOS wheels are on PyPI. A [storage limit](https://github.com/pypi/support/issues/13657)
