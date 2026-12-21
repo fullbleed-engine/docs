@@ -10,6 +10,9 @@ HTML and print CSS in a Web Worker on the visitor's device. Choose the
 single script below for a plain page or [use the browser SDK](#add-the-browser-sdk-to-an-existing-app)
 to manage the worker assets yourself.
 
+Working with an existing PDF? [Add rich text to a page with pdf-lib](pdf-lib-html.md)
+or append a whole HTML section in the browser.
+
 ## Add a PDF download button to an HTML page
 
 [Try the editable receipt](https://fullbleed-engine.github.io/fullbleed-node/button/){ .md-button .md-button--primary }

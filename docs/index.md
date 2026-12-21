@@ -77,6 +77,7 @@ With Pandoc you can [print Word and Markdown files with the same CSS](guides/pan
     Using Vue? [Edit the complete Vue project online](assets/vue-starter/edit-online.html)
     with reactive form fields, automatic previews, and a reusable composable.
 
+    [Add HTML to an existing PDF with pdf-lib](guides/pdf-lib-html.md) ·
     [Browser SDK and hosting guide →](guides/browser-pdf.md)
     [React and TypeScript starter →](guides/react-pdf.md)
     [Vue and TypeScript starter →](guides/vue-pdf.md)
