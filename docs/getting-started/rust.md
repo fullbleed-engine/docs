@@ -21,7 +21,7 @@ With Rust 1.85 or newer and a working native Rust toolchain:
 ```bash
 cargo new invoice-demo
 cd invoice-demo
-cargo add fullbleed@=2.5.52 --features svg_raster
+cargo add fullbleed@=2.5.57 --features svg_raster
 ```
 
 Replace `src/main.rs` with:
@@ -50,9 +50,9 @@ bytes, which you can also return from an HTTP handler or write to your own
 storage. For a file directly, use
 `engine.render_to_file(html, css, "invoice.pdf")?`.
 
-This example pins 2.5.52. For photo-heavy documents, use
-`cargo add fullbleed@=2.5.53 --features svg_raster` for the updated JPEG
-embedding path. See [how to measure image time and choose image settings](../guides/photos-to-pdf.md#rust-image-settings).
+This example pins 2.5.57. If your project already accepts that version,
+use `cargo update -p fullbleed --precise 2.5.57` to update the lockfile.
+For photo-heavy documents, see [how to measure image time and choose image settings](../guides/photos-to-pdf.md#rust-image-settings).
 
 For unoptimized builds on Windows, use 2.5.19 or newer. Versions 2.5.17 and
 2.5.18 can overflow the default main-thread stack on small table layouts;
@@ -62,6 +62,50 @@ includes the fix and its regression evidence.
 This first example uses standard PDF fonts. For explicit typography and
 broader character coverage, register the font files your document uses.
 The Python wheel's bundled fonts are not included in the Rust crate.
+
+## Print a CSS Grid itinerary { #island-loop }
+
+[![Island loop itinerary with a ferry crossing the bay above three departure times](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.57/island-loop.png)](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.57/island-loop.pdf)
+
+[Download the Rust and Python project](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.57/island-loop.zip){ .md-button .md-button--primary }
+[Open the PDF](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.57/island-loop.pdf){ .md-button }
+
+Unzip the project. In the folder with `Cargo.toml`, run
+
+```sh
+cargo run --locked
+```
+
+Open `island.pdf` and the 144 dpi preview, `island.png`. Change the first departure
+in `island.html` from `08:40` to `08:55` and rerun the command. The program reads
+the HTML and CSS at runtime and replaces both output files. It checks that the
+trip still fits on one 8½ × 5½ inch sheet.
+
+The three stops are ordinary list items. To change their spacing, edit this
+rule in `island.css`.
+
+```css
+ol {
+  display: grid;
+  grid-template-columns: 174pt 174pt 174pt;
+  gap: 18pt;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+```
+
+The sheet is 612 points wide. After the two 27-point margins, 558 points
+remain for three columns and two gaps. Try 178-point columns and 12-point
+gaps to give the stop names more room.
+
+The stop names above the ferry use `display: inline-block` on anchors that
+wrap a styled `div`. These are printed labels in 2.5.57. The print engine
+uses the first color in `light-dark()`, so the times print in rust red.
+The illustration lives inside the HTML as SVG.
+
+For the same design in Python, [install the 2.5.57 wheel](installation.md#python-257)
+and run `python print_island.py` in the project folder.
 
 ## Print a 4 × 3 inch receipt
 
