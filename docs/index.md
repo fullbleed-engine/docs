@@ -84,14 +84,17 @@ With Pandoc you can [print Word and Markdown files with the same CSS](guides/pan
 
 === "Python"
 
-    Use standard-GIL CPython 3.10–3.15. The wheel includes the engine, CLI, and fonts.
+    Install 2.5.57 on standard CPython 3.10–3.15. The
+    [Fullbleed index](getting-started/installation.md#python-257) provides the
+    engine, CLI and fonts in a single wheel for Windows, macOS or Linux.
 
-    ```bash
-    python -m pip install fullbleed
+    ```sh
+    python -m pip install -i https://docs.fullbleed.dev/simple fullbleed==2.5.57
+    python -m fullbleed demo
     ```
 
-    For an editable invoice and PNG preview, run `python -m fullbleed demo`
-    with 2.5.55 or later. For 2.5.56 on Windows, use the [Windows wheels](getting-started/installation.md#windows-256).
+    Open `fullbleed-demo/output/invoice.pdf` to see the sample.
+    Edit `fullbleed-demo/data.json` to change the invoice.
     [Try it with uv in one command](cli/commands.md#demo) or
     [restyle the invoice in VS Code, Codex or Claude Code](guides/ai-agents.md#editor-setup).
 

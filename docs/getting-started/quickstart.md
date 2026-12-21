@@ -6,9 +6,13 @@ search:
 ---
 # Create your first PDF in Python
 
-Want to open a finished PDF first? With [uv](https://docs.astral.sh/uv/),
-run `uvx fullbleed@2.5.56 demo` on Linux or macOS.
-On Windows, use the [2.5.56 wheel instructions](installation.md#windows-256).
+Generate a sample invoice on Windows, macOS or Linux with
+[uv](https://docs.astral.sh/uv/). Run this in an empty folder.
+
+```sh
+uvx --default-index https://docs.fullbleed.dev/simple fullbleed@2.5.57 demo
+```
+
 Open `fullbleed-demo/output/invoice.pdf`.
 [Edit the data, template and colors](../cli/commands.md#demo) or
 [restyle the invoice in VS Code, Codex or Claude Code](../guides/ai-agents.md#editor-setup).
@@ -22,12 +26,11 @@ Choose **HTML/CSS** to bring a template, or **Python components** to compose
 a document with functions. Both examples below use the stable API, embed
 the bundled Inter font, and write the same one-page invoice.
 
-Install Fullbleed in your Python environment. If you need an isolated environment,
-follow the [virtual environment setup](installation.md#use-a-virtual-environment)
-first.
+Install from the [Fullbleed wheel index](installation.md#python-257) in
+your [virtual environment](installation.md#use-a-virtual-environment).
 
 ```bash
-python -m pip install fullbleed
+python -m pip install -i https://docs.fullbleed.dev/simple fullbleed==2.5.57
 ```
 
 Choose one tab and save its complete example as `hello.py`. These examples are

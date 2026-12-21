@@ -1189,7 +1189,17 @@ jobs:
           retention-days: 14
       - name: Verify the focused React preview recipe download and source hashes
         run: python tools/check_react_preview_recipe.py
+      - name: Check the Python wheel inventory and versioned hash pins
+        run: python tools/test_python_wheels.py
       - run: python -m mkdocs build --strict
+      - name: Generate an invoice using the built wheel index
+        run: |
+          python -m venv output/wheel-env
+          output/wheel-env/bin/python -m pip install --no-index --find-links site/simple/fullbleed/index.html --only-binary=:all: fullbleed==2.5.57
+          cd output
+          wheel-env/bin/python -I -m fullbleed doctor --strict --json
+          wheel-env/bin/python -I -m fullbleed demo
+          test -s fullbleed-demo/output/invoice.pdf
       - name: Verify the invoice walkthrough and preserve playground edits
         run: python tools/check_walkthrough_page.py --site site --out output/playground-walkthrough --browser chrome
       - uses: actions/upload-artifact@v4

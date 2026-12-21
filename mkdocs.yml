@@ -5,6 +5,8 @@ site_author: Fullbleed Engine
 repo_url: https://github.com/fullbleed-engine/fullbleed-official
 repo_name: Fullbleed on GitHub
 edit_uri: ''
+hooks:
+  - tools/python_wheels.py
 theme:
   name: material
   favicon: assets/brand/fullbleed-print-mark.svg
