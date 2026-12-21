@@ -10,8 +10,9 @@ Node.js server. Both paths accept ordinary JSX and a print stylesheet. The
 [TypeScript invoice starter](#build-an-invoice-with-document-components) below
 also shows how to build a dedicated template with Fullbleed UI.
 
-Printing a dashboard? [Export a Recharts graph with searchable labels](recharts-pdf.md)
-or [choose which TanStack Table rows to print](tanstack-table-pdf.md).
+Printing a dashboard? [Export a Recharts graph](recharts-pdf.md),
+[save an MUI Data Grid as a PDF](mui-data-grid-pdf.md) or
+[choose which TanStack Table rows to print](tanstack-table-pdf.md).
 
 Using Tailwind? [Print a component with utility classes](tailwind-pdf.md)
 or [edit a certificate](https://fullbleed-engine.github.io/fullbleed-node/react/tailwind/).
