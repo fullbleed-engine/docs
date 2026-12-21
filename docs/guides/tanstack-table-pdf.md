@@ -16,6 +16,9 @@ The demo uses fictional orders. The table, preview and download run in your
 browser. For a file you already have, [open a CSV](https://fullbleed-engine.github.io/fullbleed-node/csv/).
 For an array of records on your server, [start with Node.js](#print-an-array-in-nodejs).
 
+Using Material UI? [Print a filtered MUI X Data Grid](mui-data-grid-pdf.md)
+with the Community edition.
+
 ## Choose which rows to print
 
 The example uses TanStack Table 9.3.3 with React 19.3.0 and Fullbleed 0.16.0.

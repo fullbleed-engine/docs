@@ -13,6 +13,9 @@ to manage the worker assets yourself.
 Working with an existing PDF? [Add rich text to a page with pdf-lib](pdf-lib-html.md)
 or append a whole HTML section in the browser.
 
+Using a React grid? [Export filtered or selected MUI Data Grid rows](mui-data-grid-pdf.md)
+with a TypeScript button and a separate print layout.
+
 ## Add a PDF download button to an HTML page
 
 [Try the editable receipt](https://fullbleed-engine.github.io/fullbleed-node/button/){ .md-button .md-button--primary }
