@@ -10,6 +10,9 @@ HTML and print CSS in a Web Worker on the visitor's device. Choose the
 single script below for a plain page or [use the browser SDK](#add-the-browser-sdk-to-an-existing-app)
 to manage the worker assets yourself.
 
+Using html2pdf.js? [Compare two exports of the same HTML](html2pdf-js.md)
+and try a download button that keeps the booking code searchable.
+
 Starting with a spreadsheet? [Turn CSV or TSV text into a PDF table](csv-to-pdf.md#print-the-same-list-from-javascript)
 and choose which columns to include.
 

@@ -47,6 +47,9 @@ With Pandoc you can [print Word and Markdown files with the same CSS](guides/pan
     [Try the editable receipt](https://fullbleed-engine.github.io/fullbleed-node/button/)
     or [add a PDF button with one script](guides/browser-pdf.md#add-a-pdf-download-button-to-an-html-page).
 
+    Using html2pdf.js? [Search two PDF exports of the same HTML](guides/html2pdf-js.md)
+    and try the offline starter with your own page.
+
     Render an invoice or report in a Web Worker with `fullbleed/browser`. Edit its
     HTML/CSS, generate a preview, and download the PDF. The app loads the engine
     and fonts from its static host and renders the document in your browser.

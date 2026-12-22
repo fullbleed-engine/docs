@@ -125,6 +125,9 @@ guest name to 24 points and leaves its color to your theme. Use
 [See which styles transfer and how to save the input](browser-pdf.md#reuse-the-pages-styles)
 when the same PDF needs to be printed again.
 
+Moving from html2pdf.js? [Try both PDFs and check your margin order](html2pdf-js.md#keep-margins-on-the-correct-side)
+before translating the paper settings to CSS.
+
 ### Generate the PDF on the server
 
 In a Node.js project with a JSX build, pass the same component and CSS to
