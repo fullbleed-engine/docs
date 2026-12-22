@@ -45,7 +45,7 @@ In an app with React and React DOM 18.2 or 19, install Fullbleed and copy
 the browser worker, engine and fonts into your static files.
 
 ```sh
-npm install fullbleed@0.16.0
+npm install fullbleed@0.18.0
 npx fullbleed-browser-assets public/fullbleed
 ```
 
@@ -70,7 +70,8 @@ export function Pass({ guest, seat }) {
 
 React turns `className="guest"` into `class="guest"`. The **`.guest` rule in
 `css`** sets the PDF heading color and size. Inline styles also travel with the
-markup. The app’s stylesheets and computed layout stay on screen.
+markup. By default, the button uses the CSS you pass and leaves the app’s
+stylesheets on screen.
 
 In a client component, put a ref around the part you want to print.
 
@@ -95,12 +96,40 @@ The button reads the selected HTML on click and renders locally in a worker.
 If the content changes mid-render, click again to get the current version.
 Keep inputs and private fields outside the print tree. Print form values
 as text. For custom previews and cancellation, see
-[the `usePdf` hook](https://github.com/fullbleed-engine/fullbleed-node/blob/v0.16.0/docs/react.md#custom-controls-and-previews).
+[the `usePdf` hook](https://github.com/fullbleed-engine/fullbleed-node/blob/v0.18.0/docs/react.md#custom-controls-and-previews).
+
+### Keep the colors from your React app
+
+Suppose the app already styles `.guest` with a theme or a CSS module.
+To pick up the current colors, font sizes, padding and borders, replace
+the button in `DownloadPass` with this one. Keep the `Pass` component
+mounted so the browser can resolve its styles.
+
+```jsx
+<PdfDownloadButton
+  targetRef={target}
+  copyStyles
+  fileName="pass.pdf"
+  css={`
+    @page { size: 6in 3.5in; margin: 12mm }
+    .guest { font-size: 24pt }
+  `}
+>
+  Save themed pass
+</PdfDownloadButton>
+```
+
+The button reads the values at click time. The print rule here sets the
+guest name to 24 points and leaves its color to your theme. Use
+`usePdf(target, { copyStyles: true })` for your own controls.
+[See which styles transfer and how to save the input](browser-pdf.md#reuse-the-pages-styles)
+when the same PDF needs to be printed again.
 
 ### Generate the PDF on the server
 
 In a Node.js project with a JSX build, pass the same component and CSS to
 `renderReactPdf`. The server path needs no public assets directory.
+There’s no mounted page here, so include the design rules in `css`.
 
 ```jsx
 import { writeFile } from 'node:fs/promises';

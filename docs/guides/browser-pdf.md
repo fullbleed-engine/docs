@@ -25,7 +25,9 @@ with a TypeScript button and a separate print layout.
 [Download the example ZIP](https://fullbleed-engine.github.io/fullbleed-node/button/fullbleed-button.zip){ .md-button }
 
 Set the journal quantity to four and choose **Download PDF**. Look for
-**$86.00** in the A5 receipt. Try selecting the item names in your PDF reader.
+**$86.00** in the A5 receipt. Check **Use the page’s styles**,
+download again and compare the two designs. Try selecting the item names
+in your PDF reader.
 
 ### Copy this into a page
 
@@ -54,30 +56,115 @@ click again to print the updated amount.
         data-fullbleed-style="paper" data-fullbleed-file="receipt.pdf">
   Download PDF
 </button>
-<script defer src="https://cdn.jsdelivr.net/npm/fullbleed@0.13.0/dist/button.js"
-        integrity="sha384-OO2faLjtvXR3TKAlWGwLHNMoC7ss4wOFyaRXhwEiSNnpIjAe3mjkU5QfGQ90xyxY"
+<script defer src="https://cdn.jsdelivr.net/npm/fullbleed@0.18.0/dist/button.js"
+        integrity="sha384-MKb8BCqcFzUvTO5WvqpyvjD9O2zCJo9Ow4alkImSZApGP1DStXqJDuQ5eMOBzF1B"
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 ```
 
 `data-fullbleed="order"` selects the article. `data-fullbleed-style="paper"`
 adds the CSS from that style element. The `media="print"` attribute keeps
 the PDF design off the screen. Inline styles travel with the markup.
-Other page styles and form controls are omitted.
+By default, other page styles and form controls are omitted.
 
 **Text hidden by screen CSS can still print.** Use `data-fullbleed-skip`
 to leave a section out, or target a separate `<template>` containing only
 the printable content. For a logo, use inline SVG or an embedded image.
 The renderer does not fetch image URLs.
 
-The script is about 45 KB before compression. The first click loads the
+The script is about 47 KB before compression. The first click loads the
 WebAssembly engine and four fonts from jsDelivr. The worker checks their
 hashes before rendering. The CDN sees requests for these files. The order
 and PDF stay in the browser. Keep the version and `integrity` value together
 when updating the script. Each click allows up to 40 pages and 30 seconds.
 
+### Reuse the page’s styles
+
+Already have a styled ticket? Add `data-fullbleed-copy-styles` to the
+button. Try this with the same script as above on a fresh page.
+
+```html
+<style>
+  .pass {
+    --ink: #174f45;
+    background: var(--ink);
+    color: white;
+    padding: 24px;
+  }
+  .seat {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid white;
+    padding-top: 8px;
+  }
+</style>
+<article id="entry" class="pass">
+  <h2>Field Notes</h2>
+  <div class="seat">
+    <span>Open studio</span>
+    <strong>Seat 08</strong>
+  </div>
+</article>
+<style id="sheet" media="print">
+  @page { size: 148mm 66mm; margin: 10mm }
+  .pass h2 { font-size: 22pt; margin: 0 0 16px }
+</style>
+<button type="button"
+        data-fullbleed="entry"
+        data-fullbleed-copy-styles
+        data-fullbleed-style="sheet"
+        data-fullbleed-file="ticket.pdf">
+  Save ticket
+</button>
+```
+
+The browser resolves `--ink` before Fullbleed reads the green background.
+Colors, font sizes and weights, padding, borders and common flex settings
+carry over. The PDF reflows the text for a 148 × 66 mm ticket. It uses bundled
+or supplied fonts
+and leaves out web fonts, shadows and measured screen widths. Use print CSS
+for page breaks, column widths and overrides. These rules follow the copied
+classes, so a later rule with equal specificity wins. Inline styles still have
+their usual priority.
+
+The element must be mounted. Copy mode skips `display: none` and hidden
+visibility, but transparent and offscreen text can print. Keep private data
+outside the element. [See the full list of supported styles](https://github.com/fullbleed-engine/fullbleed-node/blob/v0.18.0/docs/browser.md#reuse-the-pages-styles).
+
+### Reprint a browser snapshot in Node.js
+
+A responsive layout can change with the viewport, browser or theme. To reuse
+one design, capture the HTML and CSS together while the page is open.
+
+```js
+const ticket = document.querySelector('#entry');
+const job = Fullbleed.prepareElement(ticket, {
+  copyStyles: true,
+  css: document.querySelector('#sheet').textContent,
+});
+const snapshot = JSON.stringify(job);
+```
+
+This example uses only text and CSS. Save the JSON only where it’s safe to
+store the document contents. With a bundler, import `prepareElement` from
+`fullbleed/browser`.
+
+Try the [receipt snapshot](https://github.com/fullbleed-engine/fullbleed-node/releases/download/v0.18.0/grove.json)
+and [reprint script](https://github.com/fullbleed-engine/fullbleed-node/releases/download/v0.18.0/grove.mjs).
+Save both in an empty directory and run these commands there.
+
+```sh
+npm install --prefix . --save-exact fullbleed@0.18.0
+node grove.mjs
+```
+
+Compare `receipt.pdf` with the [sample PDF](https://github.com/fullbleed-engine/fullbleed-node/releases/download/v0.18.0/grove.pdf).
+The script refuses to overwrite a previous receipt. To print your own ticket,
+replace the contents of `grove.json` with the `snapshot` string and use a fresh
+output filename in `grove.mjs`.
+
 ### Host it yourself or work offline
 
-To keep requests on your domain, follow the [static hosting guide](https://github.com/fullbleed-engine/fullbleed-node/blob/v0.13.0/docs/browser.md#hosting-the-button).
+To keep requests on your domain, follow the [static hosting guide](https://github.com/fullbleed-engine/fullbleed-node/blob/v0.18.0/docs/browser.md#hosting-the-button).
 It covers the package layout, Blob worker permissions and caching.
 
 For offline use, extract the [example ZIP](https://fullbleed-engine.github.io/fullbleed-node/button/fullbleed-button.zip).
@@ -91,7 +178,7 @@ tag above with this one.
 
 The offline file includes the engine, fonts and notices in about 9.6 MB
 before compression. [Check its hashes](https://fullbleed-engine.github.io/fullbleed-node/button/checksums.json)
-and see the [JavaScript API](https://github.com/fullbleed-engine/fullbleed-node/tree/v0.13.0/examples/button)
+and see the [JavaScript API](https://github.com/fullbleed-engine/fullbleed-node/tree/v0.18.0/examples/button)
 for previews and cancellation.
 
 ## Try the browser starter
@@ -136,7 +223,7 @@ decorations through nested spans. See the
 [text-decoration checks](https://github.com/fullbleed-engine/fullbleed-node/blob/v0.8.4/docs/text-decorations.md).
 It also includes the earlier quotation, table-wrapping and pagination fixes.
 For an existing project, follow the
-[current browser installation guide](https://github.com/fullbleed-engine/fullbleed-node/blob/v0.13.0/docs/browser.md)
+[current browser installation guide](https://github.com/fullbleed-engine/fullbleed-node/blob/v0.18.0/docs/browser.md)
 and recopy the browser runtime after upgrading.
 
 ## Edit the project online
