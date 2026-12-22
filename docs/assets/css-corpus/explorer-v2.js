@@ -28,7 +28,10 @@
     return element;
   };
   const assetUrl = (path) => {
-    if (!/^(?:pdfs|refs|out)\/[a-z0-9_-]+\/[a-z0-9_.-]+\.(?:pdf|png)$/.test(path)) throw new Error('Invalid evidence path');
+    // A matching raster can live beside an earlier published index.
+    const pdf = /^pdfs\/[a-z0-9_-]+\/[a-z0-9_-]+\.pdf$/;
+    const image = /^(?:\.\.\/\d+\.\d+\.\d+\/)?(?:refs|out)\/[a-z0-9_-]+\/[a-z0-9_-]+(?:\.p\d+)?\.png$/;
+    if (!pdf.test(path) && !image.test(path)) throw new Error('Invalid evidence path');
     return new URL(path, indexUrl).href;
   };
   const link = (title, href, download = false) => {

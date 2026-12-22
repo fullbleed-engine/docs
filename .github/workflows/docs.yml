@@ -988,7 +988,9 @@ jobs:
       - name: Verify the introductory Python examples
         run: |
           python -m venv output/reference-env
-          output/reference-env/bin/python -m pip install --only-binary=:all: fullbleed==2.5.52
+          # Test the wheels listed by this checkout before the new index goes live.
+          python tools/python_wheels.py output/python-index
+          output/reference-env/bin/python -m pip install --no-index --only-binary=:all: --find-links output/python-index/simple/fullbleed/index.html fullbleed
           output/reference-env/bin/python -I tools/verify_quickstarts.py
       - name: Verify the downloadable Node invoice, report and guide
         run: python tools/verify_node_examples.py
@@ -1195,7 +1197,7 @@ jobs:
       - name: Generate an invoice using the built wheel index
         run: |
           python -m venv output/wheel-env
-          output/wheel-env/bin/python -m pip install --no-index --find-links site/simple/fullbleed/index.html --only-binary=:all: fullbleed==2.5.57
+          output/wheel-env/bin/python -m pip install --no-index --find-links site/simple/fullbleed/index.html --only-binary=:all: fullbleed
           cd output
           wheel-env/bin/python -I -m fullbleed doctor --strict --json
           wheel-env/bin/python -I -m fullbleed demo

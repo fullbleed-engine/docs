@@ -86,9 +86,17 @@ python tools/sync_reference.py --source /path/to/fullbleed-official --ref v2.5.2
 
 `docs/reference-source.json` records the exact source commit. Use a built, installed release wheel to rerun examples and review the final PDFs and previews before replacing downloadable artifacts. `docs/assets/examples/verification.json` records the checks performed on published examples.
 
-Run `python -I tools/verify_quickstarts.py` in an environment with
-`fullbleed==2.5.36` installed. The first-run examples are qualified against this
-stable package independently of the frozen API reference. The verifier executes
+To verify the introductory examples, start in a clean virtual environment with
+CPython 3.10 or newer. Build the local index from the checked-in release
+inventories, then install the newest compatible wheel from GitHub.
+
+```sh
+python tools/python_wheels.py output/python-index
+python -m pip install --no-index --only-binary=:all: --find-links output/python-index/simple/fullbleed/index.html fullbleed
+python -I tools/verify_quickstarts.py
+```
+
+The verifier checks that the installed version matches the guide and runs
 the Python snippets directly from five introductory pages, checks their PDF
 text, embedded fonts and page counts, and exercises the documented project
 commands. It runs both Python quickstart tabs and requires their PDFs and previews

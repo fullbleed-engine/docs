@@ -1,28 +1,28 @@
 ---
 title: CSS support for HTML-to-PDF
-description: Check CSS support for PDF documents against 1,662 examples. Inspect the Fullbleed 2.5.54 PDFs, reference images and remaining differences.
+description: Check CSS support for PDF documents against 1,662 examples. Inspect the Fullbleed 2.5.58 PDFs, reference images and remaining differences.
 ---
 # CSS support for PDF documents
 
 Fullbleed lays out static HTML/CSS as paged documents. Use the tested examples
 below to evaluate the styling and page layout your invoices and reports need.
 
-The [2.5.54 Linux wheel](guides/css-corpus.md#published-wheel-comparison-2554)
-passed 17 more cases than 2.5.53. That includes two examples with disputed
-references. All the cases that passed in 2.5.53 still pass. The overall
-comparison still fails.
+The [2.5.58 Linux wheel](guides/css-corpus.md#verify-2558) matched 2.5.57 on
+all 1,662 PDF hashes, scores and verdicts. The comparison still fails on two
+border images and a blurred inset shadow.
 
-| Verdict | [2.5.53](https://github.com/fullbleed-engine/fullbleed-official/actions/runs/49936607205) | [2.5.54](https://github.com/fullbleed-engine/fullbleed-official/actions/runs/50374854554) |
+| Verdict | [2.5.57](https://github.com/fullbleed-engine/fullbleed-official/actions/runs/50846714532) | [2.5.58](https://github.com/fullbleed-engine/fullbleed-official/actions/runs/50972687808) |
 | --- | ---: | ---: |
-| Passed | 1,624 | 1,641 |
-| Failed | 20 | 5 |
-| Disputed | 18 | 16 |
+| Passed | 1,643 | 1,643 |
+| Failed | 3 | 3 |
+| Disputed | 16 | 16 |
 
-[Review the 21 open cases offline](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.54/fullbleed-2.5.54-css-review.zip){ .md-button .md-button--primary }
+[Explore CSS examples and PDFs](guides/css-explorer.md){ .md-button .md-button--primary }
+[Review 19 open cases offline](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.58/fullbleed-2.5.58-css-review.zip){ .md-button }
 
-Extract the ZIP and open `review.html`. Search for a CSS feature, compare
-two pages or highlight changed pixels. The [online explorer](guides/css-explorer.md)
-covers 2.5.43 and earlier releases.
+In the explorer, search for a property and select a fixture to see its HTML,
+reference image and Fullbleed PDF. For the offline comparison, extract the
+ZIP and open `review.html` to view both pages or highlight changed pixels.
 
 ## What to check in a document
 
