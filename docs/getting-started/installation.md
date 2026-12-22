@@ -1,12 +1,15 @@
 ---
 title: Install Fullbleed for Python
-description: Install Fullbleed 2.5.59 on Windows, macOS or Linux with pip or uv. Download wheels, pin SHA-256 hashes or try a PDF without creating a project.
+description: Install Fullbleed 2.5.59 on Windows, macOS or Linux with pip, uv or Conda. Download a pinned environment or try a PDF without creating a project.
 ---
 # Install Fullbleed for Python
 
 Use standard CPython 3.10–3.15 on Windows, macOS or Linux. Each wheel
 includes the Rust engine, fonts, Python API and CLI. There are no required
 third-party Python dependencies.
+
+Use [Conda or Micromamba](../conda.md) for a separate environment with its own
+Python interpreter, or install into an existing Python project below.
 
 ## Install 2.5.59 { #python-stable }
 
@@ -52,6 +55,20 @@ While the [PyPI storage request](https://github.com/pypi/support/issues/13657)
 is open, PyPI’s latest available version can vary by platform. It has
 2.5.56 for Linux and macOS and 2.5.55 for Windows. Use the versioned
 command above for 2.5.59 on all three systems.
+
+## Install with Conda or Micromamba { #conda }
+
+Give Fullbleed its own environment with Python 3.12. Run both commands
+from an empty folder to create the example invoice.
+
+```sh
+conda create -n fullbleed-demo --override-channels -c https://docs.fullbleed.dev/conda -c conda-forge python=3.12 fullbleed=2.5.59
+conda run -n fullbleed-demo fullbleed demo
+```
+
+The [Fullbleed channel](../conda.md) has packages for 64-bit Windows,
+macOS and Linux. See the [environment file and supported platforms](../conda.md#platforms)
+for the available architectures and how to use Micromamba.
 
 ## Pin a release for CI
 
