@@ -151,7 +151,7 @@ Start with the integration closest to your application:
 - [Variable-data documents](bank-statements.md), for compiled fixed and reflowing workflows.
 
 [Inspect all 1,662 CSS fixtures](css-explorer.md) from the published
-Fullbleed **2.5.58** Linux wheel. [Check the evidence](css-corpus.md#verify-2558)
+Fullbleed **2.5.59** Linux wheel. [Check the evidence](css-corpus.md#verify-2559)
 for 1,643 passes, three failures and 16 disputed references. The comparison
 gate still fails. Inspect the relevant cases and test your own templates. A CSS comparison
 does not establish PDF/A, PDF/UA, or PDF/X conformance.

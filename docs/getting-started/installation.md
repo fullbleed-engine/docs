@@ -1,6 +1,6 @@
 ---
 title: Install Fullbleed for Python
-description: Install Fullbleed 2.5.58 on Windows, macOS or Linux with pip or uv. Download wheels, pin SHA-256 hashes or try a PDF without creating a project.
+description: Install Fullbleed 2.5.59 on Windows, macOS or Linux with pip or uv. Download wheels, pin SHA-256 hashes or try a PDF without creating a project.
 ---
 # Install Fullbleed for Python
 
@@ -8,37 +8,35 @@ Use standard CPython 3.10–3.15 on Windows, macOS or Linux. Each wheel
 includes the Rust engine, fonts, Python API and CLI. There are no required
 third-party Python dependencies.
 
-## Install 2.5.58 { #python-stable }
+## Install 2.5.59 { #python-stable }
 
 In a [virtual environment](#use-a-virtual-environment), run these commands.
 Use `python3` if that’s your Python command.
 
 ```sh
-python -m pip install -i https://docs.fullbleed.dev/simple fullbleed==2.5.58
+python -m pip install -i https://docs.fullbleed.dev/simple fullbleed==2.5.59
 python -m fullbleed --version
 python -m fullbleed doctor --strict --json
 ```
 
 The `-i` option uses [Fullbleed’s wheel index](https://docs.fullbleed.dev/simple/fullbleed/)
 for this command. Pip selects the matching wheel from the
-[GitHub release](https://github.com/fullbleed-engine/fullbleed-official/releases/tag/v2.5.58)
+[GitHub release](https://github.com/fullbleed-engine/fullbleed-official/releases/tag/v2.5.59)
 and checks its SHA-256 digest. Keep your usual index for other packages.
 
 Want to try it first? With [uv](https://docs.astral.sh/uv/) installed,
 run this in an empty folder and open `fullbleed-demo/output/invoice.pdf`.
 
 ```sh
-uvx --default-index https://docs.fullbleed.dev/simple fullbleed@2.5.58 demo
+uvx --default-index https://docs.fullbleed.dev/simple fullbleed@2.5.59 demo
 ```
 
 [Edit the invoice](../cli/commands.md#demo){ .md-button .md-button--primary }
 [Download wheels](https://docs.fullbleed.dev/simple/fullbleed/){ .md-button }
 
-Version 2.5.58 keeps nested actions at the right of a `space-between` header.
-Set `display: flex` or `display: grid` on a list item to put an icon beside its
-label. Add `gap` to leave space between them. The
-[comparison with downloadable PDFs](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.58/fullbleed-2.5.58-layouts.html)
-shows the same source on both versions.
+Try a [4 × 6 inch pickup ticket](quickstart.md#pickup-ticket) to see the layout fixes.
+In 2.5.59 a nested badge stays beside the shop name, and the customer block
+leaves room for the pickup time. [Compare the two PDFs and download the source](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.59/fullbleed-2.5.59-layouts.html).
 
 ### Reproduce a 2.5.57 project { #python-257 }
 
@@ -53,27 +51,27 @@ in a fresh environment and then run `python print_island.py`.
 While the [PyPI storage request](https://github.com/pypi/support/issues/13657)
 is open, PyPI’s latest available version can vary by platform. It has
 2.5.56 for Linux and macOS and 2.5.55 for Windows. Use the versioned
-command above for 2.5.58 on all three systems.
+command above for 2.5.59 on all three systems.
 
 ## Pin a release for CI
 
-The [2.5.58 requirements file](https://docs.fullbleed.dev/install/2.5.58.txt)
+The [2.5.59 requirements file](https://docs.fullbleed.dev/install/2.5.59.txt)
 pins the version and lists the allowed SHA-256 hashes for all 15 wheels.
 Review it and commit a copy for repeatable builds. Run it in a separate
 pip command because it disables other package indexes and source builds.
 
 ```sh
-python -m pip install -r https://docs.fullbleed.dev/install/2.5.58.txt
+python -m pip install -r https://docs.fullbleed.dev/install/2.5.59.txt
 ```
 
-To install offline, run `python -m pip download -r https://docs.fullbleed.dev/install/2.5.58.txt -d wheels`
+To install offline, run `python -m pip download -r https://docs.fullbleed.dev/install/2.5.59.txt -d wheels`
 on a connected computer with the same operating system, processor and Python
 as your destination. Copy the `wheels` folder and install with
-`python -m pip install --no-index --find-links wheels fullbleed==2.5.58`.
+`python -m pip install --no-index --find-links wheels fullbleed==2.5.59`.
 
 ## Add Fullbleed to a uv project
 
-For an existing project, add `"fullbleed==2.5.58"` to the dependencies in
+For an existing project, add `"fullbleed==2.5.59"` to the dependencies in
 `pyproject.toml`. Add the following entries, merging them with any existing
 tables. The [explicit index](https://docs.astral.sh/uv/concepts/indexes/#pinning-a-package-to-an-index)
 applies only to Fullbleed. Other dependencies keep their normal sources.
@@ -127,14 +125,14 @@ On Windows PowerShell:
 
 ```powershell
 .venv\Scripts\Activate.ps1
-python -m pip install -i https://docs.fullbleed.dev/simple fullbleed==2.5.58
+python -m pip install -i https://docs.fullbleed.dev/simple fullbleed==2.5.59
 ```
 
 On macOS or Linux:
 
 ```bash
 source .venv/bin/activate
-python -m pip install -i https://docs.fullbleed.dev/simple fullbleed==2.5.58
+python -m pip install -i https://docs.fullbleed.dev/simple fullbleed==2.5.59
 ```
 
 ## Published platforms

@@ -1,8 +1,41 @@
 ---
 title: Fullbleed CSS comparison on the IronPress corpus
-description: "Inspect the Fullbleed 2.5.58 CSS comparison evidence: 1,662 fixtures, tested PDFs, original verdicts and a standalone verifier. Earlier browser results remain available."
+description: "Inspect the Fullbleed 2.5.59 CSS comparison evidence: 1,662 fixtures, tested PDFs, original verdicts and a standalone verifier. Earlier browser results remain available."
 ---
 # Inspect the CSS comparison
+
+## Published-wheel comparison 2.5.59
+
+The [published Linux wheel](https://github.com/fullbleed-engine/fullbleed-official/actions/runs/51093639915) matched [2.5.58](https://github.com/fullbleed-engine/fullbleed-official/actions/runs/50972687808)
+on all **1,662 PDF hashes, difference scores and verdicts**. Both runs used
+the same 1,662 HTML fixtures and 1,913 reference images at 300 dpi.
+
+**1,643 passed, three failed and 16 have disputed references.** The gate still
+fails. Compare the [repeated tiles](css-explorer.md?version=2.5.59&case=backgrounds-borders%2Fborder-image-fill-axis-repeat),
+[rounded tiles](css-explorer.md?version=2.5.59&case=backgrounds-borders%2Fborder-image-round-horizontal)
+and [inset shadow](css-explorer.md?version=2.5.59&case=effects%2Fr2-box-shadow-inset-blur-radius)
+with the references. [Issue #54](https://github.com/fullbleed-engine/fullbleed-official/issues/54) tracks the investigation.
+
+[Browse all 1,662 fixtures](css-explorer.md){ .md-button .md-button--primary }
+[Review the 19 open cases offline](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.59/fullbleed-2.5.59-css-review.zip){ .md-button }
+
+### Verify 2.5.59
+
+Save the [verification script](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.59/verify_css_comparison.py),
+[summary](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.59/fullbleed-2.5.59-published-css-summary.json),
+[2.5.58 archive](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.58/fullbleed-2.5.58-published-css-corpus.zip)
+and [2.5.59 archive](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.59/fullbleed-2.5.59-published-css-corpus.zip)
+in one directory. From that directory run
+
+```sh
+python verify_css_comparison.py fullbleed-2.5.59-published-css-summary.json fullbleed-2.5.58-published-css-corpus.zip fullbleed-2.5.59-published-css-corpus.zip
+```
+
+`verified` checks the saved evidence. `gatePassed` reports the upstream
+comparison result and remains false. The [explorer build record](../assets/css-corpus/published.json)
+identifies the wheel, run and archive. The site reuses an earlier page image
+only when the PNG bytes match for the same fixture, page and side. Each PDF
+comes from the selected release.
 
 ## Published-wheel comparison 2.5.58
 
@@ -16,7 +49,7 @@ fails. Compare the [repeated tiles](css-explorer.md?version=2.5.58&case=backgrou
 and [inset shadow](css-explorer.md?version=2.5.58&case=effects%2Fr2-box-shadow-inset-blur-radius)
 with the references. [Issue #54](https://github.com/fullbleed-engine/fullbleed-official/issues/54) tracks the investigation.
 
-[Browse all 1,662 fixtures](css-explorer.md){ .md-button .md-button--primary }
+[Browse all 1,662 fixtures](css-explorer.md?version=2.5.58){ .md-button .md-button--primary }
 [Review the 19 open cases offline](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.58/fullbleed-2.5.58-css-review.zip){ .md-button }
 
 ### Verify 2.5.58
@@ -32,7 +65,7 @@ python verify_css_comparison.py fullbleed-2.5.58-published-css-summary.json full
 ```
 
 `verified` checks the saved evidence. `gatePassed` reports the upstream
-comparison result and remains false. The [explorer build record](../assets/css-corpus/published.json)
+comparison result and remains false. The [explorer build record](../assets/css-corpus/history/2.5.58.json)
 identifies the wheel, run and archive. The site reuses an earlier page image
 only when the PNG bytes match for the same fixture, page and side. Each PDF
 comes from the selected release.
