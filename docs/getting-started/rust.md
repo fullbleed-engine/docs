@@ -21,7 +21,7 @@ With Rust 1.85 or newer and a working native Rust toolchain:
 ```bash
 cargo new invoice-demo
 cd invoice-demo
-cargo add fullbleed@=2.5.58 --features svg_raster
+cargo add fullbleed@=2.5.59 --features svg_raster
 ```
 
 Replace `src/main.rs` with:
@@ -50,8 +50,8 @@ bytes, which you can also return from an HTTP handler or write to your own
 storage. For a file directly, use
 `engine.render_to_file(html, css, "invoice.pdf")?`.
 
-This example pins 2.5.58. If your project already accepts that version,
-use `cargo update -p fullbleed --precise 2.5.58` to update the lockfile.
+This example pins 2.5.59. If your project already accepts that version,
+use `cargo update -p fullbleed --precise 2.5.59` to update the lockfile.
 For photo-heavy documents, see [how to measure image time and choose image settings](../guides/photos-to-pdf.md#rust-image-settings).
 
 For unoptimized builds on Windows, use 2.5.19 or newer. Versions 2.5.17 and
@@ -366,8 +366,8 @@ fonts, a browser form, and bounded rendering work.
 
 Use [the hosted Rust API reference](https://docs.rs/fullbleed/2.5.52/fullbleed/)
 for the first-PDF program, method selection, fonts, and executable examples of
-fixed-layout and reflowing templates. The first example uses 2.5.58 with
-SVG rendering enabled. See [the release checks](https://github.com/fullbleed-engine/fullbleed-official/releases/tag/v2.5.58). The downloadable designed starter remains
+fixed-layout and reflowing templates. The first example uses 2.5.59 with
+SVG rendering enabled. See [the release checks](https://github.com/fullbleed-engine/fullbleed-official/releases/tag/v2.5.59). The downloadable designed starter remains
 on its separately verified 2.5.51 dependency and Cargo lockfile, matching the
 [2.5.51 source](https://github.com/fullbleed-engine/fullbleed-official/blob/v2.5.51/src/lib.rs).
 Check

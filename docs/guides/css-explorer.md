@@ -1,6 +1,6 @@
 ---
 title: Browse Fullbleed's CSS comparison results
-description: Search all 1,662 CSS fixtures tested with the published Fullbleed 2.5.58 wheel. Inspect original verdicts, reference images and generated PDFs, including failures and disputed references.
+description: Search all 1,662 CSS fixtures tested with the published Fullbleed 2.5.59 wheel. Inspect original verdicts, reference images and generated PDFs, including failures and disputed references.
 hide:
   - toc
 ---
@@ -10,19 +10,20 @@ hide:
 **1,643 passed, three failed and 16 have disputed references.** The gate
 still fails. Open a failure to compare its reference image, rendered page and PDF.
 
-- [Repeated border tiles](css-explorer.md?version=2.5.58&case=backgrounds-borders%2Fborder-image-fill-axis-repeat)
-- [Rounded border tiles](css-explorer.md?version=2.5.58&case=backgrounds-borders%2Fborder-image-round-horizontal)
-- [Blurred inset shadow](css-explorer.md?version=2.5.58&case=effects%2Fr2-box-shadow-inset-blur-radius)
+- [Repeated border tiles](css-explorer.md?version=2.5.59&case=backgrounds-borders%2Fborder-image-fill-axis-repeat)
+- [Rounded border tiles](css-explorer.md?version=2.5.59&case=backgrounds-borders%2Fborder-image-round-horizontal)
+- [Blurred inset shadow](css-explorer.md?version=2.5.59&case=effects%2Fr2-box-shadow-inset-blur-radius)
 
-[Review all 19 cases offline](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.58/fullbleed-2.5.58-css-review.zip)
+[Review all 19 cases offline](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.59/fullbleed-2.5.59-css-review.zip)
 by extracting the ZIP and opening `review.html`. [Verify the comparison](css-corpus.md).
 
 Find a layout or CSS feature, compare the printed pages, and download the actual
 Fullbleed PDF. The default view shows a maintainer-run comparison of the **published Fullbleed
-2.5.58 Linux wheel** against the pinned, independent IronPress corpus.
+2.5.59 Linux wheel** against the pinned, independent IronPress corpus.
 
 Choose a package version to inspect its own results. Shared case links keep the
-selected version, filters and fixture. Earlier [2.5.43 results](css-explorer.md?version=2.5.43),
+selected version, filters and fixture. Earlier [2.5.58 results](css-explorer.md?version=2.5.58),
+[2.5.43 results](css-explorer.md?version=2.5.43),
 [2.5.39 results](css-explorer.md?version=2.5.39),
 [2.5.34 results](css-explorer.md?version=2.5.34),
 and [2.5.22 results](css-explorer.md?version=2.5.22) remain available with their
@@ -38,7 +39,7 @@ Its support notes describe upstream test context; use the selected Fullbleed
 result and saved document to assess this version.
 
 <link rel="stylesheet" href="../../assets/css-corpus/explorer-v2.css?v=27dbf42a99ab">
-<div id="css-explorer" class="css-explorer" data-index="../../assets/css-corpus/2.5.58/index.json" data-versions="../../assets/css-corpus/versions.json?v=2.5.58">
+<div id="css-explorer" class="css-explorer" data-index="../../assets/css-corpus/2.5.59/index.json" data-versions="../../assets/css-corpus/versions.json?v=2.5.59">
   <p id="ce-loading" role="status">Loading the fixture index…</p>
   <div id="ce-controls" hidden>
     <p id="ce-provenance" class="ce-links"></p>

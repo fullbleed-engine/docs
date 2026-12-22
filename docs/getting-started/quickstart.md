@@ -10,7 +10,7 @@ Generate a sample invoice on Windows, macOS or Linux with
 [uv](https://docs.astral.sh/uv/). Run this in an empty folder.
 
 ```sh
-uvx --default-index https://docs.fullbleed.dev/simple fullbleed@2.5.58 demo
+uvx --default-index https://docs.fullbleed.dev/simple fullbleed@2.5.59 demo
 ```
 
 Open `fullbleed-demo/output/invoice.pdf`.
@@ -30,11 +30,11 @@ Install from the [Fullbleed wheel index](installation.md#python-stable) in
 your [virtual environment](installation.md#use-a-virtual-environment).
 
 ```bash
-python -m pip install -i https://docs.fullbleed.dev/simple fullbleed==2.5.58
+python -m pip install -i https://docs.fullbleed.dev/simple fullbleed==2.5.59
 ```
 
 Choose one tab and save its complete example as `hello.py`. These examples are
-checked with Fullbleed **2.5.58**.
+checked with Fullbleed **2.5.59**.
 
 === "HTML/CSS"
 
@@ -120,6 +120,19 @@ The three examples produced the same PDF bytes with
 
 Run `python receipt.py` or `python component.py` from the extracted folder.
 Change `USD 48.00` and run it again to update `receipt.pdf`.
+
+## Print a 4 × 6 inch pickup ticket { #pickup-ticket }
+
+[Open the PDF](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.59/pickup.pdf) · [Download ticket.py](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.59/ticket.py) · [Compare 2.5.58 and 2.5.59](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.59/fullbleed-2.5.59-layouts.html)
+
+Save `ticket.py` in a new folder. With the same Python environment, run
+`python ticket.py` and open `pickup.pdf`. Print at actual size on 4 × 6 inch
+paper. To reuse the template, edit the customer, pickup window and items
+at the end of the file and run it again.
+
+The shop name and status share a flex row. The badge fills its own container
+with `width: 100%`. The customer block uses `height: fit-content` to reserve
+space for the pickup window before the order lines begin.
 
 ## Start with a complete project
 

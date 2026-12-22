@@ -84,12 +84,12 @@ With Pandoc you can [print Word and Markdown files with the same CSS](guides/pan
 
 === "Python"
 
-    Install 2.5.58 on standard CPython 3.10–3.15. The
+    Install 2.5.59 on standard CPython 3.10–3.15. The
     [Fullbleed index](getting-started/installation.md#python-stable) provides the
     engine, CLI and fonts in a single wheel for Windows, macOS or Linux.
 
     ```sh
-    python -m pip install -i https://docs.fullbleed.dev/simple fullbleed==2.5.58
+    python -m pip install -i https://docs.fullbleed.dev/simple fullbleed==2.5.59
     python -m fullbleed demo
     ```
 
@@ -201,7 +201,7 @@ With Pandoc you can [print Word and Markdown files with the same CSS](guides/pan
     ```bash
     cargo new invoice-demo
     cd invoice-demo
-    cargo add fullbleed@=2.5.58 --features svg_raster
+    cargo add fullbleed@=2.5.59 --features svg_raster
     ```
 
     Replace `src/main.rs` with:
@@ -369,7 +369,7 @@ Fullbleed uses static HTML/CSS as its layout language. Read the [CSS coverage](c
 
 ## Open source, with inspectable evidence
 
-Fullbleed is [MIT licensed](https://github.com/fullbleed-engine/fullbleed-official/blob/master/LICENSE). The [2.5.58 release](https://github.com/fullbleed-engine/fullbleed-official/releases/tag/v2.5.58) aligns nested header actions and lets you lay out icons and labels inside each list item with [flex or grid](css-coverage.md). [Print a work order](guides/python-components.md#print-a-work-order) with Python components or edit the HTML and CSS in the same download. See the [smaller-PDF before/after check](guides/pdf-size.md) and the [performance report](guides/performance.md) for measured workloads and their limits.
+Fullbleed is [MIT licensed](https://github.com/fullbleed-engine/fullbleed-official/blob/master/LICENSE). The [2.5.59 release](https://github.com/fullbleed-engine/fullbleed-official/releases/tag/v2.5.59) fixes overlapping badges and labels. [Print a 4 × 6 inch pickup ticket](getting-started/quickstart.md#pickup-ticket) or [compare it with 2.5.58](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.59/fullbleed-2.5.59-layouts.html). [Print a work order](guides/python-components.md#print-a-work-order) with Python components or edit the HTML and CSS in the same download. See the [smaller-PDF before/after check](guides/pdf-size.md) and the [performance report](guides/performance.md) for measured workloads and their limits.
 
 [Browse the CSS comparison](guides/css-explorer.md) to inspect printed pages and
 download PDFs from all 1,662 fixtures, including failures and disputed references.
