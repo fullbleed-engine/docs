@@ -1,0 +1,85 @@
+name: Conda package installs
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/conda.yml'
+      - 'tools/conda-release.json'
+      - 'docs/conda.md'
+      - 'tools/*conda*.py'
+      - 'tools/python_wheels.py'
+  workflow_dispatch:
+    inputs:
+      published:
+        description: Install from the deployed Fullbleed channel
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python tools/test_conda_channel.py
+      - if: ${{ !inputs.published }}
+        run: python tools/prepare_conda_channel.py output
+      - uses: actions/upload-artifact@v4
+        if: ${{ !inputs.published }}
+        with:
+          name: conda-candidate
+          path: output/conda/
+          retention-days: 3
+          compression-level: 0
+          if-no-files-found: error
+
+  install:
+    needs: package
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            upgrade: '--upgrade 3.13'
+          - os: ubuntu-24.04-arm
+          - os: macos-15-intel
+          - os: macos-latest
+          - os: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --only-binary=:all: pypdf==6.19.0
+      - uses: mamba-org/setup-micromamba@f457c30a868e4760d3a6fcea5f25dc655b8edf39
+        with:
+          micromamba-version: '2.10.0-1'
+          init-shell: none
+          generate-run-shell: false
+      - uses: actions/download-artifact@v4
+        if: ${{ !inputs.published }}
+        with:
+          name: conda-candidate
+          path: output/conda
+      - name: Check the CLI, both quickstarts, editable demo and removal
+        run: >-
+          python tools/check_conda_install.py --out output/check
+          ${{ !inputs.published && '--channel output/conda' || '' }}
+          ${{ matrix.upgrade }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: conda-evidence-${{ matrix.os }}
+          path: output/check
+          retention-days: 14

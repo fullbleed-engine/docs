@@ -1212,6 +1212,10 @@ jobs:
           retention-days: 14
       - name: Materialize the verified published-wheel CSS evidence
         run: python tools/prepare_css_corpus_site.py site
+      - name: Package the verified wheel payloads for Conda
+        run: |
+          python tools/test_conda_channel.py
+          python tools/prepare_conda_channel.py site
       - run: python tools/check_site.py site
       - name: Verify the example catalog, shared filters and real source downloads
         run: python tools/check_examples_gallery.py --site site --out output/examples-gallery-browser

@@ -12,11 +12,44 @@ python tools/build_react_starter.py
 python tools/build_vue_starter.py
 python -m mkdocs build --strict
 python tools/prepare_css_corpus_site.py site
+python tools/test_conda_channel.py
+python tools/prepare_conda_channel.py site
 python tools/check_site.py site
 python -m http.server 8000 --directory site
 ```
 
 Changes to `main` build, check internal links and metadata, then deploy through `.github/workflows/docs.yml`. Pull requests run the same build checks without deployment.
+
+## Update the Conda channel
+
+The two publishing workflows use `tools/prepare_conda_channel.py` after MkDocs.
+Both check the Python release inventory and the final archive digests in
+`tools/conda-release.json`. The native libraries stay byte-for-byte identical to
+the published wheels. The python link type directs Conda to the environment's
+site-packages directory and creates the CLI. Every archive stays in its own
+platform subdirectory. No archive goes in `noarch`.
+
+1. Select a reviewed stable version from `tools/python-releases`. In the
+   Conda release file set the version, release timestamp in seconds since the
+   Unix epoch and build number. Start at zero for a new release. Increment
+   the build number if repackaging the same version.
+2. Run `python tools/prepare_conda_channel.py output --candidate` with a
+   fresh `output/conda-candidate` destination. To work offline, pass
+   `--wheels DIRECTORY` with the release wheels. Verify the source and package
+   hashes in `packages.json` before updating the per-platform digest map.
+3. Run the unit tests and build commands above. With Micromamba on PATH and
+   pypdf installed in the test runner, run
+   `python tools/check_conda_install.py --channel site/conda --out output/conda-test`.
+   Use `--upgrade 3.13` to test relinking after changing interpreters.
+   The check uses a fresh temporary prefix and requires an unused output path.
+4. Update `docs/conda.md` and `docs/getting-started/installation.md`.
+   Review the five native installs in the **Conda package installs** workflow
+   before merging. After the full site is deployed, run that workflow with
+   **Install from the deployed Fullbleed channel** selected.
+
+This channel serves one reviewed release. Replacing the release removes
+the preceding Conda build from the index. Keep the original GitHub release
+and the versioned pip locks available to users of earlier versions.
 
 The [thermal receipt generator](docs/receipt-generator.md) passes its print
 width to the playground worker. Its optional adapter reads normal-flow box

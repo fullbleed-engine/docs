@@ -98,7 +98,8 @@ With Pandoc you can [print Word and Markdown files with the same CSS](guides/pan
 
     Open `fullbleed-demo/output/invoice.pdf` to see the sample.
     Edit `fullbleed-demo/data.json` to change the invoice.
-    [Try it with uv in one command](cli/commands.md#demo) or
+    [Create a Conda environment](conda.md),
+    [try it with uv in one command](cli/commands.md#demo) or
     [restyle the invoice in VS Code, Codex or Claude Code](guides/ai-agents.md#editor-setup).
 
     Save the following as `hello.py` to call the API directly.

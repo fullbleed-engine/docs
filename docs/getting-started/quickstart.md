@@ -28,6 +28,8 @@ the bundled Inter font, and write the same one-page invoice.
 
 Install from the [Fullbleed wheel index](installation.md#python-stable) in
 your [virtual environment](installation.md#use-a-virtual-environment).
+If you [created the Conda environment](../conda.md), activate
+it and skip this pip command.
 
 ```bash
 python -m pip install -i https://docs.fullbleed.dev/simple fullbleed==2.5.59
