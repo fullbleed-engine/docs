@@ -61,7 +61,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - run: python -m pip install --only-binary=:all: pypdf==6.19.0
+      - run: 'python -m pip install --only-binary=:all: pypdf==6.19.0'
       - uses: mamba-org/setup-micromamba@f457c30a868e4760d3a6fcea5f25dc655b8edf39
         with:
           micromamba-version: '2.10.0-1'
