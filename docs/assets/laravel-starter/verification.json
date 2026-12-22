@@ -1,7 +1,7 @@
 {
   "schema": "fullbleed.laravel-verification.v1",
   "ok": true,
-  "platform": "Windows",
+  "platform": "Linux",
   "checks": [
     "archive hash matches manifest",
     "installed Fullbleed matches starter pin",
@@ -99,6 +99,9 @@
     "php-version exit status",
     "laravel-version exit status",
     "create-renderer-runtime exit status",
+    "POSIX virtual-environment launcher is a symlink",
+    "resolved-launcher-control exit status",
+    "resolving launcher would bypass virtual environment",
     "install-renderer-runtime exit status",
     "setup exit status",
     "setup preserves virtual-environment executable path",
@@ -147,7 +150,7 @@
     "invoice text: 5,400.00",
     "invoice glyph bounds on every page",
     "ready duplicate is 200",
-    "private path unavailable /storage/documents/5be5cffb-57ad-46a0-9515-a51e9a951687.pdf",
+    "private path unavailable /storage/documents/2b1a66e3-a4bc-46d6-8095-423b6af0a099.pdf",
     "private path unavailable /.env",
     "private path unavailable /database/database.sqlite",
     "completed-replay exit status",
@@ -207,7 +210,8 @@
     "browser stores no service key",
     "blade-render exit status",
     "native preview produced",
-    "application logs exclude service keys and invoice customer"
+    "application logs exclude service keys and invoice customer",
+    "matches published sample PDF"
   ],
   "pdfs": [
     {
@@ -252,6 +256,10 @@
     },
     {
       "label": "create-renderer-runtime",
+      "exit_code": 0
+    },
+    {
+      "label": "resolved-launcher-control",
       "exit_code": 0
     },
     {
@@ -356,36 +364,36 @@
     "pypdf": "6.19.0",
     "pypdfium2": "5.14.0",
     "Pillow": "12.3.0",
-    "php": "8.4.26",
-    "laravel": "Laravel Framework 13.35.0",
+    "php": "8.4.29",
+    "laravel": "Laravel Framework 13.48.0",
     "browser": "153.0.8010.12"
   },
-  "archive_sha256": "9501e7c76fd7fdd1b03fac0cded753ce1caca1ec5af16fa5a759483a18cca35a",
+  "archive_sha256": "4c6773d66d65a0b90119b82d4f3eb488ea7d5ea19c9d036fbb82ac0ae243536b",
   "concurrent_responses": [
     {
       "status": 202,
-      "id": "f542e2fa-25bd-4600-866d-9c659a5a5ea6",
+      "id": "5a7e48d7-d621-4011-842c-6c7a9f99abf7",
       "state": "queued",
       "retry_after": "2"
     },
     {
       "status": 202,
-      "id": "f542e2fa-25bd-4600-866d-9c659a5a5ea6",
+      "id": "5a7e48d7-d621-4011-842c-6c7a9f99abf7",
       "state": "queued",
       "retry_after": "2"
     },
     {
       "status": 202,
-      "id": "f542e2fa-25bd-4600-866d-9c659a5a5ea6",
+      "id": "5a7e48d7-d621-4011-842c-6c7a9f99abf7",
       "state": "queued",
       "retry_after": "2"
     },
     {
       "status": 202,
-      "id": "f542e2fa-25bd-4600-866d-9c659a5a5ea6",
+      "id": "5a7e48d7-d621-4011-842c-6c7a9f99abf7",
       "state": "queued",
       "retry_after": "2"
     }
   ],
-  "check_count": 205
+  "check_count": 209
 }
