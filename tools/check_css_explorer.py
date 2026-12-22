@@ -27,6 +27,30 @@ def main():
     index_bytes = (root / index_path).read_bytes()
     index = json.loads(index_bytes)
     fixtures = {row['key']: row for row in index['fixtures']}
+    # Every shared preview must resolve to the corresponding raster in
+    # the pinned older version and match the new archive byte for byte.
+    previous = publication.get('shareImagesFrom')
+    if previous:
+        folder = (root / index_path).parent
+        shared = json.loads((folder / 'site-manifest.json').read_bytes())['sharedImages']
+        assert shared['version'] == previous
+        used = set()
+        for fixture in fixtures.values():
+            for number, row in enumerate(fixture['pages'], 1):
+                suffix = '' if number == 1 else f'.p{number}'
+                for side, name in [('reference', 'refs'), ('candidate', 'out')]:
+                    path = row[side]
+                    if path is None:
+                        continue
+                    expected = f"{name}/{fixture['key']}{suffix}.png"
+                    if path == expected:
+                        assert (folder / path).is_file()
+                        continue
+                    assert path == f'../{previous}/{expected}', path
+                    data = (folder / path).read_bytes()
+                    assert shared['files'][expected] == {'sha256': sha256(data).hexdigest(), 'bytes': len(data)}
+                    used.add(expected)
+        assert used and used == set(shared['files'])
     historical_indices = []
     checks, errors, downloads = [], [], []
     prefix = '/nested/docs/'
@@ -122,21 +146,25 @@ def main():
                 expect(page.locator('#ce-results-status')).to_contain_text(f"{index['counts']['FAIL']} matching fixtures")
                 check('FAIL filter keeps only original failing verdicts',
                       set(page.locator('.ce-result .ce-verdict').all_text_contents()) == {'FAIL'})
-                page.locator('#ce-category').select_option('grid')
-                page.locator('#ce-search').fill('text-survival')
+                page.locator('#ce-category').select_option('backgrounds-borders')
+                page.locator('#ce-search').fill('round-horizontal')
                 expect(page.locator('.ce-result')).to_have_count(1)
                 page.locator('.ce-result button').click()
-                grid = fixtures['grid/grid-display-contents-fragmentation-text-survival']
-                expect(page.locator('#ce-detail-title')).to_have_text(grid['id'])
+                edge = fixtures['backgrounds-borders/border-image-round-horizontal']
+                expect(page.locator('#ce-detail-title')).to_have_text(edge['id'])
                 check('combined filters and selection preserve the FAIL label',
-                      page.locator('#ce-detail .ce-verdict').inner_text() == grid['status'] == 'FAIL')
+                      page.locator('#ce-detail .ce-verdict').inner_text() == edge['status'] == 'FAIL')
                 check('selection moves keyboard focus to the detail', page.locator('#ce-detail').evaluate('(el) => el === document.activeElement'))
                 shared = page.get_by_role('link', name='Link to this case').get_attribute('href')
                 page.reload(wait_until='domcontentloaded')
-                expect(page.locator('#ce-detail-title')).to_have_text(grid['id'])
-                expect(page.locator('#ce-search')).to_have_value('text-survival')
+                expect(page.locator('#ce-detail-title')).to_have_text(edge['id'])
+                expect(page.locator('#ce-search')).to_have_value('round-horizontal')
                 check('shared case URL restores filters and selected fixture', page.url == shared)
-                expect(page.locator('#ce-detail .ce-images')).to_have_count(3)
+                images = page.locator('#ce-detail img')
+                expect(images).to_have_count(2)
+                for image in images.all():
+                    expect(image).to_have_js_property('complete', True)
+                    check('published border preview loads', image.evaluate('(img) => img.naturalWidth > 0'))
 
                 def download(key):
                     fixture = fixtures[key]
@@ -156,7 +184,10 @@ def main():
                     downloads.append({'key': key, 'sha256': digest, 'pages': pages})
                     return fixture
 
-                download(grid['key'])
+                download(edge['key'])
+                grid = download('grid/grid-display-contents-fragmentation-text-survival')
+                expect(page.locator('#ce-detail .ce-images')).to_have_count(3)
+                check('multi-page grid fixture retains its passing verdict', grid['status'] == 'PASS')
                 download(next(row['key'] for row in index['fixtures'] if row['status'] == 'REFERENCE-DISPUTED'))
                 dropcap = download('generated-content/generated-content-first-letter-dropcap')
                 check('PASS retains the reference dispute metadata',

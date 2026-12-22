@@ -137,3 +137,11 @@ def build(site: Path, inventories: Path) -> None:
 
 def on_post_build(*, config, **kwargs):
     build(Path(config["site_dir"]), TOOLS / "python-releases")
+
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("destination", type=Path)
+    build(parser.parse_args().destination, TOOLS / "python-releases")

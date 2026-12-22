@@ -1,8 +1,41 @@
 ---
 title: Fullbleed CSS comparison on the IronPress corpus
-description: "Inspect the Fullbleed 2.5.56 CSS comparison evidence: 1,662 fixtures, tested PDFs, original verdicts and a standalone verifier. Earlier browser results remain available."
+description: "Inspect the Fullbleed 2.5.58 CSS comparison evidence: 1,662 fixtures, tested PDFs, original verdicts and a standalone verifier. Earlier browser results remain available."
 ---
 # Inspect the CSS comparison
+
+## Published-wheel comparison 2.5.58
+
+The [published Linux wheel](https://github.com/fullbleed-engine/fullbleed-official/actions/runs/50972687808) matched [2.5.57](https://github.com/fullbleed-engine/fullbleed-official/actions/runs/50846714532)
+on all **1,662 PDF hashes, difference scores and verdicts**. Both runs used
+the same 1,662 HTML fixtures and 1,913 reference images at 300 dpi.
+
+**1,643 passed, three failed and 16 have disputed references.** The gate still
+fails. Compare the [repeated tiles](css-explorer.md?version=2.5.58&case=backgrounds-borders%2Fborder-image-fill-axis-repeat),
+[rounded tiles](css-explorer.md?version=2.5.58&case=backgrounds-borders%2Fborder-image-round-horizontal)
+and [inset shadow](css-explorer.md?version=2.5.58&case=effects%2Fr2-box-shadow-inset-blur-radius)
+with the references. [Issue #54](https://github.com/fullbleed-engine/fullbleed-official/issues/54) tracks the investigation.
+
+[Browse all 1,662 fixtures](css-explorer.md){ .md-button .md-button--primary }
+[Review the 19 open cases offline](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.58/fullbleed-2.5.58-css-review.zip){ .md-button }
+
+### Verify 2.5.58
+
+Save the [verification script](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.58/verify_css_comparison.py),
+[summary](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.58/fullbleed-2.5.58-published-css-summary.json),
+[2.5.57 archive](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.57/fullbleed-2.5.57-published-css-corpus.zip)
+and [2.5.58 archive](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.58/fullbleed-2.5.58-published-css-corpus.zip)
+in one directory. From that directory run
+
+```sh
+python verify_css_comparison.py fullbleed-2.5.58-published-css-summary.json fullbleed-2.5.57-published-css-corpus.zip fullbleed-2.5.58-published-css-corpus.zip
+```
+
+`verified` checks the saved evidence. `gatePassed` reports the upstream
+comparison result and remains false. The [explorer build record](../assets/css-corpus/published.json)
+identifies the wheel, run and archive. The site reuses an earlier page image
+only when the PNG bytes match for the same fixture, page and side. Each PDF
+comes from the selected release.
 
 ## Published-wheel comparison 2.5.56
 
@@ -141,7 +174,7 @@ the text check on this and five other examples.
 The complete download includes the tested wheel and all 1,662 cases.
 Open `ironpress-evidence/current/reports/index.html` after extraction.
 The report calls the candidate “ironpress”. Fullbleed rendered the PDFs.
-The [online explorer](css-explorer.md) retains 2.5.43 and earlier results.
+Select [2.5.43 in the explorer](css-explorer.md?version=2.5.43) to view the earlier results.
 
 ### Verify the two releases
 
@@ -231,7 +264,7 @@ their original evidence and download URLs.
 
 ## Historical published-wheel comparison: 2.5.43
 
-[Browse every fixture](css-explorer.md){ .md-button .md-button--primary }
+[Browse every 2.5.43 fixture](css-explorer.md?version=2.5.43){ .md-button .md-button--primary }
 
 The complete October 29, 2026 run tests the **published Fullbleed 2.5.43 Linux
 wheel** against all 1,662 fixtures at pinned IronPress revision
@@ -254,7 +287,7 @@ manifest verification and the exact scope of that comparison.
 · [Structured verification](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.43/fullbleed-2.5.43-published-css-summary.json)
 · [SHA-256 checksums](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.43/fullbleed-2.5.43-published-css-SHA256SUMS.txt)
 · [Workflow run](https://github.com/fullbleed-engine/fullbleed-official/actions/runs/40921212032)
-· [Explorer build pin](../assets/css-corpus/published.json)
+· [Explorer build pin](../assets/css-corpus/history/2.5.43.json)
 
 Extract the archive and open `ironpress-evidence/current/reports/index.html`
 for the offline report. The upstream report labels its candidate “ironpress”;
@@ -404,7 +437,7 @@ stable 2.5.34 result or a complete corpus check of the downloaded alpha package.
 
 [Download the unchanged alpha source evidence](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.6.0a9/fullbleed-css-corpus-2.6.0a9.zip)
 or read the [alpha guide and its qualification limits](component-preview-9.md).
-The current interactive explorer uses the published stable wheel above.
+Choose a published wheel in the [interactive explorer](css-explorer.md).
 
 <span id="latest-reviewed-source-inset-shadow-corrections"></span>
 
@@ -431,8 +464,8 @@ Chrome print. These differences and the failed verdict are retained in the
 No comparator reference or threshold was changed.
 
 This is **source verification**, not a complete corpus run against a downloaded
-2.5.28 package. The current explorer shows the published 2.5.43 wheel identified
-above; the historical 2.5.22 package record is retained below. Older zero-failure
+2.5.28 package. The [2.5.43 results](css-explorer.md?version=2.5.43) remain available.
+The historical 2.5.22 package record appears below. Older zero-failure
 reports do not describe the current corpus result or establish complete CSS
 conformance.
 

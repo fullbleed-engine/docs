@@ -82,8 +82,8 @@
     },
     {
       "path": "composer.lock",
-      "bytes": 223942,
-      "sha256": "ebdbaae318846524602ebe3f15f029958afc68583a99b6aa2e8b0e8ddc12182f"
+      "bytes": 223941,
+      "sha256": "9c12a6c7435b21bc93d5c23254814071b113ff698bc2129389a7a26b44e1b340"
     },
     {
       "path": "config/app.php",
@@ -221,6 +221,6 @@
       "sha256": "240a3e0d37d2e86b614063f5347eb02d4f99ca6c254de6b82871ff8d95532a7d"
     }
   ],
-  "zip_bytes": 81559,
-  "zip_sha256": "90d5191117d633902486d819f21fc0fabbfca84e4deb43b541fb013c4920eaba"
+  "zip_bytes": 81565,
+  "zip_sha256": "4c6773d66d65a0b90119b82d4f3eb488ea7d5ea19c9d036fbb82ac0ae243536b"
 }

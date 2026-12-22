@@ -40,6 +40,24 @@ def prepare(site, config_path, archive_path=None):
     assert output.resolve().is_relative_to(site)
     output.mkdir(parents=True, exist_ok=True)
     written = {}
+    # Only share PNGs that match the same page and side from an earlier
+    # verified build. Every version still owns its PDFs and original report.
+    shared = {}
+    previous = config.get('shareImagesFrom')
+    if previous is not None:
+        assert re.fullmatch(r'\d+\.\d+\.\d+', previous) and previous != config['version']
+        older = output.parent / previous
+        assert older.resolve().is_relative_to(output.parent.resolve())
+        assert (older / 'site-manifest.json').is_file(), f'Build {previous} before {config["version"]}'
+
+    def image_path(name):
+        data = verified(name)
+        if previous is not None:
+            earlier = older / name
+            if earlier.is_file() and earlier.read_bytes() == data:
+                shared[name] = {'bytes': len(data), 'sha256': sha256(data).hexdigest()}
+                return f'../{previous}/{name}'
+        return put(name, data)
 
     def put(name, data):
         parts = PurePosixPath(name)
@@ -99,7 +117,7 @@ def prepare(site, config_path, archive_path=None):
                         for label, directory, raster in [('candidate', 'out', 'candidate'), ('reference', 'refs', 'oracle')]:
                             if index < len(fixture['raster'][raster]):
                                 image_name = f'{directory}/{key}{suffix}.png'
-                                page[label] = put(image_name, verified(image_name))
+                                page[label] = image_path(image_name)
                             else:
                                 page[label] = None
                         pages.append(page)
@@ -130,6 +148,8 @@ def prepare(site, config_path, archive_path=None):
     summary = {'schema': 'fullbleed.css-explorer-build.v1', 'archiveSha256': config['archiveSha256'],
         'counts': expected, 'fixtures': len(fixtures), 'files': written,
         'scope': 'Presentation copy of verified published-wheel evidence. Original fixture verdicts, reference metadata, images and PDF bytes are preserved.'}
+    if previous is not None:
+        summary['sharedImages'] = {'version': previous, 'files': shared}
     (output / 'site-manifest.json').write_text(json.dumps(summary, indent=2) + '\n', encoding='utf-8', newline='\n')
     print(json.dumps({'fixtures': len(fixtures), 'counts': expected, 'files': len(written),
         'bytes': sum(item['bytes'] for item in written.values()), 'gatePassed': provenance['gate_passed']}))
@@ -149,6 +169,8 @@ if __name__ == '__main__':
     for config_path in [*historical, args.config]:
         config = json.loads(config_path.read_text(encoding='utf-8'))
         assert config['version'] not in versions, f'Duplicate published evidence version: {config["version"]}'
+        if 'shareImagesFrom' in config:
+            assert config['shareImagesFrom'] in versions, 'Image sharing requires an earlier pinned release'
         versions.add(config['version'])
     for config_path in historical:
         prepare(args.site, config_path)

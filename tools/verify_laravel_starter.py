@@ -382,6 +382,9 @@ def main():
         check('application logs exclude service keys and invoice customer', primary not in logs and secondary not in logs and sample['customer'] not in logs)
         if not args.refresh_assets:
             check('matches published sample PDF', (ASSETS / 'invoice.pdf').read_bytes() == sample_pdf)
+            retained = json.loads((ASSETS / 'verification.json').read_text(encoding='utf-8'))
+            check('published verification covers this ZIP',
+                  retained['ok'] and retained['archive_sha256'] == report['archive_sha256'])
         report['ok'] = True
         report['check_count'] = len(checks)
         if args.refresh_assets:

@@ -10,7 +10,7 @@ Generate a sample invoice on Windows, macOS or Linux with
 [uv](https://docs.astral.sh/uv/). Run this in an empty folder.
 
 ```sh
-uvx --default-index https://docs.fullbleed.dev/simple fullbleed@2.5.57 demo
+uvx --default-index https://docs.fullbleed.dev/simple fullbleed@2.5.58 demo
 ```
 
 Open `fullbleed-demo/output/invoice.pdf`.
@@ -26,15 +26,15 @@ Choose **HTML/CSS** to bring a template, or **Python components** to compose
 a document with functions. Both examples below use the stable API, embed
 the bundled Inter font, and write the same one-page invoice.
 
-Install from the [Fullbleed wheel index](installation.md#python-257) in
+Install from the [Fullbleed wheel index](installation.md#python-stable) in
 your [virtual environment](installation.md#use-a-virtual-environment).
 
 ```bash
-python -m pip install -i https://docs.fullbleed.dev/simple fullbleed==2.5.57
+python -m pip install -i https://docs.fullbleed.dev/simple fullbleed==2.5.58
 ```
 
 Choose one tab and save its complete example as `hello.py`. These examples are
-checked with Fullbleed **2.5.52**.
+checked with Fullbleed **2.5.58**.
 
 === "HTML/CSS"
 

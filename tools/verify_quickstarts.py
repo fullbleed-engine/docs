@@ -14,7 +14,7 @@ from textwrap import dedent
 import fullbleed
 
 ROOT = Path(__file__).resolve().parents[1]
-QUICKSTART_RELEASE = "2.5.52"
+QUICKSTART_RELEASE = "2.5.58"
 FIXTURES = [
     ("index.md", "invoice.pdf", [("Invoice INV-1042", "USD 1,200.00")], True),
     ("getting-started/quickstart.md", "invoice.pdf", [("Invoice INV-1042", "USD 1,200.00")], True),
@@ -89,7 +89,13 @@ def main():
         ) else 1
         assert len(blocks) == expected_blocks, (page, len(blocks))
         if page == "getting-started/quickstart.md":
-            assert f"Fullbleed **{QUICKSTART_RELEASE}**" in source
+            assert f"Fullbleed **{installed}**" in source
+            index = "https://docs.fullbleed.dev/simple"
+            for command in (
+                f"python -m pip install -i {index} fullbleed=={installed}",
+                f"uvx --default-index {index} fullbleed@{installed} demo",
+            ):
+                assert command in source.splitlines(), (page, command)
             paired = []
             tabs = re.findall(
                 r'^=== "(HTML/CSS|Python components)"\n\s*\n    ```python\n(.*?)    ```',
