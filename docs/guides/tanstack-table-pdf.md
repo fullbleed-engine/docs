@@ -13,7 +13,8 @@ without the price column.
 [Download the React project](https://fullbleed-engine.github.io/fullbleed-node/table/table-project.zip){ .md-button download="table-project.zip" }
 
 The demo uses fictional orders. The table, preview and download run in your
-browser. For a file you already have, [open a CSV](https://fullbleed-engine.github.io/fullbleed-node/csv/).
+browser. For a file you already have, [open a CSV](https://fullbleed-engine.github.io/fullbleed-node/csv/)
+or [print selected columns with `prepareCsv`](csv-to-pdf.md#print-the-same-list-from-javascript).
 For an array of records on your server, [start with Node.js](#print-an-array-in-nodejs).
 
 Using Material UI? [Print a filtered MUI X Data Grid](mui-data-grid-pdf.md)
