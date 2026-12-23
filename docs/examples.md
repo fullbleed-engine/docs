@@ -9,9 +9,7 @@ hide:
 
 # PDFs to build on. { .example-title }
 
-Preview real PDFs and download editable sources. All examples use fictional data.
-
-[Edit a résumé](guides/json-resume-pdf.md) from a form or JSON file and choose a PDF layout for A4 or Letter.
+Preview PDFs, download editable projects or [make a résumé](guides/json-resume-pdf.md). The sample data is fictional.
 
 <div class="example-filters" role="group" aria-label="Filter examples by document type" hidden>
 <button type="button" data-example-filter="all" aria-pressed="true" aria-controls="example-catalog">All examples</button>
