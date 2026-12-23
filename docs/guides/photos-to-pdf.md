@@ -123,7 +123,7 @@ on every request, include that step in your end-to-end measurement.
 
 ## Rust image settings
 
-In a Rust binary project, run `cargo add fullbleed@=2.5.53`. Save this as
+In a Rust binary project, run `cargo add fullbleed@=2.5.61`. Save this as
 `src/main.rs` and run `cargo run --release` from the directory containing
 `photo-print.jpg`. The default settings keep JPEG validation enabled.
 
@@ -144,13 +144,66 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Both options below are off by default. Add either call before `.build()?`
 and measure the result with your own files.
 
-- `.reuse_png_streams(true)` can copy compressed image data for opaque,
-  non-interlaced 8-bit RGB PNGs. Transparent PNGs keep the normal path.
+- `.reuse_png_streams(true)` can preserve the compressed data in
+  [grayscale and palette PNGs](#png-streams) and opaque 8-bit RGB PNGs.
   The resulting PDF bytes and file size can change.
 - `.trusted_jpeg_passthrough(true)` skips JPEG entropy validation. Use it
   only if **every JPEG** has already been validated upstream. Leave it off
   for uploads and other untrusted files. The default already preserves
   the original JPEG stream.
+
+## Keep PNG logos and scans compressed in Rust { #png-streams }
+
+A palette PNG stores a small color table and a grid of numbers that point into
+it. A transparent logo can also assign opacity to each color. Fullbleed 2.5.61
+can keep that grid compressed in the PDF and write a separate mask for the
+opacity. A grayscale scan can keep its single channel too.
+
+[Download the Rust comparison](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.61/fullbleed-2.5.61-png-comparison.zip){ .md-button .md-button--primary }
+
+Extract the ZIP and run `cargo run --release` in the folder with `Cargo.toml`.
+The first run compiles the project. To compare your own PNGs, run the
+following command with your filenames.
+
+```sh
+cargo run --release -- --png logo.png scan.png
+```
+
+Open the two PDFs for each file in `output/`. The `.0.pdf` file uses the
+default settings and `.1.pdf` enables reuse.
+
+To use the setting in your own project, run `cargo add fullbleed@2.5.61` and
+build the renderer with this option.
+
+```rust
+let engine = fullbleed::FullBleed::builder()
+    .reuse_png_streams(true)
+    .build()?;
+```
+
+The renderer checks the PNG chunks and scanlines before embedding the data.
+This works for uncropped, non-interlaced 1-, 2-, 4- and 8-bit palette and
+grayscale images, plus 8-bit RGB. Images with their own alpha channel, RGB or
+grayscale color keys, 16-bit samples, interlacing or source crops still use
+the normal pixel decoder.
+
+### What changed in the sample PDFs
+
+The [2.5 branch test](https://github.com/fullbleed-engine/fullbleed-official/pull/262)
+renders one generated 1024 × 768 image per page. These are median times for
+15 runs per setting on Ubuntu in WSL, after one warm-up per setting.
+
+| Sample | Default | Reuse |
+| --- | ---: | ---: |
+| Grayscale, 8-bit | 67.1 ms | 14.7 ms |
+| Palette, 256 colors | 61.1 ms | 13.4 ms |
+| Palette, 29 colors with transparency | 76.0 ms | 35.1 ms |
+
+For the transparent sample, the PDF shrank from 77,480 to 40,153 bytes.
+These images use repeating patterns. The benefit depends on image content
+and compression settings, and reuse can produce a larger file. The ZIP
+contains the original fixtures, Windows and Linux timings and an optional
+check that renders both versions in Fullbleed, MuPDF and PDFium.
 
 ## Reproduce the photo comparison
 

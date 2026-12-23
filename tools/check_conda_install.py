@@ -15,10 +15,10 @@ from textwrap import dedent
 
 from pypdf import PdfReader
 
-from prepare_conda_channel import HOST, MANIFEST, TOOLS
+from prepare_conda_channel import HOST, MANIFEST, PACKAGE_BASE, TOOLS
 
 
-def verify(manager, channel, python, prefix, out, upgrade):
+def verify(manager, channel, python, prefix, out, upgrade, local=None):
     pin = json.loads(MANIFEST.read_bytes())
     version = pin["version"]
     if prefix.exists() or out.exists():
@@ -48,12 +48,17 @@ def verify(manager, channel, python, prefix, out, upgrade):
         return execute("run", *target, *args)
 
     def install(operation, minor):
-        flags = ["--no-pyc"] if micromamba else []
+        flags = ["--no-pyc"] if micromamba else ["--solver", "libmamba"]
         execute(operation, "-y", *flags, *target, *channels, "python=" + minor, "fullbleed=" + version)
         record, = (prefix / "conda-meta").glob("fullbleed-*.json")
         pkg = json.loads(record.read_bytes())
         assert pkg["version"] == version and pkg["sha256"] == pin["sha256"][pkg["subdir"]], pkg["name"]
-        assert pkg["url"].startswith(channel + "/" + pkg["subdir"] + "/"), pkg["url"]
+        expected = f"{PACKAGE_BASE}/{pkg['fn']}"
+        if local is not None:
+            index = json.loads((local / pkg["subdir"] / "repodata.json").read_bytes())
+            if index["repodata_version"] == 1:
+                expected = f"{channel}/{pkg['subdir']}/{pkg['fn']}"
+        assert pkg["url"] == expected, pkg["url"]
         assert run("fullbleed", "--version") == "fullbleed-cli " + version
         run("fullbleed", "doctor", "--strict")
         # Micromamba 2.10 also interprets the nested --json flag and appends
@@ -115,7 +120,7 @@ def verify(manager, channel, python, prefix, out, upgrade):
     if upgrade:
         report["installs"].append(install("install", upgrade))
         assert quickstart(upgrade) == report["invoice"]
-    remove_channels = [] if micromamba else channels
+    remove_channels = [] if micromamba else ["--solver", "libmamba", *channels]
     execute("remove", "-y", *target, *remove_channels, "fullbleed")
     (out / "removed.py").write_text(
         "from importlib.util import find_spec\n"
@@ -140,4 +145,4 @@ if __name__ == "__main__":
     args = parser.parse_args()
     channel = args.channel.resolve().as_uri() if args.channel else HOST
     with TemporaryDirectory() as temp:
-        verify(args.manager, channel, args.python, Path(temp) / "fullbleed-test", args.out.resolve(), args.upgrade)
+        verify(args.manager, channel, args.python, Path(temp) / "fullbleed-test", args.out.resolve(), args.upgrade, args.channel)
