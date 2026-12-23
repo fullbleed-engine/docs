@@ -1,35 +1,44 @@
 ---
-title: Design WooCommerce PDFs with Fullbleed
-description: Try Fullbleed's free WooCommerce PDF editor in a sample store. Customize order summaries and packing slips visually or with HTML/CSS, then explore automatic document workflows.
+title: Free WooCommerce packing slip and order summary designer
+description: Design a packing slip or order summary in your browser, download the PDF, then import the editable template into WooCommerce. Try it with sample orders before installing.
 ---
 # Design your store's order documents
 
-Fullbleed Commerce brings the print engine into WooCommerce. Start with a designed
-order summary or packing slip, customize it visually or with HTML/CSS, and preview
-the actual PDF before saving. The free plugin runs in the store administrator's
-browser; it needs no Fullbleed account, quota, watermark or server renderer.
-
-**Staging preview:** the plugin downloads are available for evaluation. Paid
-sales, update subscriptions and marketplace listings are not live.
-
-[Try a sample store](https://playground.wordpress.net/?storage=temp&blueprint-url=https://raw.githubusercontent.com/fullbleed-engine/fullbleed-commerce/main/playground/blueprint.json){ .md-button .md-button--primary }
+[Open the PDF designer](https://fullbleed-engine.github.io/fullbleed-commerce/){ .md-button .md-button--primary }
 [Download the free preview](https://github.com/fullbleed-engine/fullbleed-commerce/releases/download/v0.1.8/fullbleed-commerce-0.1.8.zip){ .md-button }
+
+Try a packing slip or order summary with a fictional order. The designer runs
+in your browser without WordPress, a store connection or a Fullbleed account.
+The plugin ZIP is a staging preview. Paid sales and marketplace listings are
+still pending.
 
 ## Make your first document
 
-The browser demo opens a temporary WordPress Playground with WooCommerce and two
-fictional, unpaid orders. It does not connect a store or ask for payment. Initial
-setup downloads WordPress and WooCommerce and may take a minute or two.
-If the hosted demo cannot load, [install the free ZIP on your staging store](#use-your-own-staging-store).
+1. Choose **Packing slip** and the **Line** print style. Select the 36-item
+   sample to check how the table continues across pages.
+2. Set A4 or US Letter, pick an accent color and add a closing note. Leave the
+   note blank to use the store's footer. For more control, choose **Edit HTML & CSS**.
+3. Choose **Download PDF** for the finished sample or **Export template** to
+   keep an editable JSON file. The template keeps order fields such as
+   `{{shipping.name}}` and the repeated item row. Your custom text goes into
+   the file, so keep customer details out of it.
 
-1. Select **Generate PDF**, then **Download PDF**. The first sample order is
-   already selected.
-2. Select **Customize selected document**. Double-click a heading or adjust the
-   typography in the visual editor. Switch to **HTML / CSS** to paste print styles.
-3. Select **Preview PDF**, then **Save template**. Generate the order again to
-   see your changes in the saved design.
-4. Try **Long order** for a 32-item example, or select **Packing slip** to produce
-   a shipment document without prices.
+## Bring the design into WooCommerce
+
+[Open a temporary WooCommerce store](https://playground.wordpress.net/?storage=temp&blueprint-url=https://raw.githubusercontent.com/fullbleed-engine/fullbleed-commerce/main/playground/blueprint.json){ .md-button }
+
+WordPress Playground downloads WordPress and WooCommerce and opens a temporary
+store with two fictional orders. Setup can take a minute or two. You can also
+[install the ZIP on a staging store](#use-your-own-staging-store).
+
+1. Choose the same document type you exported. The first order is already
+   selected in the sample store.
+2. Select **Customize selected document**, then **Import template** and open
+   your JSON file. Export a backup first if you have a design you want to keep.
+3. Double-click a heading in the visual editor or switch to **HTML / CSS**.
+   Choose **Preview PDF**, then **Save template**.
+4. Choose **Generate PDF**, then **Download PDF**. Switch to **Long order** to
+   try the same design with the store's 32-item sample.
 
 [![Cedar and Form sample order summary, with serif typography, a cream page and rust-colored rules.](../assets/commerce/sample-order.png)](../assets/commerce/sample-order.pdf)
 

@@ -28,9 +28,9 @@ Python, Go, Rust, Node.js, C#, PHP and browser JavaScript. One print engine.
 
 [Make a thermal receipt](receipt-generator.md) with a 384- or 576-dot preview and download the Python project.
 
-Building a store? [Try the WooCommerce editor in a sample store](guides/woocommerce.md),
-then [evaluate an automated order workflow](guides/woocommerce.md#evaluate-an-automated-workflow)
-for email attachments or customer downloads.
+[Design a packing slip or order summary](https://fullbleed-engine.github.io/fullbleed-commerce/) in your browser.
+[Import the template into WooCommerce](guides/woocommerce.md#bring-the-design-into-woocommerce)
+or [explore automated delivery](guides/woocommerce.md#evaluate-an-automated-workflow).
 
 <span id="a-small-first-step"></span>
 
