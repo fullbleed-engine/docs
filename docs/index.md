@@ -325,7 +325,7 @@ With Pandoc you can [print Word and Markdown files with the same CSS](guides/pan
 
     Paste spreadsheet cells and choose which columns to print. Download the PDF and a project that can run next month’s report.
 
-    [Open the editor →](https://fullbleed-engine.github.io/fullbleed-node/csv/) · [CLI and JavaScript](guides/csv-to-pdf.md) · [Python](guides/pandas-to-pdf.md#print-a-csv-or-pasted-spreadsheet)
+    [Open the editor →](https://fullbleed-engine.github.io/fullbleed-node/csv/) · [Mailing labels](guides/mailing-labels.md) · [CLI and JavaScript](guides/csv-to-pdf.md) · [Python](guides/pandas-to-pdf.md#print-a-csv-or-pasted-spreadsheet)
 
 - **Photos to PDF**
 

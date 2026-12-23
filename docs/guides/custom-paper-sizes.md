@@ -13,6 +13,8 @@ This fictional shelf-card project renders **100 × 150 mm** and **4 × 6 inch**
 PDFs from the same HTML. Those sizes are close, but different: 4 × 6 inches
 is 101.6 × 152.4 mm. The project is pinned to **Fullbleed 2.5.46**.
 
+For sheets with several addresses, [make 30 labels on Letter or 21 on A4](mailing-labels.md).
+
 [Download the project](../assets/print-sizes/project.zip){ .md-button .md-button--primary }
 [Open the metric PDF](../assets/print-sizes/metric-card.pdf){ .md-button }
 [Open the inch PDF](../assets/print-sizes/inch-card.pdf){ .md-button }
