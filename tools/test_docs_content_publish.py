@@ -15,6 +15,12 @@ class ContentPublicationTests(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertFalse(allowed_change(path, "a"*40, "old", "new"))
 
+    def test_paper_guide_link_edits_require_new_evidence(self):
+        old = "# Paper sizes\n"
+        updated = old + "[Mailing labels](mailing-labels.md)\n"
+        self.assertFalse(allowed_change("docs/guides/custom-paper-sizes.md", "a"*40, old, updated))
+        self.assertTrue(allowed_change("docs/guides/photos-to-pdf.md", "a"*40, old, updated))
+
     def test_only_introductory_version_literal_may_change(self):
         before='import fullbleed\nQUICKSTART_RELEASE = "2.5.51"\nmain()\n'
         after=before.replace('2.5.51','2.5.52')

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from base64 import urlsafe_b64encode
 from hashlib import sha256
+import bz2
 import io
 import json
 from pathlib import Path
@@ -80,29 +81,56 @@ class CondaChannelTests(unittest.TestCase):
 
             with patch.object(channel, "TARGETS", targets), patch.object(channel, "load_release", release):
                 pins = []
-                for version in ("2.5.59", "2.5.60"):
+                versions = ("2.5.59", "2.5.60", "2.5.61")
+                for version in versions:
                     (root / f"fullbleed-{version}-cp310-abi3-win_amd64.whl").write_bytes(wheel(version=version))
                     manifest = {"version": version, "timestamp": 1797952673, "build_number": 0}
                     pin.write_bytes(channel.encoded(manifest))
                     report = channel.build(root / version, pin, root, candidate=True)
                     manifest["sha256"] = {"win-64": report["win-64"]["sha256"]}
                     pins.append(manifest)
-                previous, latest = pins
-                latest["previous"] = [previous]
+                *previous, latest = pins
+                latest["previous"] = previous
                 pin.write_bytes(channel.encoded(latest))
                 site = root / "site"
                 self.assertEqual(channel.build(site, pin, root), report)
-                self.assertIn("fullbleed=2.5.60", (site / "environment.yml").read_text())
+                self.assertIn("fullbleed=2.5.61", (site / "environment.yml").read_text())
                 entries = json.loads((site / "win-64/repodata.json").read_bytes())["packages"]
-                self.assertEqual({row["version"] for row in entries.values()}, {"2.5.59", "2.5.60"})
+                self.assertEqual({row["version"] for row in entries.values()}, set(versions))
                 for name, row in entries.items():
                     blob = (site / "win-64" / name).read_bytes()
                     self.assertEqual(blob, (root / row["version"] / "win-64" / name).read_bytes())
                     self.assertIn(f"{channel.digest(blob)}  win-64/{name}", (site / "SHA256SUMS").read_text())
-                previous["sha256"]["win-64"] = "0" * 64
+                hosted = root / "hosted"
+                public = channel.build(hosted, pin, root, hosted=True)
+                self.assertEqual((hosted / "SHA256SUMS").read_bytes(), (site / "SHA256SUMS").read_bytes())
+                platform = hosted / "win-64"
+                index = (platform / "repodata.json").read_bytes()
+                for name in ("repodata.json", "current_repodata.json"):
+                    self.assertEqual((platform / name).read_bytes(), index)
+                    self.assertEqual(bz2.decompress((platform / (name + ".bz2")).read_bytes()), index)
+                metadata = json.loads(index)
+                self.assertEqual(metadata["repodata_version"], 2)
+                self.assertEqual(metadata["info"], {"subdir": "win-64", "base_url": channel.PACKAGE_BASE})
+                self.assertEqual(metadata["packages"], entries)
+                for name, row in entries.items():
+                    if row["version"] == "2.5.61":
+                        self.assertFalse((platform / name).exists())
+                        self.assertEqual(public["win-64"]["url"], f"{channel.PACKAGE_BASE}/{name}")
+                    else:
+                        self.assertEqual((platform / name).read_bytes(), (site / "win-64" / name).read_bytes())
+                with patch.object(channel, "wheel_bytes", return_value=wheel(version="2.5.61")), \
+                        patch.object(channel, "download", return_value=b"changed"):
+                    with self.assertRaisesRegex(ValueError, "Published Conda package differs"):
+                        channel.build(root / "mismatch", pin, hosted=True)
+                with self.assertRaisesRegex(ValueError, "candidate"):
+                    channel.build(root / "unchecked", pin, root, hosted=True, candidate=True)
+                previous[0]["sha256"]["win-64"] = "0" * 64
                 pin.write_bytes(channel.encoded(latest))
                 with self.assertRaisesRegex(ValueError, "digest changed"):
                     channel.build(root / "bad", pin, root, candidate=True)
+                with self.assertRaisesRegex(ValueError, "digest changed"):
+                    channel.build(root / "bad-hosted", pin, root, hosted=True)
 
     def test_platform_index_payload_linking_and_output_digest(self):
         with TemporaryDirectory() as directory:

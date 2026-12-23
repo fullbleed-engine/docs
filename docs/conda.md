@@ -6,13 +6,13 @@ description: Create a Python environment for HTML to PDF, render an editable inv
 # Install Fullbleed with Conda
 
 Make your first PDF in a fresh environment. The commands below install
-Python 3.12 and Fullbleed 2.5.60, check the engine and create a sample invoice
+Python 3.12 and Fullbleed 2.5.61, check the engine and create a sample invoice
 you can edit. Start in an empty folder.
 
 === "Conda"
 
     ```sh
-    conda create -n fullbleed-demo --override-channels -c https://docs.fullbleed.dev/conda -c conda-forge python=3.12 fullbleed=2.5.60
+    conda create --solver libmamba -n fullbleed-demo --override-channels -c https://docs.fullbleed.dev/conda -c conda-forge python=3.12 fullbleed=2.5.61
     conda run -n fullbleed-demo fullbleed doctor --strict
     conda run -n fullbleed-demo fullbleed demo
     ```
@@ -20,10 +20,15 @@ you can edit. Start in an empty folder.
 === "Micromamba"
 
     ```sh
-    micromamba create -n fullbleed-demo --override-channels -c https://docs.fullbleed.dev/conda -c conda-forge python=3.12 fullbleed=2.5.60
+    micromamba create -n fullbleed-demo --override-channels -c https://docs.fullbleed.dev/conda -c conda-forge python=3.12 fullbleed=2.5.61
     micromamba run -n fullbleed-demo fullbleed doctor --strict
     micromamba run -n fullbleed-demo fullbleed demo
     ```
+
+Keep `--solver libmamba` in the Conda commands that create an environment.
+It follows the download location in the Fullbleed channel index. If Conda
+reports a 404 for a `.tar.bz2` file at `docs.fullbleed.dev`, retry with that
+flag. Micromamba needs no extra flag.
 
 Open **`fullbleed-demo/output/invoice.pdf`**. Find the invoice number
 `FB-1042`. Change `invoice_number` in `fullbleed-demo/data.json` to `FB-8739`.
@@ -73,7 +78,7 @@ Use the environment's interpreter for that kernel.
 [Download environment.yml](https://docs.fullbleed.dev/conda/environment.yml){ .md-button .md-button--primary }
 [Package checksums](https://docs.fullbleed.dev/conda/SHA256SUMS){ .md-button }
 
-Save the file with your project. On a new machine use `conda env create -f environment.yml`
+Save the file with your project. On a new machine use `conda env create --solver libmamba -f environment.yml`
 in place of the first command. The file pins the Python minor version and
 Fullbleed version. Conda resolves the platform libraries when creating the environment.
 
@@ -87,13 +92,16 @@ Use standard CPython 3.10–3.15 with the GIL. For other architectures or
 Alpine Linux, check the [wheel list](https://docs.fullbleed.dev/simple/fullbleed/).
 
 The **Fullbleed channel** at `https://docs.fullbleed.dev/conda` serves
-Fullbleed itself. Conda-forge supplies Python and the platform runtime.
+Fullbleed itself. Use a recent Conda or Micromamba with support for
+[separate package downloads](https://conda.org/learn/ceps/cep-0015/).
+The package files come from [GitHub Releases](https://github.com/fullbleed-engine/docs/releases/tag/conda-packages).
+Conda-forge supplies Python and the platform runtime.
 These commands leave your configured channels unchanged. Keep a single
 installation of Fullbleed in each environment.
 
 Each package contains the native extension, fonts, CLI and Python files
-from the [original release](https://github.com/fullbleed-engine/fullbleed-official/releases/tag/v2.5.60).
-The channel also keeps 2.5.59 available for saved environment files.
-To recreate an older environment, keep `fullbleed=2.5.59` in that file.
-[Check both versions’ package hashes](https://docs.fullbleed.dev/conda/SHA256SUMS)
+from the [original release](https://github.com/fullbleed-engine/fullbleed-official/releases/tag/v2.5.61).
+To recreate an older environment, keep `fullbleed=2.5.59` or `fullbleed=2.5.60`
+in your saved `environment.yml`.
+[Check package hashes for all three releases](https://docs.fullbleed.dev/conda/SHA256SUMS)
 or [inspect the current release’s source wheels](https://docs.fullbleed.dev/conda/packages.json).

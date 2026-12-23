@@ -20,6 +20,9 @@ from python_wheels import RELEASES, TOOLS, load_release, unique_keys
 
 MANIFEST = TOOLS / "conda-release.json"
 HOST = "https://docs.fullbleed.dev/conda"
+PACKAGE_BASE = "https://github.com/fullbleed-engine/docs/releases/download/conda-packages"
+# Keep the URLs that appeared in pre-CEP-15 package manifests and lock files.
+LEGACY_VERSIONS = frozenset({"2.5.59", "2.5.60"})
 # Use an architecture-specific subdirectory even with the Python link type.
 # A solver must never select a Windows extension for another platform.
 TARGETS = {
@@ -40,20 +43,22 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def download(url, size):
+    for attempt in range(3):
+        try:
+            with urlopen(Request(url, headers={"User-Agent": "Fullbleed release builder"}), timeout=90) as r:
+                return r.read(size + 1)
+        except (URLError, TimeoutError):
+            if attempt == 2:
+                raise
+            time.sleep(2 ** attempt)
+
+
 def wheel_bytes(version, filename, metadata, local):
     if local is not None:
         data = (local / filename).read_bytes()
     else:
-        url = f"{RELEASES}/v{version}/{filename}"
-        for attempt in range(3):
-            try:
-                with urlopen(Request(url, headers={"User-Agent": "Fullbleed release builder"}), timeout=90) as r:
-                    data = r.read(metadata["size"] + 1)
-                break
-            except (URLError, TimeoutError):
-                if attempt == 2:
-                    raise
-                time.sleep(2 ** attempt)
+        data = download(f"{RELEASES}/v{version}/{filename}", metadata["size"])
     if len(data) != metadata["size"] or digest(data) != metadata["sha256"]:
         raise ValueError("Release wheel failed verification: " + filename)
     return data
@@ -171,7 +176,9 @@ def release_wheels(pin, *, candidate):
     return wheels
 
 
-def build(destination, release, local=None, *, candidate=False):
+def build(destination, release, local=None, *, candidate=False, hosted=False):
+    if hosted and candidate:
+        raise ValueError("Review candidate archives locally before publishing")
     pin = json.loads(release.read_bytes(), object_pairs_hook=unique_keys)
     version = pin["version"]
     # Preserve exact installs from existing environment.yml files. The current
@@ -192,6 +199,7 @@ def build(destination, release, local=None, *, candidate=False):
         destination.mkdir(parents=True)
     report = {}
     checksums = []
+    filenames = set()
     for subdir in ["noarch", *TARGETS]:
         root = destination / subdir
         root.mkdir()
@@ -205,15 +213,27 @@ def build(destination, release, local=None, *, candidate=False):
                 )
                 if not (candidate and current) and index["sha256"] != release_pin["sha256"][subdir]:
                     raise ValueError("Conda package digest changed: " + filename)
-                (root / filename).write_bytes(data)
+                # GitHub Releases has a single filename namespace for all platforms.
+                if filename in filenames:
+                    raise ValueError("Duplicate Conda package filename: " + filename)
+                filenames.add(filename)
+                if hosted and local is None:
+                    if download(f"{PACKAGE_BASE}/{filename}", len(data)) != data:
+                        raise ValueError("Published Conda package differs: " + filename)
+                if not hosted or release_pin["version"] in LEGACY_VERSIONS:
+                    (root / filename).write_bytes(data)
                 packages[filename] = index
                 checksums.append(f"{index['sha256']}  {subdir}/{filename}\n")
                 if current:
-                    report[subdir] = {"url": f"{HOST}/{subdir}/{filename}", "source": src,
+                    base = PACKAGE_BASE if hosted else f"{HOST}/{subdir}"
+                    report[subdir] = {"url": f"{base}/{filename}", "source": src,
                                       "sha256": index["sha256"], "size": index["size"]}
                 print(subdir, filename, index["sha256"], flush=True)
-        repodata = encoded({"info": {"subdir": subdir}, "packages": packages,
-                            "packages.conda": {}, "repodata_version": 1, "removed": []})
+        info = {"subdir": subdir}
+        if hosted and packages:
+            info["base_url"] = PACKAGE_BASE
+        repodata = encoded({"info": info, "packages": packages, "packages.conda": {},
+                            "repodata_version": 2 if "base_url" in info else 1, "removed": []})
         for name in ("repodata.json", "current_repodata.json"):
             (root / name).write_bytes(repodata)
             (root / (name + ".bz2")).write_bytes(bz2.compress(repodata))
@@ -233,4 +253,4 @@ if __name__ == "__main__":
     parser.add_argument("--candidate", action="store_true", help="Print hashes for a new release outside the site")
     args = parser.parse_args()
     directory = args.site / ("conda-candidate" if args.candidate else "conda")
-    build(directory, MANIFEST, args.wheels, candidate=args.candidate)
+    build(directory, MANIFEST, args.wheels, candidate=args.candidate, hosted=not args.candidate)

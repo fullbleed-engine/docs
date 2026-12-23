@@ -60,6 +60,10 @@ def version_only_change(path: str, before: str, after: str) -> bool:
 def allowed_change(path: str, baseline: str, before: str | None, after: str | None) -> bool:
     if path == ".github/DOCS_CONTENT_PUBLISHING.md":
         return True
+    # The paper-size evidence pins the entire Markdown file, including links.
+    # Updating its record under docs/assets needs the full publishing workflow.
+    if path == "docs/guides/custom-paper-sizes.md":
+        return False
     if path.startswith("docs/") and not path.startswith("docs/assets/") and path.endswith(".md"):
         return True
     if baseline == BOOTSTRAP_COMMIT and path in BOOTSTRAP_FILES and before is None:

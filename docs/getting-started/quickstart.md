@@ -13,7 +13,7 @@ Generate a sample invoice on Windows, macOS or Linux with
 [uv](https://docs.astral.sh/uv/). Run this in an empty folder.
 
 ```sh
-uvx --default-index https://docs.fullbleed.dev/simple fullbleed@2.5.60 demo
+uvx --default-index https://docs.fullbleed.dev/simple fullbleed@2.5.61 demo
 ```
 
 Open `fullbleed-demo/output/invoice.pdf`.
@@ -35,11 +35,11 @@ If you [created the Conda environment](../conda.md), activate
 it and skip this pip command.
 
 ```bash
-python -m pip install -i https://docs.fullbleed.dev/simple fullbleed==2.5.60
+python -m pip install -i https://docs.fullbleed.dev/simple fullbleed==2.5.61
 ```
 
 Choose one tab and save its complete example as `hello.py`. These examples are
-checked with Fullbleed **2.5.60**.
+checked with Fullbleed **2.5.61**.
 
 === "HTML/CSS"
 
