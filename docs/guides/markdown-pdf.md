@@ -15,6 +15,10 @@ browser and keeps your edits on your device.
 [Use VS Code](#convert-markdown-to-pdf-in-vs-code){ .md-button }
 [Use npx](#print-a-readme-from-the-terminal){ .md-button }
 [Use Python](#convert-a-markdown-file-with-custom-css){ .md-button }
+[Export a MkDocs site](mkdocs-pdf.md){ .md-button }
+
+For a multi-page documentation site, [build one PDF with a linked table of contents](mkdocs-pdf.md).
+Keep the whole navigation or choose a shorter reading list.
 
 Working with Word and Markdown together? [Print both with Pandoc and a shared stylesheet](pandoc-pdf.md).
 

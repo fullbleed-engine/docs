@@ -6,6 +6,9 @@ search:
 ---
 # Create your first PDF in Python
 
+[Download the 16-page Python handbook](https://github.com/fullbleed-engine/fullbleed-official/releases/download/mkdocs-fullbleed-v0.1.0/python-guide.pdf)
+for offline reading, or [build a PDF from your own MkDocs site](../guides/mkdocs-pdf.md).
+
 Generate a sample invoice on Windows, macOS or Linux with
 [uv](https://docs.astral.sh/uv/). Run this in an empty folder.
 

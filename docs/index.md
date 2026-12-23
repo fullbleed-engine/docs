@@ -313,7 +313,7 @@ With Pandoc you can [print Word and Markdown files with the same CSS](guides/pan
 
     Print a whole README or a single section. Preview the pages in your browser or VS Code.
 
-    [Open the editor →](https://fullbleed-engine.github.io/fullbleed-node/) · [Print from GitHub](guides/markdown-pdf.md#print-a-github-readme-as-a-pdf) · [Use VS Code](guides/markdown-pdf.md#convert-markdown-to-pdf-in-vs-code) · [Print with npx](guides/markdown-pdf.md#print-a-readme-from-the-terminal) · [Python guide](guides/markdown-pdf.md#convert-a-markdown-file-with-custom-css)
+    [Open the editor →](https://fullbleed-engine.github.io/fullbleed-node/) · [Print from GitHub](guides/markdown-pdf.md#print-a-github-readme-as-a-pdf) · [Use VS Code](guides/markdown-pdf.md#convert-markdown-to-pdf-in-vs-code) · [Print with npx](guides/markdown-pdf.md#print-a-readme-from-the-terminal) · [Python guide](guides/markdown-pdf.md#convert-a-markdown-file-with-custom-css) · [Export a MkDocs site](guides/mkdocs-pdf.md)
 
 - **Tailwind CSS to PDF**
 
