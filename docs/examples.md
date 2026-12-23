@@ -67,8 +67,8 @@ For Rust applications, use the [Axum PDF download starter](guides/axum-pdf.md)
 with an editable invoice template and bounded rendering work.
 For component authoring, the optional [Yew schedule example](getting-started/rust.md#use-yew-components)
 exports PDF and styled or plain HTML from typed Rust props.
-For PHP applications, use the [Laravel Blade and queue starter](guides/laravel-pdf.md)
-with automatic rendering, private downloads, retries and expiry cleanup.
+[Edit a bicycle repair ticket in PHP](guides/php-pdf.md) or queue a batch with Spatie Laravel PDF.
+The [Laravel invoice starter](guides/laravel-pdf.md) includes private downloads, retries and expiry cleanup.
 For a tagged document, use the [editable C# library notice](guides/csharp-tagged-pdf.md)
 with PDF/UA profiles, embedded fonts and retained validation reports.
 

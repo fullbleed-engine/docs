@@ -5,6 +5,10 @@ description: Queue styled PDF invoices from Laravel Blade templates. Download a 
 
 # Generate PDFs in Laravel with Blade and queues
 
+Already using Spatie Laravel PDF? [Add the Fullbleed driver](php-pdf.md#queue-a-blade-view)
+to queue a Blade view in your existing app. The standalone starter below includes
+its own invoice API, storage and worker.
+
 Turn an order or billing event into a finished PDF. Laravel accepts the invoice,
 stores a queued job, and returns a document ID. A worker renders the Blade template
 with Fullbleed; your application downloads the PDF when it is ready.

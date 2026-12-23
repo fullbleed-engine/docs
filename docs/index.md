@@ -1,6 +1,6 @@
 ---
-title: PDF generation for Python, Go, Rust, JavaScript and C#
-description: Generate PDFs from HTML and CSS in Python, Go, Rust, JavaScript and C#. Try editable invoices and reports with bundled fonts and local rendering.
+title: PDF generation for Python, Go, Rust, JavaScript, PHP and C#
+description: Generate PDFs from HTML and CSS in Python, Go, Rust, JavaScript, PHP and C#. Try editable invoices and reports with bundled fonts and local rendering.
 hide:
   - toc
 ---
@@ -16,7 +16,7 @@ hide:
 [Choose your language](#choose-your-language){ .md-button .md-button--primary }
 [Try the PDF playground](playground.md){ .md-button }
 
-Python, Go, Rust, Node.js, C# and browser JavaScript. One print engine.
+Python, Go, Rust, Node.js, C#, PHP and browser JavaScript. One print engine.
 </div>
 <figure markdown>
 [![Northstar Studio invoice with editorial typography, vermilion rules, and a forest-green total panel.](assets/showcase/invoice-1.png)](assets/showcase/invoice.pdf)
@@ -280,6 +280,26 @@ With Pandoc you can [print Word and Markdown files with the same CSS](guides/pan
 
     [C# and .NET quickstart →](getting-started/dotnet.md) · [Components and styles](guides/csharp-components.md) · [LINQ and variable data](https://github.com/fullbleed-engine/fullbleed-dotnet/tree/v0.2.11/samples/FullBleed.DotNet.LinqVdp)
 
+=== "PHP"
+
+    **Print a bicycle repair ticket with PHP 8.2+ and Composer 2.**
+
+    Run these commands in a Composer project. In an empty directory, run
+    `composer init --name=example/tickets --no-interaction` first.
+
+    ```sh
+    composer config repositories.fullbleed vcs https://github.com/fullbleed-engine/fullbleed-php
+    composer require "fullbleed-engine/fullbleed:0.1.0"
+    php vendor/bin/fullbleed-install
+    php vendor/fullbleed-engine/fullbleed/examples/render.php
+    ```
+
+    Open `service-ticket.pdf`. To edit the deposit or the print CSS, download the
+    [editable project](https://github.com/fullbleed-engine/fullbleed-php/releases/download/v0.1.0/service-ticket.zip).
+    Use trusted templates and local assets.
+
+    [PHP and Laravel guide →](guides/php-pdf.md) · [View the ticket](https://github.com/fullbleed-engine/fullbleed-php/releases/download/v0.1.0/service-ticket.pdf) · [Queue a Blade view](guides/php-pdf.md#queue-a-blade-view)
+
 <span id="compose-pdfs-with-python-components"></span>
 
 !!! tip "Prefer to author with components?"
@@ -355,8 +375,9 @@ Explore [community projects](guides/community-projects.md) for Python task
 receipts, dataset documentation, workflow actions, and Ruby bindings. Each
 listing links to the project's rendering code and dependency declaration.
 
-Using PHP? The [Laravel Blade and queue starter](guides/laravel-pdf.md) connects
-business events to styled PDFs, with retries, private downloads and expiry cleanup.
+[Render HTML with PHP or queue a Blade view](guides/php-pdf.md) in an existing application.
+For a complete invoice service with retries, private downloads and expiry cleanup,
+try the [Laravel starter](guides/laravel-pdf.md).
 
 For command-line document workflows, the Python wheel includes the engine, CLI, and fonts with no required third-party Python runtime packages. Use it to render, preview, inspect, and verify your output.
 
