@@ -6,13 +6,13 @@ description: Create a Python environment for HTML to PDF, render an editable inv
 # Install Fullbleed with Conda
 
 Make your first PDF in a fresh environment. The commands below install
-Python 3.12 and Fullbleed 2.5.59, check the engine and create a sample invoice
+Python 3.12 and Fullbleed 2.5.60, check the engine and create a sample invoice
 you can edit. Start in an empty folder.
 
 === "Conda"
 
     ```sh
-    conda create -n fullbleed-demo --override-channels -c https://docs.fullbleed.dev/conda -c conda-forge python=3.12 fullbleed=2.5.59
+    conda create -n fullbleed-demo --override-channels -c https://docs.fullbleed.dev/conda -c conda-forge python=3.12 fullbleed=2.5.60
     conda run -n fullbleed-demo fullbleed doctor --strict
     conda run -n fullbleed-demo fullbleed demo
     ```
@@ -20,7 +20,7 @@ you can edit. Start in an empty folder.
 === "Micromamba"
 
     ```sh
-    micromamba create -n fullbleed-demo --override-channels -c https://docs.fullbleed.dev/conda -c conda-forge python=3.12 fullbleed=2.5.59
+    micromamba create -n fullbleed-demo --override-channels -c https://docs.fullbleed.dev/conda -c conda-forge python=3.12 fullbleed=2.5.60
     micromamba run -n fullbleed-demo fullbleed doctor --strict
     micromamba run -n fullbleed-demo fullbleed demo
     ```
@@ -92,7 +92,8 @@ These commands leave your configured channels unchanged. Keep a single
 installation of Fullbleed in each environment.
 
 Each package contains the native extension, fonts, CLI and Python files
-from the [original release](https://github.com/fullbleed-engine/fullbleed-official/releases/tag/v2.5.59).
-The channel carries one reviewed release at a time. Save the corresponding
-package and checksum if you need to retain it after the next update.
-[Inspect the source wheel and package digests](https://docs.fullbleed.dev/conda/packages.json).
+from the [original release](https://github.com/fullbleed-engine/fullbleed-official/releases/tag/v2.5.60).
+The channel also keeps 2.5.59 available for saved environment files.
+To recreate an older environment, keep `fullbleed=2.5.59` in that file.
+[Check both versions’ package hashes](https://docs.fullbleed.dev/conda/SHA256SUMS)
+or [inspect the current release’s source wheels](https://docs.fullbleed.dev/conda/packages.json).

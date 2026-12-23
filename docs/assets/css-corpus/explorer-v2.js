@@ -28,8 +28,8 @@
     return element;
   };
   const assetUrl = (path) => {
-    // A matching raster can live beside an earlier published index.
-    const pdf = /^pdfs\/[a-z0-9_-]+\/[a-z0-9_-]+\.pdf$/;
+    // A matching PDF or raster can live beside an earlier published index.
+    const pdf = /^(?:\.\.\/\d+\.\d+\.\d+\/)?pdfs\/[a-z0-9_-]+\/[a-z0-9_-]+\.pdf$/;
     const image = /^(?:\.\.\/\d+\.\d+\.\d+\/)?(?:refs|out)\/[a-z0-9_-]+\/[a-z0-9_-]+(?:\.p\d+)?\.png$/;
     if (!pdf.test(path) && !image.test(path)) throw new Error('Invalid evidence path');
     return new URL(path, indexUrl).href;
@@ -179,7 +179,9 @@
       find('category').append(option);
     }
     find('provenance').append(link('Complete evidence ZIP', data.archiveUrl),
-      link('Raw comparison JSON', new URL('report.json', indexUrl).href),
+      data.reportZip
+        ? link('Raw comparison JSON (ZIP)', new URL('report.zip', indexUrl).href, true)
+        : link('Raw comparison JSON', new URL('report.json', indexUrl).href),
       link('Run and wheel record', new URL('fullbleed-run.json', indexUrl).href));
     const changeFilter = () => { pageNumber = 0; selected = null; saveUrl(); showDetail(null); renderResults(); };
     find('search').addEventListener('input', changeFilter);

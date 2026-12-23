@@ -1,24 +1,24 @@
 ---
 title: CSS support for HTML-to-PDF
-description: Check CSS support for PDF documents against 1,662 examples. Inspect the Fullbleed 2.5.59 PDFs, reference images and remaining differences.
+description: Check CSS support for PDF documents against 1,662 examples. Inspect the Fullbleed 2.5.60 PDFs, reference images and remaining differences.
 ---
 # CSS support for PDF documents
 
 Fullbleed lays out static HTML/CSS as paged documents. Use the tested examples
 below to evaluate the styling and page layout your invoices and reports need.
 
-The [2.5.59 Linux wheel](guides/css-corpus.md#verify-2559) matched 2.5.58 on
+The [2.5.60 Linux wheel](guides/css-corpus.md#verify-2560) matched 2.5.59 on
 all 1,662 PDF hashes, scores and verdicts. The comparison still fails on two
 border images and a blurred inset shadow.
 
-| Verdict | [2.5.58](https://github.com/fullbleed-engine/fullbleed-official/actions/runs/50972687808) | [2.5.59](https://github.com/fullbleed-engine/fullbleed-official/actions/runs/51093639915) |
+| Verdict | [2.5.59](https://github.com/fullbleed-engine/fullbleed-official/actions/runs/51093639915) | [2.5.60](https://github.com/fullbleed-engine/fullbleed-official/actions/runs/51248175363) |
 | --- | ---: | ---: |
 | Passed | 1,643 | 1,643 |
 | Failed | 3 | 3 |
 | Disputed | 16 | 16 |
 
 [Explore CSS examples and PDFs](guides/css-explorer.md){ .md-button .md-button--primary }
-[Review 19 open cases offline](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.59/fullbleed-2.5.59-css-review.zip){ .md-button }
+[Review 19 open cases offline](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.60/fullbleed-2.5.60-css-review.zip){ .md-button }
 
 In the explorer, search for a property and select a fixture to see its HTML,
 reference image and Fullbleed PDF. For the offline comparison, extract the

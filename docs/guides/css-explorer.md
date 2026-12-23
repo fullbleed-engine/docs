@@ -1,6 +1,6 @@
 ---
 title: Browse Fullbleed's CSS comparison results
-description: Search all 1,662 CSS fixtures tested with the published Fullbleed 2.5.59 wheel. Inspect original verdicts, reference images and generated PDFs, including failures and disputed references.
+description: Search all 1,662 CSS fixtures tested with the published Fullbleed 2.5.60 wheel. Inspect original verdicts, reference images and generated PDFs, including failures and disputed references.
 hide:
   - toc
 ---
@@ -10,24 +10,30 @@ hide:
 **1,643 passed, three failed and 16 have disputed references.** The gate
 still fails. Open a failure to compare its reference image, rendered page and PDF.
 
-- [Repeated border tiles](css-explorer.md?version=2.5.59&case=backgrounds-borders%2Fborder-image-fill-axis-repeat)
-- [Rounded border tiles](css-explorer.md?version=2.5.59&case=backgrounds-borders%2Fborder-image-round-horizontal)
-- [Blurred inset shadow](css-explorer.md?version=2.5.59&case=effects%2Fr2-box-shadow-inset-blur-radius)
+- [Repeated border tiles](css-explorer.md?version=2.5.60&case=backgrounds-borders%2Fborder-image-fill-axis-repeat)
+- [Rounded border tiles](css-explorer.md?version=2.5.60&case=backgrounds-borders%2Fborder-image-round-horizontal)
+- [Blurred inset shadow](css-explorer.md?version=2.5.60&case=effects%2Fr2-box-shadow-inset-blur-radius)
 
-[Review all 19 cases offline](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.59/fullbleed-2.5.59-css-review.zip)
+[Review all 19 cases offline](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.60/fullbleed-2.5.60-css-review.zip)
 by extracting the ZIP and opening `review.html`. [Verify the comparison](css-corpus.md).
 
 Find a layout or CSS feature, compare the printed pages, and download the actual
 Fullbleed PDF. The default view shows a maintainer-run comparison of the **published Fullbleed
-2.5.59 Linux wheel** against the pinned, independent IronPress corpus.
+2.5.60 Linux wheel** against the pinned, independent IronPress corpus.
 
 Choose a package version to inspect its own results. Shared case links keep the
-selected version, filters and fixture. Earlier [2.5.58 results](css-explorer.md?version=2.5.58),
+selected version, filters and fixture. Earlier [2.5.59 results](css-explorer.md?version=2.5.59),
+[2.5.58 results](css-explorer.md?version=2.5.58),
 [2.5.43 results](css-explorer.md?version=2.5.43),
 [2.5.39 results](css-explorer.md?version=2.5.39),
 [2.5.34 results](css-explorer.md?version=2.5.34),
 and [2.5.22 results](css-explorer.md?version=2.5.22) remain available with their
 [evidence records](css-corpus.md).
+
+The 2.5.60 report downloads as a ZIP containing the original `report.json`.
+A PDF or image link may point to an earlier release when both packages
+produced identical bytes for that fixture. The build checks each file
+against the selected package's archive.
 
 A pass means the fixture met the comparator's policy. It does not guarantee
 complete CSS support or identical pixels. Failures
@@ -39,7 +45,7 @@ Its support notes describe upstream test context; use the selected Fullbleed
 result and saved document to assess this version.
 
 <link rel="stylesheet" href="../../assets/css-corpus/explorer-v2.css?v=27dbf42a99ab">
-<div id="css-explorer" class="css-explorer" data-index="../../assets/css-corpus/2.5.59/index.json" data-versions="../../assets/css-corpus/versions.json?v=2.5.59">
+<div id="css-explorer" class="css-explorer" data-index="../../assets/css-corpus/2.5.60/index.json" data-versions="../../assets/css-corpus/versions.json?v=2.5.60">
   <p id="ce-loading" role="status">Loading the fixture index…</p>
   <div id="ce-controls" hidden>
     <p id="ce-provenance" class="ce-links"></p>
@@ -56,7 +62,7 @@ result and saved document to assess this version.
     <nav class="ce-pagination" aria-label="Fixture result pages"><button id="ce-previous" type="button">Previous</button><span id="ce-page"></span><button id="ce-next" type="button">Next</button></nav>
   </div>
 </div>
-<script src="../../assets/css-corpus/explorer-v2.js?v=ad07df8e4133"></script>
+<script src="../../assets/css-corpus/explorer-v2.js?v=b0348a79bcb9"></script>
 
 <noscript>The interactive filters require JavaScript. The <a href="../css-corpus/">evidence guide</a> also links to the complete downloadable report.</noscript>
 

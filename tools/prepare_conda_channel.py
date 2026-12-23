@@ -155,17 +155,34 @@ def package(version, timestamp, number, subdir, wheels, local):
                           "md5": hashlib.md5(result, usedforsecurity=False).hexdigest()}, source
 
 
-def build(destination, release, local=None, *, candidate=False):
-    pin = json.loads(release.read_bytes(), object_pairs_hook=unique_keys)
+def release_wheels(pin, *, candidate):
+    """Resolve one release. A retained version always requires the original digests."""
     version = pin["version"]
     if not isinstance(version, str) or not version or not all(c in "0123456789." for c in version):
         raise ValueError("Invalid version")
-    version, wheels = load_release(TOOLS / "python-releases" / (version + ".json"))
+    actual, wheels = load_release(TOOLS / "python-releases" / (version + ".json"))
+    if actual != version:
+        raise ValueError("Mismatched wheel manifest")
     timestamp, number = pin["timestamp"], pin["build_number"]
     if type(timestamp) is not int or timestamp < 1 or type(number) is not int or number < 0:
         raise ValueError("Invalid build metadata")
     if not candidate and set(pin["sha256"]) != set(TARGETS):
         raise ValueError("Each target must have a reviewed package digest")
+    return wheels
+
+
+def build(destination, release, local=None, *, candidate=False):
+    pin = json.loads(release.read_bytes(), object_pairs_hook=unique_keys)
+    version = pin["version"]
+    # Preserve exact installs from existing environment.yml files. The current
+    # release alone supplies the example environment and the quickstart links.
+    releases = [(pin, release_wheels(pin, candidate=candidate))]
+    seen = {version}
+    for prior in pin.get("previous", []):
+        if prior["version"] in seen or "previous" in prior:
+            raise ValueError("Expected a flat list of distinct Conda releases")
+        releases.append((prior, release_wheels(prior, candidate=False)))
+        seen.add(prior["version"])
     # MkDocs renders the channel's human-readable landing page first. Never
     # mix a new index with stale package archives from a previous release.
     if destination.exists():
@@ -174,19 +191,27 @@ def build(destination, release, local=None, *, candidate=False):
     else:
         destination.mkdir(parents=True)
     report = {}
+    checksums = []
     for subdir in ["noarch", *TARGETS]:
         root = destination / subdir
         root.mkdir()
         packages = {}
         if subdir != "noarch":
-            filename, data, index, src = package(version, timestamp, number, subdir, wheels, local)
-            if not candidate and index["sha256"] != pin["sha256"][subdir]:
-                raise ValueError("Conda package digest changed: " + subdir)
-            (root / filename).write_bytes(data)
-            packages[filename] = index
-            report[subdir] = {"url": f"{HOST}/{subdir}/{filename}", "source": src,
-                              "sha256": index["sha256"], "size": index["size"]}
-            print(subdir, filename, index["sha256"], flush=True)
+            for release_pin, wheels in releases:
+                current = release_pin is pin
+                filename, data, index, src = package(
+                    release_pin["version"], release_pin["timestamp"], release_pin["build_number"],
+                    subdir, wheels, local,
+                )
+                if not (candidate and current) and index["sha256"] != release_pin["sha256"][subdir]:
+                    raise ValueError("Conda package digest changed: " + filename)
+                (root / filename).write_bytes(data)
+                packages[filename] = index
+                checksums.append(f"{index['sha256']}  {subdir}/{filename}\n")
+                if current:
+                    report[subdir] = {"url": f"{HOST}/{subdir}/{filename}", "source": src,
+                                      "sha256": index["sha256"], "size": index["size"]}
+                print(subdir, filename, index["sha256"], flush=True)
         repodata = encoded({"info": {"subdir": subdir}, "packages": packages,
                             "packages.conda": {}, "repodata_version": 1, "removed": []})
         for name in ("repodata.json", "current_repodata.json"):
@@ -197,9 +222,7 @@ def build(destination, release, local=None, *, candidate=False):
         f"name: fullbleed-demo\nchannels:\n  - {HOST}\n  - conda-forge\n  - nodefaults\n"
         f"dependencies:\n  - python=3.12\n  - fullbleed={version}\n"
     ).encode())
-    (destination / "SHA256SUMS").write_bytes("".join(
-        f"{item['sha256']}  {item['url'][len(HOST) + 1:]}\n" for item in report.values()
-    ).encode())
+    (destination / "SHA256SUMS").write_bytes("".join(checksums).encode())
     return report
 
 

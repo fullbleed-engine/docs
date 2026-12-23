@@ -1,0 +1,72 @@
+{
+  "tag": "v2.5.60",
+  "commit": "8898db17825cfc7105076210f988b11d9c4a5fa8",
+  "tag_object": "aaf61146020e7b72c53e86621542c936a3e2548f",
+  "run_id": 51240490824,
+  "files": {
+    "fullbleed-2.5.60-cp310-abi3-macosx_10_12_x86_64.whl": {
+      "size": 7673536,
+      "sha256": "7a002e1b31f0100df7b070132e5cf2e410e0d5eb92d2a03c9d3eb2e0fc665ef7"
+    },
+    "fullbleed-2.5.60-cp310-abi3-macosx_11_0_arm64.whl": {
+      "size": 7265335,
+      "sha256": "6c0b59457269088b5432732ca23a7d8f086b0f8239fc00b95582faa95ec5df94"
+    },
+    "fullbleed-2.5.60-cp310-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl": {
+      "size": 7417291,
+      "sha256": "0bce0436d5c317413433d68f7e233961435261e91fb567bb6791073201f80ebc"
+    },
+    "fullbleed-2.5.60-cp310-abi3-manylinux_2_17_armv7l.manylinux2014_armv7l.whl": {
+      "size": 9249841,
+      "sha256": "624b07f3a18ce4e9d7764daea7431337d443f8734f6c0f765c3a69148718eba4"
+    },
+    "fullbleed-2.5.60-cp310-abi3-manylinux_2_17_i686.manylinux2014_i686.whl": {
+      "size": 9995348,
+      "sha256": "0ee291a529b500b20cc7dcb2c1a47f493af841d60a2883f1f17bb015f859dc3b"
+    },
+    "fullbleed-2.5.60-cp310-abi3-manylinux_2_17_ppc64le.manylinux2014_ppc64le.whl": {
+      "size": 8180961,
+      "sha256": "a74ec076315e553154d9ca1d84cb7ee4f79895fa56805172aa7be5cebd18c2b0"
+    },
+    "fullbleed-2.5.60-cp310-abi3-manylinux_2_17_s390x.manylinux2014_s390x.whl": {
+      "size": 8258026,
+      "sha256": "5528aed525039d9e561ae2ae9a3d314a72fcbdc45f0c9ff7e9237ebba51593c5"
+    },
+    "fullbleed-2.5.60-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl": {
+      "size": 7837580,
+      "sha256": "450b3d7bd688ec0b3993ce61cb75bccd092a29e011fc40d6dbb1aac1558bf2eb"
+    },
+    "fullbleed-2.5.60-cp310-abi3-musllinux_1_2_aarch64.whl": {
+      "size": 7389774,
+      "sha256": "051d9fdffc3477012f4260672da33a04ca4e0d42eb83bccf4e4c3c5e93ff7f3c"
+    },
+    "fullbleed-2.5.60-cp310-abi3-musllinux_1_2_armv7l.whl": {
+      "size": 9297898,
+      "sha256": "5014a26acc4b8bdded64afa22acc1a3df46b5ac9f995592b4a4d7064359d31db"
+    },
+    "fullbleed-2.5.60-cp310-abi3-musllinux_1_2_i686.whl": {
+      "size": 9969318,
+      "sha256": "b9936a3597484cc90ad2915ffe08717d9faec0ba80f6dc44fcf2edb0463d2e13"
+    },
+    "fullbleed-2.5.60-cp310-abi3-musllinux_1_2_x86_64.whl": {
+      "size": 7839199,
+      "sha256": "76fe98bdd2f78c914e5315b6093879a826be20e17bc79253851df5442eff81c7"
+    },
+    "fullbleed-2.5.60-cp310-abi3-win32.whl": {
+      "size": 9197283,
+      "sha256": "e688de9673190c798cf757e133fe0a1aa527de680413c5d86ad67e20ef234c83"
+    },
+    "fullbleed-2.5.60-cp310-abi3-win_amd64.whl": {
+      "size": 8010944,
+      "sha256": "1d16811f560b140ab745fbbdc06c97aec550e4d321bd71cb41886a2651dbc694"
+    },
+    "fullbleed-2.5.60-cp310-abi3-win_arm64.whl": {
+      "size": 7522443,
+      "sha256": "c8296825e3504b5d8992771f3c3e8b5f5b4ae18f73a1d038a6e1f13cb3b947cb"
+    },
+    "fullbleed-2.5.60.tar.gz": {
+      "size": 4894033,
+      "sha256": "e5a96562847b793404c9935e0abf324f85e85b7a11f8d3589a31c97d4027a952"
+    }
+  }
+}

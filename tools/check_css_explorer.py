@@ -3,10 +3,12 @@ import argparse
 from datetime import datetime, timezone
 from hashlib import sha256
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from io import BytesIO
 import json
 from pathlib import Path
 import re
 import threading
+from zipfile import ZipFile
 from urllib.parse import parse_qs, quote, unquote, urlsplit
 
 from playwright.sync_api import expect, sync_playwright
@@ -27,30 +29,40 @@ def main():
     index_bytes = (root / index_path).read_bytes()
     index = json.loads(index_bytes)
     fixtures = {row['key']: row for row in index['fixtures']}
-    # Every shared preview must resolve to the corresponding raster in
-    # the pinned older version and match the new archive byte for byte.
-    previous = publication.get('shareImagesFrom')
-    if previous:
-        folder = (root / index_path).parent
-        shared = json.loads((folder / 'site-manifest.json').read_bytes())['sharedImages']
-        assert shared['version'] == previous
-        used = set()
-        for fixture in fixtures.values():
-            for number, row in enumerate(fixture['pages'], 1):
-                suffix = '' if number == 1 else f'.p{number}'
-                for side, name in [('reference', 'refs'), ('candidate', 'out')]:
-                    path = row[side]
-                    if path is None:
-                        continue
-                    expected = f"{name}/{fixture['key']}{suffix}.png"
-                    if path == expected:
-                        assert (folder / path).is_file()
-                        continue
-                    assert path == f'../{previous}/{expected}', path
-                    data = (folder / path).read_bytes()
-                    assert shared['files'][expected] == {'sha256': sha256(data).hexdigest(), 'bytes': len(data)}
-                    used.add(expected)
-        assert used and used == set(shared['files'])
+    # Check every path against the corresponding verified asset, including
+    # local fallbacks when just one page differs from a previous package.
+    folder = (root / index_path).parent
+    manifest = json.loads((folder / 'site-manifest.json').read_bytes())
+    expected_assets = dict(manifest['files'])
+    shared_paths = set()
+    for option, field in [('shareImagesFrom', 'sharedImages'), ('shareFilesFrom', 'sharedFiles')]:
+        if option not in publication:
+            continue
+        version = publication[option]
+        shared = manifest[field]
+        assert shared['version'] == version and shared['files']
+        for name, metadata in shared['files'].items():
+            assert field != 'sharedImages' or name.endswith('.png')
+            path = f'../{version}/{name}'
+            expected_assets[path] = metadata
+            shared_paths.add(path)
+
+    def check_asset(path, name):
+        if path != name:
+            assert path in shared_paths and path.split('/', 2)[2] == name, path
+            shared_paths.remove(path)
+        data = (folder / path).read_bytes()
+        assert expected_assets[path] == {'sha256': sha256(data).hexdigest(), 'bytes': len(data)}, path
+        return expected_assets[path]['sha256']
+
+    for fixture in fixtures.values():
+        assert check_asset(fixture['pdf'], f"pdfs/{fixture['key']}.pdf") == fixture['pdfSha256']
+        for number, row in enumerate(fixture['pages'], 1):
+            suffix = '' if number == 1 else f'.p{number}'
+            for side, name in [('reference', 'refs'), ('candidate', 'out')]:
+                if row[side] is not None:
+                    check_asset(row[side], f"{name}/{fixture['key']}{suffix}.png")
+    assert not shared_paths
     historical_indices = []
     checks, errors, downloads = [], [], []
     prefix = '/nested/docs/'
@@ -131,6 +143,19 @@ def main():
                     expect(page.locator('#ce-counts')).to_contain_text(f'{verdict} {count:,}')
                 check('all original verdict totals and failed gate are visible', True)
                 expect(page.get_by_role('link', name='Complete evidence ZIP')).to_have_attribute('href', publication['archiveUrl'])
+                if publication.get('compressReport'):
+                    with page.expect_download() as pending:
+                        page.get_by_role('link', name='Raw comparison JSON (ZIP)', exact=True).click()
+                    report = out / 'report.zip'
+                    pending.value.save_as(report)
+                    with ZipFile(report) as bundle:
+                        assert bundle.namelist() == ['report.json']
+                        raw = bundle.read('report.json')
+                    provenance = json.loads((folder / 'fullbleed-run.json').read_bytes())
+                    check('downloaded report preserves the original JSON bytes',
+                          sha256(raw).hexdigest() == provenance['report_check']['report_sha256'])
+                else:
+                    expect(page.get_by_role('link', name='Raw comparison JSON', exact=True)).to_be_visible()
                 expect(page.locator('.ce-result')).to_have_count(12)
                 expect(page.locator('#ce-previous')).to_be_disabled()
                 first = page.locator('.ce-result button').first.inner_text()
