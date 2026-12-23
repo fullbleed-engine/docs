@@ -155,6 +155,9 @@ working directory.
 
 ## Before automating
 
+For PHP, [use the Composer package](php-pdf.md) to pass HTML to this executable,
+save the PDF or queue a Blade view with Spatie Laravel PDF.
+
 Print **trusted local documents**. Templates can read local images.
 HTML input uses static markup and CSS. For a live website that depends
 on JavaScript, use a browser.
