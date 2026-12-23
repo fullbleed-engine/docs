@@ -12,6 +12,7 @@ and fonts. This guide uses **Node package 0.16.0** and **Fullbleed 2.5.51**.
 
 Starting with a spreadsheet? [Print selected columns from CSV or TSV](../guides/csv-to-pdf.md)
 with `npx fullbleed@0.17.0 csv orders.csv` or the `prepareCsv` API.
+For an address list, [print mailing labels from CSV](../guides/mailing-labels.md).
 
 Have an array of records? [Print a table and repeat its headers](../guides/tanstack-table-pdf.md#print-an-array-in-nodejs)
 or [try the interactive example](https://fullbleed-engine.github.io/fullbleed-node/table/).

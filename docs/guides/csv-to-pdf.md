@@ -17,6 +17,9 @@ npx fullbleed@0.17.0 csv orders.csv
 Open `orders.pdf` beside the original file. This command prints **every column**.
 To keep internal fields off a shared report, select the headings you want to print.
 
+Printing addresses? [Make mailing labels from your spreadsheet](mailing-labels.md).
+You can skip used positions and print a test sheet before loading label stock.
+
 ## Make a pick list without prices
 
 The sample print shop tracks six fields. The packer needs the order number,
