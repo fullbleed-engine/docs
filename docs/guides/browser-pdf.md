@@ -10,6 +10,9 @@ HTML and print CSS in a Web Worker on the visitor's device. Choose the
 single script below for a plain page or [use the browser SDK](#add-the-browser-sdk-to-an-existing-app)
 to manage the worker assets yourself.
 
+To try an editable form, [print a résumé from JSON Resume](json-resume-pdf.md).
+The editor previews the PDF and downloads the source for another run in Node.js.
+
 Using html2pdf.js? [Compare two exports of the same HTML](html2pdf-js.md)
 and try a download button that keeps the booking code searchable.
 

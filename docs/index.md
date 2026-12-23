@@ -347,6 +347,12 @@ With Pandoc you can [print Word and Markdown files with the same CSS](guides/pan
 
     [Open the editor →](https://fullbleed-engine.github.io/fullbleed-node/csv/) · [Mailing labels](guides/mailing-labels.md) · [CLI and JavaScript](guides/csv-to-pdf.md) · [Python](guides/pandas-to-pdf.md#print-a-csv-or-pasted-spreadsheet)
 
+- **JSON Resume to PDF**
+
+    Edit a résumé, check page breaks and download a PDF, HTML or a runnable Node.js project. Your data stays on your device.
+
+    [Open the editor →](https://fullbleed-engine.github.io/fullbleed-node/resume/) · [Print from resume.json](guides/json-resume-pdf.md)
+
 - **Photos to PDF**
 
     Arrange JPGs and PNGs on a contact sheet. Keep your photos on your device and download the PDF or a Python and Node.js project.
