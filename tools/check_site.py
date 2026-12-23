@@ -30,6 +30,11 @@ class Page(HTMLParser):
 root = Path(sys.argv[1]).resolve()
 pages = {}
 failures = []
+# https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits
+size = sum(path.stat().st_size for path in root.rglob("*") if path.is_file())
+print(f"Published site size: {size:,} bytes")
+if size > 1_000_000_000:
+    failures.append("Generated files exceed the 1 GB GitHub Pages site limit")
 for path in root.rglob("*.html"):
     page = Page()
     page.feed(path.read_text(encoding="utf-8"))

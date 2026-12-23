@@ -10,7 +10,7 @@ Generate a sample invoice on Windows, macOS or Linux with
 [uv](https://docs.astral.sh/uv/). Run this in an empty folder.
 
 ```sh
-uvx --default-index https://docs.fullbleed.dev/simple fullbleed@2.5.59 demo
+uvx --default-index https://docs.fullbleed.dev/simple fullbleed@2.5.60 demo
 ```
 
 Open `fullbleed-demo/output/invoice.pdf`.
@@ -32,11 +32,11 @@ If you [created the Conda environment](../conda.md), activate
 it and skip this pip command.
 
 ```bash
-python -m pip install -i https://docs.fullbleed.dev/simple fullbleed==2.5.59
+python -m pip install -i https://docs.fullbleed.dev/simple fullbleed==2.5.60
 ```
 
 Choose one tab and save its complete example as `hello.py`. These examples are
-checked with Fullbleed **2.5.59**.
+checked with Fullbleed **2.5.60**.
 
 === "HTML/CSS"
 
@@ -122,6 +122,27 @@ The three examples produced the same PDF bytes with
 
 Run `python receipt.py` or `python component.py` from the extracted folder.
 Change `USD 48.00` and run it again to update `receipt.pdf`.
+
+## Print a 300-line invoice { #long-invoice }
+
+[Open the 12-page PDF](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.60/print_run.pdf) · [Download print_run.py](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.60/print_run.py)
+
+Save `print_run.py` in an empty folder and run `python print_run.py` with
+the environment above. Open `print_run.pdf`. Page 2 starts with job
+**P0023** and the column headings repeat. The final page ends with
+**P0300** and a total of **$54,060.00**.
+
+To print your own data, replace the loop that builds `jobs` with a list of
+descriptions, quantities and unit prices in cents. For example, try
+`jobs = [("Folded map", 100, 85), ("Postcard", 50, 45)]`. Run the script
+again. Both jobs now fit on one page and the total is **$107.50**.
+
+The template uses a single HTML table. Put the column labels in `<thead>`
+and the jobs in `<tbody>`. Use `border-collapse: collapse` to share the
+rules between rows. The `@page` rule adds the invoice number and page
+count. The total follows the table so it prints once.
+[Check that every job printed once](../guides/invoices.md#check-jobs)
+with a short Python script.
 
 ## Print a 4 × 6 inch pickup ticket { #pickup-ticket }
 

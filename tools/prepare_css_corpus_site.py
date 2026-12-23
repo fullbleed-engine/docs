@@ -2,6 +2,7 @@
 from collections import Counter
 from hashlib import sha256
 import argparse
+from io import BytesIO
 import json
 from pathlib import Path, PurePosixPath
 import re
@@ -40,23 +41,28 @@ def prepare(site, config_path, archive_path=None):
     assert output.resolve().is_relative_to(site)
     output.mkdir(parents=True, exist_ok=True)
     written = {}
-    # Only share PNGs that match the same page and side from an earlier
-    # verified build. Every version still owns its PDFs and original report.
-    shared = {}
-    previous = config.get('shareImagesFrom')
-    if previous is not None:
-        assert re.fullmatch(r'\d+\.\d+\.\d+', previous) and previous != config['version']
-        older = output.parent / previous
+    # Older packages keep their original paths. New packages may reuse a
+    # file only for the same fixture and only after an exact byte comparison.
+    sources = []
+    for option, field in [('shareImagesFrom', 'sharedImages'), ('shareFilesFrom', 'sharedFiles')]:
+        version = config.get(option)
+        if version is None:
+            continue
+        assert re.fullmatch(r'\d+\.\d+\.\d+', version) and version != config['version']
+        older = output.parent / version
         assert older.resolve().is_relative_to(output.parent.resolve())
-        assert (older / 'site-manifest.json').is_file(), f'Build {previous} before {config["version"]}'
+        assert (older / 'site-manifest.json').is_file(), f'Build {version} before {config["version"]}'
+        sources.append((field, older, {}))
 
-    def image_path(name):
+    def asset_path(name):
         data = verified(name)
-        if previous is not None:
+        for field, older, shared in sources:
+            if field == 'sharedImages' and not name.endswith('.png'):
+                continue
             earlier = older / name
             if earlier.is_file() and earlier.read_bytes() == data:
-                shared[name] = {'bytes': len(data), 'sha256': sha256(data).hexdigest()}
-                return f'../{previous}/{name}'
+                shared[name] = manifest['files'][name]
+                return f'../{older.name}/{name}'
         return put(name, data)
 
     def put(name, data):
@@ -109,7 +115,7 @@ def prepare(site, config_path, archive_path=None):
                     assert key not in keys and fixture['status'] in VERDICTS
                     keys.add(key)
                     pdf_name = f'pdfs/{key}.pdf'
-                    put(pdf_name, verified(pdf_name))
+                    pdf_path = asset_path(pdf_name)
                     pages = []
                     for index in range(max(len(fixture['raster']['candidate']), len(fixture['raster']['oracle']))):
                         suffix = '' if index == 0 else f'.p{index + 1}'
@@ -117,7 +123,7 @@ def prepare(site, config_path, archive_path=None):
                         for label, directory, raster in [('candidate', 'out', 'candidate'), ('reference', 'refs', 'oracle')]:
                             if index < len(fixture['raster'][raster]):
                                 image_name = f'{directory}/{key}{suffix}.png'
-                                page[label] = image_path(image_name)
+                                page[label] = asset_path(image_name)
                             else:
                                 page[label] = None
                         pages.append(page)
@@ -126,8 +132,8 @@ def prepare(site, config_path, archive_path=None):
                         'description': fixture['description'], 'status': fixture['status'],
                         'differencePercent': fixture['semantic_diff_pct'], 'referenceRenderer': fixture['oracle'],
                         'referenceStatus': fixture['reference']['status'], 'referenceNote': fixture['reference']['note'],
-                        'diagnosis': (fixture.get('diagnosis') or {}).get('headline'), 'pdf': pdf_name,
-                        'pdfSha256': written[pdf_name]['sha256'], 'pages': pages,
+                        'diagnosis': (fixture.get('diagnosis') or {}).get('headline'), 'pdf': pdf_path,
+                        'pdfSha256': manifest['files'][pdf_name]['sha256'], 'pages': pages,
                         'htmlSha256': fixture['html_sha256'],
                         'sourceUrl': f"https://github.com/gastongouron/ironpress/blob/{config['upstreamCommit']}/tests/parity/cases/{key}.html",
                     })
@@ -135,7 +141,16 @@ def prepare(site, config_path, archive_path=None):
         expected = {'PASS': report['overall']['pass'], 'FAIL': report['overall']['fail'],
                     'REFERENCE-DISPUTED': report['overall']['reference_disputed']}
         assert dict(counts) == expected and len(fixtures) == report['overall']['total'] == 1662
-        put('report.json', report_data)
+        if config.get('compressReport'):
+            # Keep the original JSON verbatim, including provenance and formatting.
+            packed = BytesIO()
+            info = zipfile.ZipInfo('report.json')
+            info.create_system = 3
+            with zipfile.ZipFile(packed, 'w') as bundle:
+                bundle.writestr(info, report_data, compress_type=zipfile.ZIP_DEFLATED)
+            put('report.zip', packed.getvalue())
+        else:
+            put('report.json', report_data)
         put('fullbleed-run.json', verified('fullbleed-run.json'))
         put('IRONPRESS-LICENSE.txt', verified('IRONPRESS-LICENSE'))
         index = {'schema': 'fullbleed.css-explorer.v1', 'version': config['version'],
@@ -144,12 +159,14 @@ def prepare(site, config_path, archive_path=None):
             'archiveUrl': config['archiveUrl'], 'upstreamCommit': config['upstreamCommit'],
             'wheelSha256': config['wheelSha256'], 'invocationId': config['invocationId'],
             'fixtures': sorted(fixtures, key=lambda row: row['key'])}
+        if config.get('compressReport'):
+            index['reportZip'] = True
         put('index.json', (json.dumps(index, ensure_ascii=False, separators=(',', ':')) + '\n').encode('utf-8'))
     summary = {'schema': 'fullbleed.css-explorer-build.v1', 'archiveSha256': config['archiveSha256'],
         'counts': expected, 'fixtures': len(fixtures), 'files': written,
         'scope': 'Presentation copy of verified published-wheel evidence. Original fixture verdicts, reference metadata, images and PDF bytes are preserved.'}
-    if previous is not None:
-        summary['sharedImages'] = {'version': previous, 'files': shared}
+    for field, older, shared in sources:
+        summary[field] = {'version': older.name, 'files': shared}
     (output / 'site-manifest.json').write_text(json.dumps(summary, indent=2) + '\n', encoding='utf-8', newline='\n')
     print(json.dumps({'fixtures': len(fixtures), 'counts': expected, 'files': len(written),
         'bytes': sum(item['bytes'] for item in written.values()), 'gatePassed': provenance['gate_passed']}))
@@ -169,8 +186,9 @@ if __name__ == '__main__':
     for config_path in [*historical, args.config]:
         config = json.loads(config_path.read_text(encoding='utf-8'))
         assert config['version'] not in versions, f'Duplicate published evidence version: {config["version"]}'
-        if 'shareImagesFrom' in config:
-            assert config['shareImagesFrom'] in versions, 'Image sharing requires an earlier pinned release'
+        for option in ('shareImagesFrom', 'shareFilesFrom'):
+            if option in config:
+                assert config[option] in versions, 'Shared files require an earlier pinned release'
         versions.add(config['version'])
     for config_path in historical:
         prepare(args.site, config_path)

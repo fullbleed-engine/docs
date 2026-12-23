@@ -47,9 +47,13 @@ platform subdirectory. No archive goes in `noarch`.
    before merging. After the full site is deployed, run that workflow with
    **Install from the deployed Fullbleed channel** selected.
 
-This channel serves one reviewed release. Replacing the release removes
-the preceding Conda build from the index. Keep the original GitHub release
-and the versioned pip locks available to users of earlier versions.
+The top-level release defines `environment.yml` and `packages.json`. To keep a
+saved environment installable, include its version, timestamp, build number
+and reviewed platform hashes in the flat `previous` list. Supply wheels for
+all listed releases when building offline. Even `--candidate` checks previous
+packages against their original digests. Check `SHA256SUMS` and platform
+indexes for both current and retained builds. Keep the corresponding GitHub
+releases and versioned pip locks available.
 
 The [thermal receipt generator](docs/receipt-generator.md) passes its print
 width to the playground worker. Its optional adapter reads normal-flow box
@@ -79,6 +83,13 @@ preparation command verifies and materializes them too, preserving their version
 PDF, image, and index URLs when the current explorer advances. Keep the historical
 manifest bytes unchanged; the browser check verifies old PASS, FAIL, and disputed
 PDF URLs alongside the current interactive results.
+An optional `shareImagesFrom` pin lets a release reuse previews. Use
+`shareFilesFrom` to reuse PDFs and any other matching previews. Each pin
+must refer to an earlier entry in the build. The builder compares bytes
+for the same fixture path and writes a local copy when they differ. Set
+`compressReport` to serve a ZIP of the original `report.json`. The browser
+check verifies the extracted bytes against the run record.
+
 The package selector uses the generated `versions.json` inventory. Shared case
 URLs include `version=...`, and changing versions preserves the selected case
 and filters so readers can inspect the same fixture across retained releases.

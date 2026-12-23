@@ -15,10 +15,10 @@ from zipfile import ZipFile
 import prepare_conda_channel as channel
 
 
-def wheel(extra=None, skip=None, tag="cp310-abi3-win_amd64"):
-    info = "fullbleed-2.5.59.dist-info/"
+def wheel(extra=None, skip=None, tag="cp310-abi3-win_amd64", version="2.5.59"):
+    info = f"fullbleed-{version}.dist-info/"
     files = {
-        info + "METADATA": b"Name: fullbleed\nVersion: 2.5.59\nRequires-Python: >=3.10\n",
+        info + "METADATA": f"Name: fullbleed\nVersion: {version}\nRequires-Python: >=3.10\n".encode(),
         info + "WHEEL": f"Tag: {tag}\n".encode(),
         info + "entry_points.txt": b"[console_scripts]\nfullbleed=fullbleed_cli.cli:main\n",
         info + "licenses/LICENSE": b"MIT",
@@ -65,6 +65,44 @@ class CondaChannelTests(unittest.TestCase):
                    b"Name: fullbleed\nVersion: 2.5.59\nRequires-Python: >=3.10\nRequires-Dist: pillow\n"}
         with self.assertRaisesRegex(ValueError, "requirements"):
             channel.contents(wheel(changed), "2.5.59", "win_amd64")
+
+    def test_saved_environment_remains_installable_after_an_update(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            pin = root / "release.json"
+            targets = {"win-64": channel.TARGETS["win-64"]}
+
+            def release(path):
+                version = path.stem
+                name = f"fullbleed-{version}-cp310-abi3-win_amd64.whl"
+                data = (root / name).read_bytes()
+                return version, {name: {"sha256": channel.digest(data), "size": len(data)}}
+
+            with patch.object(channel, "TARGETS", targets), patch.object(channel, "load_release", release):
+                pins = []
+                for version in ("2.5.59", "2.5.60"):
+                    (root / f"fullbleed-{version}-cp310-abi3-win_amd64.whl").write_bytes(wheel(version=version))
+                    manifest = {"version": version, "timestamp": 1797952673, "build_number": 0}
+                    pin.write_bytes(channel.encoded(manifest))
+                    report = channel.build(root / version, pin, root, candidate=True)
+                    manifest["sha256"] = {"win-64": report["win-64"]["sha256"]}
+                    pins.append(manifest)
+                previous, latest = pins
+                latest["previous"] = [previous]
+                pin.write_bytes(channel.encoded(latest))
+                site = root / "site"
+                self.assertEqual(channel.build(site, pin, root), report)
+                self.assertIn("fullbleed=2.5.60", (site / "environment.yml").read_text())
+                entries = json.loads((site / "win-64/repodata.json").read_bytes())["packages"]
+                self.assertEqual({row["version"] for row in entries.values()}, {"2.5.59", "2.5.60"})
+                for name, row in entries.items():
+                    blob = (site / "win-64" / name).read_bytes()
+                    self.assertEqual(blob, (root / row["version"] / "win-64" / name).read_bytes())
+                    self.assertIn(f"{channel.digest(blob)}  win-64/{name}", (site / "SHA256SUMS").read_text())
+                previous["sha256"]["win-64"] = "0" * 64
+                pin.write_bytes(channel.encoded(latest))
+                with self.assertRaisesRegex(ValueError, "digest changed"):
+                    channel.build(root / "bad", pin, root, candidate=True)
 
     def test_platform_index_payload_linking_and_output_digest(self):
         with TemporaryDirectory() as directory:
