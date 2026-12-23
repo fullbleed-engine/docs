@@ -12,6 +12,14 @@ engine code, downloadable templates, stylesheets, dependency changes, and other
 verifier changes. The initial addition of this publishing path is explicitly
 scoped to the existing `cef8407689b7b6dec9e31032cf6a1334e3fe9d09` baseline.
 
+Use the full workflow for changes to `docs/guides/custom-paper-sizes.md`.
+The record in `docs/assets/print-sizes/verification.json` includes a hash of
+the entire guide, even when only a link changes. Run
+`python -I tools/verify_print_sizes.py --update-reference` in a clean checkout
+with the versions pinned in the full workflow. Review the two cards and their
+previews, preserve the review for unchanged images, and rerun the verifier
+without `--update-reference` before publishing.
+
 Before publishing:
 
 1. Run `python tools/test_docs_content_publish.py` and
