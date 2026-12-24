@@ -73,6 +73,7 @@ extra:
 copyright: 'Fullbleed Engine · MIT licensed · <a href="https://docs.fullbleed.dev/support/">Support Fullbleed</a>'
 nav:
   - Home: index.md
+  - All PDF guides: guides/index.md
   - Get started:
     - Try in your browser: playground.md
     - Free invoice generator: invoice-generator.md
@@ -81,7 +82,9 @@ nav:
     - Watch the walkthrough: guides/playground-walkthrough.md
     - Python quickstart: getting-started/quickstart.md
     - Node.js quickstart: getting-started/node.md
+    - Go quickstart: getting-started/go.md
     - Rust quickstart: getting-started/rust.md
+    - PHP quickstart: guides/php-pdf.md
     - C# and .NET quickstart: getting-started/dotnet.md
     - Examples and downloads: examples.md
     - Python setup and notebooks:

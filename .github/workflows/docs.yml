@@ -1217,6 +1217,17 @@ jobs:
           python tools/test_conda_channel.py
           python tools/prepare_conda_channel.py site
       - run: python tools/check_site.py site
+      - name: Verify the guide directory and shareable filters
+        run: |
+          for browser in chromium firefox webkit; do
+            python tools/check_guide_directory.py --site site --browser "$browser" --out "output/guide-directory/$browser"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: guide-directory-verification
+          path: output/guide-directory/
+          retention-days: 14
       - name: Verify the example catalog, shared filters and real source downloads
         run: python tools/check_examples_gallery.py --site site --out output/examples-gallery-browser
       - uses: actions/upload-artifact@v4
