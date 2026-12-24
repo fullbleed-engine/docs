@@ -11,6 +11,9 @@ page, editable HTML/CSS, and the same document renderer behind three small
 framework adapters. A short invoice fits on one page; a 24-line sample continues
 across three pages with repeated table headings and page numbers.
 
+Using Django templates? [Add a PDF download or email attachment to an existing view](#render-django-templates-as-pdf-files)
+or [compare the web page with the printed statement](https://fullbleed-engine.github.io/fullbleed-django-demo/).
+
 [Download the Python starter](../assets/python-web/project.zip){ .md-button .md-button--primary }
 [Open the sample PDF](../assets/python-web/invoice.pdf){ .md-button }
 [Open the 24-line PDF](../assets/python-web/invoice-long.pdf){ .md-button }
@@ -158,6 +161,67 @@ urlpatterns = [path("invoices/<str:invoice_id>.pdf", invoice_pdf)]
 Adjust the `invoice` import to its location in your Django project. See
 [Django's HttpResponse documentation](https://docs.djangoproject.com/en/5.2/ref/request-response/#httpresponse-objects)
 for response construction and headers.
+
+### Render Django templates as PDF files
+
+[Compare a web statement with its PDF](https://fullbleed-engine.github.io/fullbleed-django-demo/){ .md-button }
+
+Already have a Django template? The optional [django-fullbleed adapter](https://github.com/fullbleed-engine/fullbleed-django-demo)
+lets you return a PDF from a view, use a class-based view or generate an email
+attachment. The [sample statement](https://fullbleed-engine.github.io/fullbleed-django-demo/statement.pdf)
+uses the same account details as the web page, with a separate print stylesheet.
+
+Use your Django 5.2 or 6.x project's environment for this example. The adapter
+installs Fullbleed 2.5.55 or newer, so keep it separate from the invoice
+starter above.
+
+```bash
+python -m pip install https://github.com/fullbleed-engine/fullbleed-django-demo/releases/download/v0.1.0/django_fullbleed-0.1.0-py3-none-any.whl
+```
+
+For a minimal example, save [statement.html](https://github.com/fullbleed-engine/fullbleed-django-demo/blob/v0.1.0/billing/templates/statement.html)
+and [print.css](https://github.com/fullbleed-engine/fullbleed-django-demo/blob/v0.1.0/billing/templates/print.css)
+in your app's `templates/` directory. Add this view to `views.py`.
+
+```python
+from django_fullbleed import PDFTemplateResponse
+
+
+def statement(request):
+    return PDFTemplateResponse(
+        request,
+        "statement.html",
+        {"total": "$2,424.00"},
+        css_template_name="print.css",
+        filename="statement.pdf",
+    )
+```
+
+Import the view in your URL configuration and add `path("statement.pdf", statement)`
+to `urlpatterns`. Open `/statement.pdf` to download a one-page statement showing
+**$2,424.00**. To display it inline, add `as_attachment=False`. Django renders
+both templates with the same context after template-response middleware runs.
+
+For an email attachment, use the same templates in a background job. This
+example creates the message in memory without sending it.
+
+```python
+from django.core.mail import EmailMessage
+from django_fullbleed import render_pdf
+
+pdf = render_pdf(
+    "statement.html",
+    {"total": "$2,424.00"},
+    css_template_name="print.css",
+)
+message = EmailMessage(subject="Account statement", body="Your statement is attached.")
+message.attach("statement.pdf", pdf, "application/pdf")
+```
+
+For real statements, check access to the account before loading its data.
+Keep templates and stylesheets under your control and pass customer data
+as escaped values. The [class-based view examples](https://github.com/fullbleed-engine/fullbleed-django-demo#class-based-views)
+show how to restrict an invoice lookup to its owner.
 
 ## The shared document renderer
 

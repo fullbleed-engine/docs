@@ -131,6 +131,9 @@ With Pandoc you can [print Word and Markdown files with the same CSS](guides/pan
 
     [Python quickstart →](getting-started/quickstart.md) · [FastAPI, Flask, and Django](guides/web-frameworks.md)
 
+    [Render a Django template as a PDF](guides/web-frameworks.md#render-django-templates-as-pdf-files)
+    for a download or an email attachment.
+
     Building a data app? [Export filtered Streamlit data to a designed PDF](guides/streamlit-pdf.md),
     with a complete app, editable print template and interactive PDF viewer.
 
