@@ -13,6 +13,7 @@ and fonts. This guide uses **Node package 0.16.0** and **Fullbleed 2.5.51**.
 Starting with a spreadsheet? [Print selected columns from CSV or TSV](../guides/csv-to-pdf.md)
 with `npx fullbleed@0.17.0 csv orders.csv` or the `prepareCsv` API.
 For an address list, [print mailing labels from CSV](../guides/mailing-labels.md).
+For a class list, [generate one certificate per person](../guides/bulk-certificates.md) and keep the Node.js project.
 With a `resume.json` file, [generate a résumé PDF from Node.js](../guides/json-resume-pdf.md#run-the-same-project-with-nodejs).
 
 Have an array of records? [Print a table and repeat its headers](../guides/tanstack-table-pdf.md#print-an-array-in-nodejs)
