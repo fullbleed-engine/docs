@@ -129,6 +129,10 @@ replacing a baseline.
 
 ## Export a Jupyter notebook to PDF
 
+To print selected cells or hide code before downloading,
+[convert a saved notebook in your browser](jupyter-notebook-to-pdf.md).
+For Python and Jupyter’s export command, use the steps below.
+
 Save the notebook with its outputs. Fullbleed Notebook reads the `.ipynb`
 on your machine and prints the saved chart, table and Markdown. You can
 export without starting a kernel, installing TeX or opening a browser.

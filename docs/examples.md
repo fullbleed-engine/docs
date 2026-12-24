@@ -699,6 +699,7 @@ also available:
 
 | Example | Output | Source or guide |
 | --- | --- | --- |
+| Jupyter notebook | [Report](https://fullbleed-engine.github.io/fullbleed-node/notebook/report.pdf) · [With code](https://fullbleed-engine.github.io/fullbleed-node/notebook/review.pdf) | [Choose cells and export to PDF](guides/jupyter-notebook-to-pdf.md) |
 | Invoice from JSON | [One-page PDF](assets/examples/invoice.pdf) | [HTML](assets/examples/invoice.html) · [CSS](assets/examples/invoice.css) |
 | Acme invoice from CSV | [PDF](assets/examples/acme-invoice.pdf) | [Project source](https://github.com/fullbleed-engine/fullbleed-official/tree/v2.4.0/examples/acme_invoice) |
 | Flowing business report | [Five-page PDF](assets/examples/business-report.pdf) | [HTML](assets/examples/business-report.html) · [CSS](assets/examples/business-report.css) |

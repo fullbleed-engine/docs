@@ -13,7 +13,7 @@ Already have a CSV or a range of spreadsheet cells?
 [Print a table in your browser](#print-a-csv-or-pasted-spreadsheet)
 and take the code with you. For a scheduled export, [print the CSV from the command line](csv-to-pdf.md).
 
-For a saved `.ipynb`, [export the Jupyter notebook to PDF](matplotlib-pdf.md#export-a-jupyter-notebook-to-pdf)
+For a saved `.ipynb`, [export the Jupyter notebook to PDF](jupyter-notebook-to-pdf.md)
 with its charts, text and displayed tables. To include rows hidden by a
 truncated notebook preview, use the DataFrame itself as shown below.
 
