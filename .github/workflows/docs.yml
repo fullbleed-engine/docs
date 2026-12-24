@@ -932,6 +932,7 @@ jobs:
       - name: Verify downloadable playground projects
         run: |
           python -m pip install fullbleed==2.5.51 pypdf==6.19.0 pypdfium2==5.14.0 Pillow==12.3.0
+          node tools/test_playground_source_link.mjs
           node tools/test_playground_local_files.mjs
           node tools/test_playground_project_import.mjs
           node tools/verify_project_export.mjs
@@ -1321,6 +1322,17 @@ jobs:
           retention-days: 14
       - name: Verify the built playground PDF and project downloads
         run: python tools/check_playground_ui.py --site site --out output/playground-ui --browser chrome
+      - name: Verify editable playground links and PDF downloads
+        run: |
+          for browser in chromium firefox webkit; do
+            python tools/check_playground_links.py --site site --out "output/playground-links/$browser" --browser "$browser"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playground-links-verification
+          path: output/playground-links/
+          retention-days: 14
       - name: Guard unsaved playground work in Chrome and Firefox
         run: |
           python tools/check_playground_unsaved.py --site site --out output/playground-unsaved/chrome --browser chrome

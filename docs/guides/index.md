@@ -56,7 +56,7 @@ Choose a language or search by task. For finished designs, [browse the gallery](
 - [**PHP quickstart** <span>Print a repair ticket, then try a Laravel Blade view.</span>](php-pdf.md){ data-for="php" data-search="composer" }
 - [**Install Python wheels** <span>Choose pip, uv or Conda for Windows, macOS or Linux.</span>](../getting-started/installation.md){ data-for="python cli" data-search="anaconda conda forge" }
 - [**Fonts and previews** <span>Add a font to a Python document and preview the result.</span>](../getting-started/first-pdf.md){ data-for="python" data-search="png" }
-- [**Playground walkthrough** <span>Watch an HTML invoice turn into a downloadable PDF.</span>](playground-walkthrough.md){ data-for="browser" data-search="demo video" }
+- [**Playground walkthrough** <span>Edit an invoice or share an event ticket by link.</span>](playground-walkthrough.md){ data-for="browser" data-search="demo video aquarium html css" }
 
 ## Business documents
 

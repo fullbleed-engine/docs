@@ -34,6 +34,22 @@ The recording uses the fictional **Northstar invoice** example.
 6. Expand **Files and projects**, select **Node.js**, and choose **Download project**.
    You can also choose Python when exporting your own project.
 
+## Share a ticket
+
+<a id="pg-ticket" href="https://docs.fullbleed.dev/playground/#code-v1-eJxlUttu00AQ_ZVRKlEJNdibtGniWBZBMdQoTUqSPiDKw9q7G6_qei3bpS2I7-KdL2P24pDAi707c2bmnDP7pRc-UFlGdyVA2PCslcpe8JpzyngdbZN5fLNaLWD26Xa2Tm6v4VWZNtUUvO6wmG1j2MTrJN6EnqvqepBoJlpew5V6rBvMki5TRQtaYqaEFlOgBLQ5h3teVCBUzZs29KoOK5RCZPR-nYA_gY-3i27y71_diUyCof9_eLlab6_gJonXoee6GKneodaQNpJxN2w2v062sFrGbjaT3yJ_HHr6b0MfZotFvP5s-3Sloed87J313lZ0x-EHNPI7D-B84FctkDF-p_BA650sA_CnkNLsflerx5IFcOKPhux8MIWfd-VrrEzVcx-rZbkL8FyjoX0MHZUjMlXsBcFClW0ARE9JtKNTyFShauwqhLhkqcFqdohlsqkK-hKAKPizSTgjMPckWZsHMCQDzbSijJn5A3NFpN3sGVgfz8BId_P7VutYQ839ictdjrRGF8i14C1W9JuKZqYl-adjTrBNR5oycZFxmyd7eefIwiNvCJzOr2HDaylgbrWc_rWFjNADH4auvSVq7DQWtqoys6FRhWRwMhpMBuO0K3fp8YF4F_JdPydYL955RXwN14Hc6bV71pGj_QqRDsfMxi2ZgguEoypgtMk5278Bjem8OAi1_Lnt00LuUGfGzZ51-Ijp0M7eU8U3uzfw0hgIp-94ShtY8kd-aJzmYR9V7-sfuKhOJA"><img src="../../assets/playground/aquarium.png" alt="After Hours aquarium ticket with a peach stub for gallery 08" width="560" height="240"><br><strong>Open the editable ticket in the playground →</strong></a>
+
+The link contains the HTML and CSS for this ticket. Try changing the title
+and the color of the stub.
+
+1. Review the source, then choose **Render PDF**. The ticket has a 420 × 180 pt page and a perforated stub.
+2. In **HTML**, change *After Hours* to *Moonlight*. In **CSS**, change the stub color from `#ffb38d` to `#ffdb75`.
+3. Render again. Choose **Share** and **Copy link**. Open the link in another tab and render your version.
+
+Each link carries a snapshot of the code. Anyone with the link can read it.
+Use sample names and data, especially when sharing a layout question in
+[GitHub Discussions](https://github.com/fullbleed-engine/fullbleed-official/discussions).
+To include local images or fonts, send the project ZIP privately instead.
+
 ## Continue locally
 
 Use **Node.js 22 or newer**. Extract the Node.js project ZIP and open a terminal in

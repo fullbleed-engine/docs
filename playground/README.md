@@ -17,6 +17,29 @@ into the page DOM or submitted to a server. Bundled fonts and explicitly selecte
 local assets are exposed to WASI in memory. No host file-system, network, process, or system-font capabilities are passed
 through to the host machine. Sources are kept in tab memory, without localStorage.
 
+### Sharing HTML and CSS
+
+Choose **Share** and review the scope before copying a link. The unchanged
+examples use `#invoice`, `#report` and `#notice`. An edited document uses
+`#code-v1-` followed by unpadded base64url of a zlib stream containing the
+UTF-8 JSON pair `[html, css]`. The source has no encryption. Remove private
+data, including comments and inline assets, before copying. The URL fragment
+[stays out of the HTTP request](https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Fragment),
+but can appear in browser history and shared messages.
+
+The playground caps the complete link at 8,000 characters and the JSON at
+48 KiB. Recipients review the text before starting the worker. A pasted
+link can open in a separate tab without replacing current work. Use the ZIP
+for local files or larger templates. Sharing does not mark the source saved.
+
+From the repository root, run `node tools/test_playground_source_link.mjs`.
+After building the site, run `python tools/check_playground_links.py --site site --out output/playground-links/chromium`.
+This checks the ticket linked from the walkthrough, edited PDFs, copied text
+and the clipboard fallback. The clipboard is simulated in an isolated browser
+context. Downloads and PDF rendering use the actual playground.
+
+### Keeping local edits
+
 A native `beforeunload` prompt guards unsaved source and asset changes. It is
 attached only while the tab contains unsaved work, including edits in other examples.
 Saving one source file or example does not mark other edits as saved; an export
