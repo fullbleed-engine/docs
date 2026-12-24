@@ -114,13 +114,13 @@ the section are omitted. The picker lists up to 500 headings.
 ## Convert Markdown to PDF in VS Code
 
 Keep the printed pages beside your draft. The preview follows unsaved edits.
-Compare the [one-page field guide](https://github.com/fullbleed-engine/fullbleed-node/releases/download/vscode-v0.1.0/field.pdf)
-with its [Markdown source](https://github.com/fullbleed-engine/fullbleed-node/releases/download/vscode-v0.1.0/field-guide.md).
+Compare the [one-page field guide](https://github.com/fullbleed-engine/fullbleed-node/releases/download/vscode-v0.2.0/field.pdf)
+with its [Markdown source](https://github.com/fullbleed-engine/fullbleed-node/releases/download/vscode-v0.2.0/field-guide.md).
 To print the same file in a terminal, use the [npx command below](#print-a-readme-from-the-terminal)
 with `field-guide.md` in place of `README.md`.
 
-[Download the VSIX](https://github.com/fullbleed-engine/fullbleed-node/releases/download/vscode-v0.1.0/fullbleed-markdown-pdf.vsix){ .md-button .md-button--primary }
-[Release notes](https://github.com/fullbleed-engine/fullbleed-node/releases/tag/vscode-v0.1.0)
+[Download the VSIX](https://github.com/fullbleed-engine/fullbleed-node/releases/download/vscode-v0.2.0/fullbleed-markdown-pdf.vsix){ .md-button .md-button--primary }
+[Release notes](https://github.com/fullbleed-engine/fullbleed-node/releases/tag/vscode-v0.2.0)
 
 1. In desktop VS Code 1.101 or newer, open **Extensions**. Use the **…**
    menu to choose **Install from VSIX…** and select the downloaded file.
@@ -144,8 +144,12 @@ separate Node installation.
 
 The extension supports up to 50 pages, 200 KiB of Markdown, 32 KiB of
 custom CSS and 20 MiB of selected files including up to 12 images.
-[See the panel controls](https://github.com/fullbleed-engine/fullbleed-node/releases/download/vscode-v0.1.0/preview-dark.png) or
+[See the panel controls](https://github.com/fullbleed-engine/fullbleed-node/releases/download/vscode-v0.2.0/preview-dark.png) or
 [read the extension guide](https://github.com/fullbleed-engine/fullbleed-node/tree/main/extensions/vscode).
+
+The same extension can [preview HTML with a live CSS editor](playground-walkthrough.md#edit-the-ticket-in-vs-code).
+Open the HTML in its own editor to use that workflow. Raw HTML in a
+Markdown file still prints as text.
 
 ## Print a README from the terminal
 

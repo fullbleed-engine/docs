@@ -88,6 +88,11 @@ comments and embedded content. Links may stay in chat or browser history.
 For projects with local assets or links longer than 8,000 characters, use
 **Download project** and send the ZIP through a trusted channel.
 
+**Prefer VS Code?** [Open your example in two editable tabs](guides/playground-walkthrough.md#edit-the-ticket-in-vs-code)
+with **Fullbleed: Open Playground Link…**. Use a link containing `#code-v1-`.
+If you started from a built-in example, edit it first, then copy the link.
+You can preview the printed pages offline and send an edited copy back here.
+
 ## Try your own document
 
 Starting with a `.md` file? The [Markdown editor](https://fullbleed-engine.github.io/fullbleed-node/)
