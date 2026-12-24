@@ -8,7 +8,7 @@ search:
   boost: 2
 ---
 
-<link rel="stylesheet" href="../assets/playground/playground.css?v=walkthrough-20261102">
+<link rel="stylesheet" href="../assets/playground/playground.css?v=source-links-1">
 
 <div class="fb-playground" id="playground">
   <div class="pg-intro">
@@ -16,10 +16,23 @@ search:
     <h1>Make it your own.</h1>
     <p>Edit an example or open your own files. Runs on your device. <a id="pg-walkthrough-link" href="../guides/playground-walkthrough/" target="_blank" rel="noopener" aria-label="Watch a short walkthrough (opens in a new tab)">Watch a short walkthrough ↗</a></p>
   </div>
+  <p id="pg-incoming" class="pg-status" role="status" hidden>Keep your work in this tab. <a id="pg-incoming-link" target="_blank" rel="noopener noreferrer">Open the new shared source in another tab ↗</a></p>
   <div class="pg-toolbar">
-    <div class="pg-picker"><label for="pg-example">Start with</label><select id="pg-example" disabled><option value="invoice">Northstar invoice</option><option value="report">Common Ground report</option><option value="notice">Riverton notice</option></select></div>
+    <div class="pg-picker"><label for="pg-example">Start with</label><select id="pg-example" disabled><option value="invoice">Northstar invoice</option><option value="report">Common Ground report</option><option value="notice">Riverton notice</option></select>
+      <button id="pg-share" aria-haspopup="dialog" disabled><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7L12 5M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19"/></svg>Share</button>
+    </div>
     <div class="pg-actions"><button id="pg-render" class="pg-primary" disabled>Render PDF <span aria-hidden="true">↗</span></button><button id="pg-cancel" hidden>Cancel</button><a id="pg-download" aria-disabled="true">Download PDF</a></div>
   </div>
+  <dialog id="pg-share-dialog" aria-labelledby="pg-share-title" aria-describedby="pg-share-help">
+    <form method="dialog"><button autofocus aria-label="Close share dialog">Close</button></form>
+    <h2 id="pg-share-title">Share source</h2>
+    <p id="pg-share-help"></p>
+    <div id="pg-share-fields" hidden>
+      <label for="pg-share-url">Playground link</label>
+      <div><input id="pg-share-url" type="text" readonly spellcheck="false" autocomplete="off" dir="ltr"><button id="pg-share-copy" class="pg-primary">Copy link</button></div>
+    </div>
+    <p id="pg-share-status" role="status"></p>
+  </dialog>
   <p id="pg-status" class="pg-status" role="status" aria-live="polite">Loading the examples…</p>
   <details class="pg-tools" id="pg-tools" open>
   <summary>Files and projects <span class="pg-tools-marker" aria-hidden="true">+</span></summary>
@@ -56,11 +69,24 @@ search:
     </section>
   </div>
   <p id="pg-project-help" class="pg-footnote">Download project saves your source and assets in a ZIP you can reopen here. Opening a saved project replaces the current document and local assets.</p>
-  <p class="pg-footnote">Free. No account. Your source stays in this tab and is not uploaded. Download your project before leaving. The first render downloads the engine and bundled fonts.</p>
+  <p class="pg-footnote">Free. No account. Rendering stays on this device. Shared links include your source. Download your project before leaving. The first render downloads the engine and bundled fonts.</p>
   <p id="pg-feedback" class="pg-footnote"><a id="pg-report" href="https://github.com/fullbleed-engine/fullbleed-official/issues/new?template=bug_report.yml&amp;title=%5BBug%5D%3A+Playground+rendering&amp;version=2.5.51+%28browser+playground%29&amp;environment=WebAssembly+playground%3B+browser+and+operating+system%3A+%5Badd+yours%5D" target="_blank" rel="noopener noreferrer">Report a rendering problem</a>. Opens a public GitHub form in a new tab. Use sample data; your document is not attached.</p>
 </div>
 
 <noscript>This playground needs JavaScript to run Fullbleed on your device. You can also <a href="../examples/">download the examples</a> or <a href="../getting-started/quickstart/">render with Python</a>.</noscript>
+
+## Share an editable example
+
+[Try an editable event ticket](guides/playground-walkthrough.md#share-a-ticket)
+or start with your own example. Choose **Share** to see what the link will contain. **Copy link** gives you a
+snapshot of the current HTML and CSS. The recipient can review the code,
+choose **Render PDF**, edit it and send a new link. An unchanged built-in
+example has a short link that opens the original design.
+
+Use fictional data. Anyone with a source link can read the code, including
+comments and embedded content. Links may stay in chat or browser history.
+For projects with local assets or links longer than 8,000 characters, use
+**Download project** and send the ZIP through a trusted channel.
 
 ## Try your own document
 
@@ -240,7 +266,7 @@ fictional.
 · [Release upgrade checks](assets/playground/upgrade-verification-084.json)
 · [Third-party licenses](assets/playground/LICENSES.txt)
 
-<script type="module" src="../assets/playground/app.js?v=node-startup-095"></script>
+<script type="module" src="../assets/playground/app.js?v=source-links-1"></script>
 
 Build this into your own web app: [download the browser SDK starter](guides/browser-pdf.md),
 with editable templates and local PDF downloads.

@@ -5,6 +5,7 @@ const assetGeneration = new URL(import.meta.url).search;
 const { buildProject } = await import(`./project-export.js${assetGeneration}`);
 const { readProject } = await import(`./project-import.js${assetGeneration}`);
 const { readSelection, validateSource } = await import(`./local-files.js${assetGeneration}`);
+const { isSourceLink, readSourceLink, sourceLink } = await import(`./source-link.js${assetGeneration}`);
 const engineVersion = '2.5.51';
 
 const el = id => document.getElementById(`pg-${id}`);
@@ -213,6 +214,52 @@ function saveText(name, content, type) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+const shareDialog = el('share-dialog');
+const shareField = el('share-url');
+const shareStatus = el('share-status');
+let shareRequest = 0;
+
+el('share').addEventListener('click', async () => {
+  const request = ++shareRequest;
+  const original = originals.get(current);
+  const unedited = html.value === sourceValue(original.html) && css.value === sourceValue(original.css);
+  const example = unedited && ['invoice', 'notice', 'report'].includes(current) ? current : null;
+  const snapshot = { html: html.value, css: css.value, example, hasAssets: localAssets.length > 0 };
+  shareStatus.textContent = 'Preparing a link on this device…';
+  el('share-fields').hidden = true;
+  el('share-help').textContent = example
+    ? 'This short link opens the built-in example. It follows future updates to the example.'
+    : 'Anyone with this link can read the full HTML and CSS, including comments and embedded data. Remove private details first. Links may stay in browser history.';
+  shareDialog.showModal();
+  try {
+    const url = await sourceLink(location.href, snapshot);
+    if (request !== shareRequest) return;
+    shareField.value = url;
+    el('share-fields').hidden = false;
+    shareStatus.textContent = example ? '' : 'The link contains a copy of this source. Later edits stay separate.';
+    el('share-copy').focus();
+  } catch (error) {
+    if (request === shareRequest) shareStatus.textContent = error.message;
+  }
+});
+el('share-copy').addEventListener('click', async () => {
+  const request = shareRequest;
+  try {
+    await navigator.clipboard.writeText(shareField.value);
+    if (request === shareRequest) shareStatus.textContent = 'Link copied.';
+  } catch {
+    if (request !== shareRequest) return;
+    shareField.focus();
+    shareField.select();
+    shareStatus.textContent = 'Select Copy in your browser or press Ctrl/⌘ + C to copy the selected link.';
+  }
+});
+shareDialog.addEventListener('close', () => {
+  ++shareRequest;
+  shareField.value = '';
+  el('share-fields').hidden = true;
+});
+
 function showAssets() {
   const list = el('assets');
   list.replaceChildren();
@@ -372,7 +419,7 @@ el('project').addEventListener('click', async () => {
   message.dataset.error = 'false';
   message.textContent = `Preparing your HTML, CSS, fonts, and ${snapshot.language === 'node' ? 'Node.js' : 'Python'} renderer…`;
   try {
-    const bytes = await buildProject(snapshot);
+    const bytes = await buildProject(snapshot.name === 'shared' ? { ...snapshot, name: 'custom' } : snapshot);
     saveText(`fullbleed-${snapshot.name}-${snapshot.language === 'node' ? 'node-' : ''}project.zip`, bytes, 'application/zip');
     rememberSource(snapshot.name, { html: snapshot.html, css: snapshot.css });
     savedAssets = snapshot.assets;
@@ -390,24 +437,46 @@ el('project').addEventListener('click', async () => {
     button.textContent = 'Download project';
   }
 });
+function openSource(error = null) {
+  clearOutput();
+  if (error || current === 'shared') {
+    selectTab('html');
+    selectView('source');
+    el('output').setAttribute('aria-busy', 'false');
+    status(error || 'Shared source. Review the HTML and CSS before rendering, downloading or running this document.', Boolean(error));
+    return;
+  }
+  startRender();
+}
+
 el('reset').addEventListener('click', () => {
   if (worker) finish();
   edits.delete(current);
   html.value = originals.get(current).html; css.value = originals.get(current).css;
   updateLeaveGuard();
-  clearOutput(); startRender();
+  openSource();
 });
 picker.addEventListener('change', () => {
   if (worker) finish();
   edits.set(current, { html: html.value, css: css.value });
   current = picker.value;
-  el('reset').textContent = current === 'custom' ? 'Reset document' : 'Reset example';
+  el('reset').textContent = ['custom', 'shared'].includes(current) ? 'Reset document' : 'Reset example';
   const source = edits.get(current) || originals.get(current);
   html.value = source.html; css.value = source.css;
   updateLeaveGuard();
-  clearOutput(); startRender();
+  openSource();
 });
 window.addEventListener('pagehide', () => { if (worker) finish(); });
+
+// A pasted fragment can navigate inside this tab. Keep all current edits
+// and local assets intact and give the new source its own workspace.
+const initialHash = location.hash;
+window.addEventListener('hashchange', () => {
+  const incoming = isSourceLink(location.hash) && location.hash !== initialHash;
+  el('incoming').hidden = !incoming;
+  if (incoming) el('incoming-link').href = location.href;
+  else el('incoming-link').removeAttribute('href');
+});
 
 try {
   await Promise.all(['invoice', 'report', 'notice'].map(async name => {
@@ -418,11 +487,24 @@ try {
     }));
     originals.set(name, prepareExample(name, parts[0], parts[1]));
   }));
-  const hashExample = location.hash.slice(1);
+  const hashExample = initialHash.slice(1);
+  let linkError = null;
   if (originals.has(hashExample)) current = hashExample;
+  else if (isSourceLink(initialHash)) {
+    try {
+      const source = await readSourceLink(initialHash);
+      validateSource(source.html, source.css);
+      current = 'shared';
+      originals.set(current, source);
+      picker.add(new Option('Shared source', current));
+      el('reset').textContent = 'Reset document';
+    } catch (error) {
+      linkError = error.message;
+    }
+  }
   picker.value = current;
   html.value = originals.get(current).html; css.value = originals.get(current).css;
-  for (const control of [html, css, picker, el('reset'), el('render'), el('project'), el('open-files'), el('open-project'), projectLanguage].filter(Boolean)) control.disabled = false;
+  for (const control of [html, css, picker, el('reset'), el('render'), el('share'), el('project'), el('open-files'), el('open-project'), projectLanguage].filter(Boolean)) control.disabled = false;
   for (const language of ['html', 'css']) { el(`save-${language}`).href = '#'; el(`save-${language}`).setAttribute('aria-disabled', 'false'); }
-  startRender();
+  openSource(linkError);
 } catch (error) { status(error.message, true); document.querySelector('.pg-output').setAttribute('aria-busy', 'false'); }
