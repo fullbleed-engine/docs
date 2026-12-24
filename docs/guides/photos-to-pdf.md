@@ -28,6 +28,51 @@ The editor prepares new JPEGs at 150 ppi for print or 96 ppi for smaller
 files. It flattens transparent areas onto the page color. Keep the originals
 for larger prints, transparency or a different crop.
 
+## Check a transparent PNG on light and dark backgrounds { #logo-proof }
+
+A white fringe around a logo can disappear on a white page. Place the same
+PNG on two colors to catch it before printing labels, certificates or invoices.
+The rounded corners of the mark below let each background show through.
+
+[![One mark on cream and dark blue panels. The rounded corners reveal the panel colors.](../assets/logo-proof/preview.png)](../assets/logo-proof/sample.pdf)
+
+[Download the Python example](../assets/logo-proof/project.zip){ .md-button .md-button--primary }
+[Open the one-page PDF](../assets/logo-proof/sample.pdf){ .md-button }
+
+[Install Fullbleed](../getting-started/installation.md), extract the ZIP and
+run `python logo_proof.py` from that folder. Open `logo-proof.pdf`. Replace
+`logo.png` with your own file and run the script again. The script overwrites
+that PDF. It reads your image locally and needs no extra Python packages.
+
+To use the pattern in another document, keep the PNG intact. The CSS sets
+the two background colors and fits the image inside a two-inch square
+without stretching it.
+
+```python
+from base64 import b64encode
+from pathlib import Path
+
+import fullbleed
+
+png = b64encode(Path("logo.png").read_bytes()).decode("ascii")
+logo = f'<img src="data:image/png;base64,{png}" alt="Logo">'
+html = f'<div class="light">{logo}</div><div class="dark">{logo}</div>'
+css = """
+@page { size: 6in 3in; margin: 0; }
+html, body { margin: 0; }
+div { position: absolute; top: 0; width: 2in; height: 2in; padding: .5in; }
+.light { left: 0; background: #f5ecdd; }
+.dark { left: 3in; background: #10243b; }
+img { display: block; width: 2in; height: 2in; object-fit: contain; }
+"""
+
+pdf = fullbleed.PdfEngine().render_pdf(html, css)
+Path("logo-proof.pdf").write_bytes(pdf)
+```
+
+This example uses the original PNG. The [contact sheet editor](#make-a-contact-sheet-or-print-one-photo-per-page)
+prepares JPEG copies and flattens transparent areas onto the page color.
+
 ## Reuse the layout with Python or Node.js
 
 Choose **Export project** and unzip it. Open `START.md` and follow either
@@ -204,6 +249,45 @@ These images use repeating patterns. The benefit depends on image content
 and compression settings, and reuse can produce a larger file. The ZIP
 contains the original fixtures, Windows and Linux timings and an optional
 check that renders both versions in Fullbleed, MuPDF and PDFium.
+
+### Compare PNG rendering across two builds { #png-comparison }
+
+A screenshot can have an alpha channel even if every pixel is opaque.
+Fullbleed still decodes those pixels. To see how much decoding affects
+your documents, compare two versions on your own PNGs.
+
+[Download the source comparison and raw results](../assets/png-render-check/project.zip){ .md-button }
+
+Use Python 3.10 or later and a Rust toolchain with Cargo. Extract the ZIP
+and follow `RUN.md` to get the two source checkouts. The default command
+renders three example images and five generated PNGs. To use your own files,
+add `--png` and their paths.
+
+```sh
+python compare_png.py before after --png logo.png screenshot.png
+```
+
+The program builds both versions and prints the median render time for
+each image with stream reuse off and on. It checks that each setting
+produces identical PDF bytes across both builds. Inspect the PDFs in
+`png-results/before/` and `png-results/after/`. Use `--output another-folder`
+for a second run. The output includes HTML copies of your images.
+
+The [2.5 comparison](https://github.com/fullbleed-engine/fullbleed-official/pull/268)
+uses the published 2.5.61 source and a later decoder patch. The
+[development comparison](https://github.com/fullbleed-engine/fullbleed-official/pull/267)
+tests the same change on the development branch.
+
+| Generated 1024 × 768 PNG | 2.5.61 | Patched 2.5 source |
+| --- | ---: | ---: |
+| Opaque RGBA | 233 ms | 153 ms |
+| RGBA with transparency | 407 ms | 273 ms |
+| High-detail RGBA | 1,478 ms | 1,130 ms |
+
+Each entry is the median of 16 timed renders on one Windows x64 computer
+with Rust 1.97.0, release builds and default settings. Each PDF contains
+one image. The timer excludes setup and file writes. The corresponding
+PDFs matched byte for byte. Results depend on the images and hardware.
 
 ## Reproduce the photo comparison
 
