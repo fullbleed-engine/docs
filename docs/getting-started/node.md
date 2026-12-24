@@ -337,10 +337,11 @@ Use `timeoutMs`, `maxPages`, and an `AbortSignal` to bound a job. Limit concurre
 calls to fit your server's memory; each worker's WebAssembly memory ceiling is
 512 MiB. Preview images can use more memory than PDF-only rendering.
 
-Node package 0.4.0 adds a [shared render queue](../guides/node-render-queue.md)
-with active and waiting limits, deadlines that include queue time, cancellation,
-and shutdown. The guide includes a runnable six-invoice batch. Use one queue per
-application process to share the limits across request handlers.
+On a server, share one [render queue](../guides/node-render-queue.md)
+across request handlers. In Node package 0.19.0, you can set `isolation: 'process'`
+once on the queue and share the same limits across tables, HTML and batches.
+[Run the dispatch example](../guides/node-render-queue.md#queue-tables-html-and-batches)
+to generate a ledger, a receipt and two pick lists from fictional orders.
 
 Rendering errors reject with a `FullbleedError` and a code such as `INVALID_INPUT`,
 `MISSING_GLYPHS`, `PAGE_LIMIT`, `TIMEOUT`, or `ABORTED`. Invalid font data is
@@ -373,7 +374,7 @@ Process startup adds latency and memory use. There is no process pool or
 automatic retry; keep concurrency bounded. Application startup flags and
 `NODE_OPTIONS` are not replayed in the child. This option requires a normal
 Node executable and is not an operating-system security sandbox. See the
-[process isolation guide](https://github.com/fullbleed-engine/fullbleed-node/blob/v0.9.0/docs/process-isolation.md)
+[process isolation guide](https://github.com/fullbleed-engine/fullbleed-node/blob/v0.19.0/docs/process-isolation.md)
 for deployment details and the tested failure paths. The Next.js starter uses
 this mode for its PDF route.
 
