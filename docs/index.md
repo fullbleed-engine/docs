@@ -350,6 +350,12 @@ With Pandoc you can [print Word and Markdown files with the same CSS](guides/pan
 
     [Open the editor →](https://fullbleed-engine.github.io/fullbleed-node/csv/) · [Mailing labels](guides/mailing-labels.md) · [CLI and JavaScript](guides/csv-to-pdf.md) · [Python](guides/pandas-to-pdf.md#print-a-csv-or-pasted-spreadsheet)
 
+- **Bulk certificates**
+
+    Turn a class list into one PDF for the printer or a ZIP with one certificate per person. Save the design as a Node.js project for the next class.
+
+    [Make certificates →](https://fullbleed-engine.github.io/fullbleed-node/certificates/) · [Use a spreadsheet](guides/bulk-certificates.md)
+
 - **JSON Resume to PDF**
 
     Edit a résumé, check page breaks and download a PDF, HTML or a runnable Node.js project. Your data stays on your device.

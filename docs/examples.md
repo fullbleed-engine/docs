@@ -9,7 +9,8 @@ hide:
 
 # PDFs to build on. { .example-title }
 
-Preview PDFs, download editable projects or [make a résumé](guides/json-resume-pdf.md). The sample data is fictional.
+Preview PDFs and download editable projects. Try your own data to [make a résumé](guides/json-resume-pdf.md)
+or [print certificates for a class](guides/bulk-certificates.md). The sample data is fictional.
 
 <div class="example-filters" role="group" aria-label="Filter examples by document type" hidden>
 <button type="button" data-example-filter="all" aria-pressed="true" aria-controls="example-catalog">All examples</button>
