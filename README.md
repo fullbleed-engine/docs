@@ -15,10 +15,25 @@ python tools/prepare_css_corpus_site.py site
 python tools/test_conda_channel.py
 python tools/prepare_conda_channel.py site
 python tools/check_site.py site
+python -m pip install -r tools/browser-requirements.txt
+python -m playwright install chromium
+python tools/check_guide_directory.py --site site --out output/guide-directory
 python -m http.server 8000 --directory site
 ```
 
 Changes to `main` build, check internal links and metadata, then deploy through `.github/workflows/docs.yml`. Pull requests run the same build checks without deployment.
+
+## Add a guide
+
+When adding a page under `docs/guides/` or `docs/getting-started/`, link it
+once from `docs/guides/index.md`. Choose its section by task and use
+`data-for` for the environments the example supports. The directory adds
+JavaScript to browser and Node.js examples automatically. Optional
+`data-search` terms can include other names for the same tool.
+
+The browser check compares the visible links with the Markdown files
+while JavaScript is off, then tests the filters, links and history.
+Choose a fresh output directory for each run.
 
 ## Update the Conda channel
 

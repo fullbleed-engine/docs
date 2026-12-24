@@ -16,7 +16,8 @@ hide:
 [Choose your language](#choose-your-language){ .md-button .md-button--primary }
 [Try the PDF playground](playground.md){ .md-button }
 
-Python, Go, Rust, Node.js, C#, PHP and browser JavaScript. One print engine.
+Python, Go, Rust, Node.js, C#, PHP and browser JavaScript.
+[Find a guide by language or framework →](guides/index.md)
 </div>
 <figure markdown>
 [![Northstar Studio invoice with editorial typography, vermilion rules, and a forest-green total panel.](assets/showcase/invoice-1.png)](assets/showcase/invoice.pdf)
@@ -83,7 +84,8 @@ With Pandoc you can [print Word and Markdown files with the same CSS](guides/pan
     [Add HTML to an existing PDF with pdf-lib](guides/pdf-lib-html.md) ·
     [Browser SDK and hosting guide →](guides/browser-pdf.md)
     [React and TypeScript starter →](guides/react-pdf.md)
-    [Vue and TypeScript starter →](guides/vue-pdf.md)
+    [Vue and TypeScript starter →](guides/vue-pdf.md) ·
+    [All browser guides](guides/index.md?stack=browser)
 
 === "Python"
 
@@ -136,6 +138,7 @@ With Pandoc you can [print Word and Markdown files with the same CSS](guides/pan
 
     Building a data app? [Export filtered Streamlit data to a designed PDF](guides/streamlit-pdf.md),
     with a complete app, editable print template and interactive PDF viewer.
+    [All Python guides](guides/index.md?stack=python)
 
 === "Node.js"
 
@@ -179,7 +182,7 @@ With Pandoc you can [print Word and Markdown files with the same CSS](guides/pan
 
     Open `invoice.pdf` or its `invoice.png` preview. This API covers ordinary PDF rendering and previews.
 
-    [Node.js quickstart →](getting-started/node.md) · [Next.js PDF downloads](guides/nextjs-pdf.md)
+    [Node.js quickstart →](getting-started/node.md) · [Next.js PDF downloads](guides/nextjs-pdf.md) · [All Node.js guides](guides/index.md?stack=node)
 
 === "Go"
 
