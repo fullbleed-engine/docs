@@ -68,6 +68,7 @@ Choose a language or search by task. For finished designs, [browse the gallery](
 - [**Mailing labels** <span>Merge a spreadsheet into address labels on Letter or A4 sheets.</span>](mailing-labels.md){ data-for="browser node" data-search="csv mail merge" }
 - [**JSON Resume** <span>Edit a résumé locally and review page breaks before printing.</span>](json-resume-pdf.md){ data-for="browser node" data-search="resume cv" }
 - [**Photo contact sheets** <span>Arrange JPG and PNG files and size them for print.</span>](photos-to-pdf.md){ data-for="browser python node" data-search="images jpeg" }
+- [**Printable itinerary** <span>Print a schedule from JSON with a footer that follows the last stop.</span>](printable-itinerary.md){ data-for="python" data-search="css flexbox flex column route schedule ride card json" }
 - [**Custom paper sizes** <span>Set the dimensions of a shelf card or sign using print CSS.</span>](custom-paper-sizes.md){ data-for="python" data-search="page size" }
 
 ## Data and notebooks

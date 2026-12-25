@@ -89,12 +89,12 @@ With Pandoc you can [print Word and Markdown files with the same CSS](guides/pan
 
 === "Python"
 
-    Install 2.5.61 on standard CPython 3.10–3.15. The
+    Install 2.5.62 on standard CPython 3.10–3.15. The
     [Fullbleed index](getting-started/installation.md#python-stable) provides the
     engine, CLI and fonts in a single wheel for Windows, macOS or Linux.
 
     ```sh
-    python -m pip install -i https://docs.fullbleed.dev/simple fullbleed==2.5.61
+    python -m pip install -i https://docs.fullbleed.dev/simple fullbleed==2.5.62
     python -m fullbleed demo
     ```
 
@@ -211,7 +211,7 @@ With Pandoc you can [print Word and Markdown files with the same CSS](guides/pan
     ```bash
     cargo new invoice-demo
     cd invoice-demo
-    cargo add fullbleed@=2.5.61 --features svg_raster
+    cargo add fullbleed@=2.5.62 --features svg_raster
     ```
 
     Replace `src/main.rs` with:
@@ -412,7 +412,7 @@ Fullbleed uses static HTML/CSS as its layout language. Read the [CSS coverage](c
 
 ## Open source, with inspectable evidence
 
-Fullbleed is [MIT licensed](https://github.com/fullbleed-engine/fullbleed-official/blob/master/LICENSE). In the [2.5.61 release](https://github.com/fullbleed-engine/fullbleed-official/releases/tag/v2.5.61), Rust users can [keep PNG logos and scans compressed](guides/photos-to-pdf.md#png-streams). [Print 300 jobs on one invoice](getting-started/quickstart.md#long-invoice) or [print a 4 × 6 inch pickup ticket](getting-started/quickstart.md#pickup-ticket). [Print a work order](guides/python-components.md#print-a-work-order) with Python components or edit the HTML and CSS in the same download. See the [smaller-PDF before/after check](guides/pdf-size.md) and the [performance report](guides/performance.md) for measured workloads and their limits.
+Fullbleed is [MIT licensed](https://github.com/fullbleed-engine/fullbleed-official/blob/master/LICENSE). The [2.5.62 release](https://github.com/fullbleed-engine/fullbleed-official/releases/tag/v2.5.62) fixes clipped rows and misaligned labels. Try it with an [editable ride itinerary](guides/printable-itinerary.md). Rust users can [keep PNG logos and scans compressed](guides/photos-to-pdf.md#png-streams). [Print 300 jobs on one invoice](getting-started/quickstart.md#long-invoice) or [print a 4 × 6 inch pickup ticket](getting-started/quickstart.md#pickup-ticket). [Print a work order](guides/python-components.md#print-a-work-order) with Python components or edit the HTML and CSS in the same download. See the [smaller-PDF before/after check](guides/pdf-size.md) and the [performance report](guides/performance.md) for measured workloads and their limits.
 
 [Browse the CSS comparison](guides/css-explorer.md) to inspect printed pages and
 download PDFs from all 1,662 fixtures, including failures and disputed references.
