@@ -13,6 +13,10 @@ same template can hold a walking tour, a workshop schedule or a delivery route.
 
 [![A5 Cedar Loop card with six stops from 07:30 to 10:10, distances in kilometres and a regrouping note.](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.62/fullbleed-2.5.62-ride-card.png){ width="420" }](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.62/fullbleed-2.5.62-ride-card.pdf)
 
+To edit just the HTML, [print the card from a terminal](html-to-pdf-cli.md#print-a-six-stop-itinerary)
+or [load the Docker image](docker-html-to-pdf.md). Continue below to generate
+the stops from JSON.
+
 ## Make a card
 
 Extract the ZIP and open the folder containing `render.py`. In a
