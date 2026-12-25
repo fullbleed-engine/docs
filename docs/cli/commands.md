@@ -15,10 +15,10 @@ empty folder. The first run downloads the matching wheel from the
 [Fullbleed index](../getting-started/installation.md#python-stable).
 
 ```sh
-uvx --default-index https://docs.fullbleed.dev/simple fullbleed@2.5.61 demo
+uvx --default-index https://docs.fullbleed.dev/simple fullbleed@2.5.62 demo
 ```
 
-Already installed **Fullbleed 2.5.61** with pip? Use `python -m fullbleed demo`
+Already installed **Fullbleed 2.5.62** with pip? Use `python -m fullbleed demo`
 instead. Both commands create a new `fullbleed-demo` folder. Open
 `fullbleed-demo/output/invoice.pdf`. Select the preview for the sample PDF.
 
@@ -36,7 +36,7 @@ instead. Both commands create a new `fullbleed-demo` folder. Open
 3. From the directory where you created the project, rerun its Python script.
 
 ```sh
-uv run --no-project --default-index https://docs.fullbleed.dev/simple --with fullbleed==2.5.61 fullbleed-demo/report.py
+uv run --no-project --default-index https://docs.fullbleed.dev/simple --with fullbleed==2.5.62 fullbleed-demo/report.py
 ```
 
 With pip, use `python fullbleed-demo/report.py`. With the original three
@@ -59,7 +59,7 @@ Run this from the directory that contains `fullbleed-demo`. It checks for
 content outside the page and missing glyphs with the bundled Inter font.
 
 ```sh
-uvx --default-index https://docs.fullbleed.dev/simple fullbleed@2.5.61 --json verify --html fullbleed-demo/output/invoice.html --css fullbleed-demo/templates/invoice.css --asset "@inter" --fail-on overflow --fail-on missing-glyphs
+uvx --default-index https://docs.fullbleed.dev/simple fullbleed@2.5.62 --json verify --html fullbleed-demo/output/invoice.html --css fullbleed-demo/templates/invoice.css --asset "@inter" --fail-on overflow --fail-on missing-glyphs
 ```
 
 With pip, start with `python -m fullbleed --json verify` and use the same options after `verify`. The
