@@ -13,7 +13,7 @@ Generate a sample invoice on Windows, macOS or Linux with
 [uv](https://docs.astral.sh/uv/). Run this in an empty folder.
 
 ```sh
-uvx --default-index https://docs.fullbleed.dev/simple fullbleed@2.5.62 demo
+uvx --default-index https://docs.fullbleed.dev/simple fullbleed@2.5.63 demo
 ```
 
 Open `fullbleed-demo/output/invoice.pdf`.
@@ -35,11 +35,11 @@ If you [created the Conda environment](../conda.md), activate
 it and skip this pip command.
 
 ```bash
-python -m pip install -i https://docs.fullbleed.dev/simple fullbleed==2.5.62
+python -m pip install -i https://docs.fullbleed.dev/simple fullbleed==2.5.63
 ```
 
 Choose one tab and save its complete example as `hello.py`. These examples are
-checked with Fullbleed **2.5.62**.
+checked with Fullbleed **2.5.63**.
 
 === "HTML/CSS"
 
@@ -159,6 +159,12 @@ at the end of the file and run it again.
 The shop name and status share a flex row. The badge fills its own container
 with `width: 100%`. The customer block uses `height: fit-content` to reserve
 space for the pickup window before the order lines begin.
+
+## Print a folder of PNG images
+
+[Make a PDF contact sheet](../guides/png-contact-sheet.md) with numbered
+captions and six images per page. The Python example keeps transparent
+pixels and adds pages as you add files.
 
 ## Print an itinerary from JSON
 

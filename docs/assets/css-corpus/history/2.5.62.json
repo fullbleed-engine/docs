@@ -1,0 +1,24 @@
+{
+  "schema": "fullbleed.css-corpus-publication.v1",
+  "packageSource": "published",
+  "version": "2.5.62",
+  "shareImagesFrom": "2.5.43",
+  "shareFilesFrom": "2.5.59",
+  "compressReport": true,
+  "archiveUrl": "https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.62/fullbleed-2.5.62-published-css-corpus.zip",
+  "archiveSha256": "44b517ad06c9cac6fcd5c0ce8dacc8a9ba5c75737903d3a22b16267a5a11a0c5",
+  "archiveBytes": 59846684,
+  "wheelSha256": "58dde97afb43175cc1761b130f86c18336dec61ac68c89d339e5eb07718d0779",
+  "wheelFilename": "fullbleed-2.5.62-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+  "upstreamCommit": "0d1e53b6d8174d0a5059a8696c24e62759381f6d",
+  "invocationId": "fullbleed-3bc541db1a544b77b370f1e4ae555e36",
+  "overall": {
+    "score_pct": 99.82,
+    "pass": 1643,
+    "fail": 3,
+    "reference_disputed": 16,
+    "total": 1662
+  },
+  "gatePassed": false,
+  "runUrl": "https://github.com/fullbleed-engine/fullbleed-official/actions/runs/51700085184"
+}
