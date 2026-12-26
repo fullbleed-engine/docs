@@ -15,6 +15,62 @@ PREFIX = 'ironpress-evidence/current/'
 VERDICTS = {'PASS', 'FAIL', 'REFERENCE-DISPUTED'}
 
 
+# Keep historical indexes self-contained. A new publication may refer to
+# identical arrays or maps in a complete, pinned sibling record. The full
+# release archive is still checked independently before any data is shared.
+RECORDS = {
+    'index.json': ('fixtures',),
+    'site-manifest.json': ('sharedImages', 'sharedFiles'),
+}
+
+
+def record_source(folder, version, name):
+    if not isinstance(version, str) or not re.fullmatch(r'\d+\.\d+\.\d+', version) or version == folder.name:
+        raise ValueError('Invalid CSS record version')
+    path = folder.parent / version / name
+    if name not in RECORDS or path.resolve().parent != folder.parent.resolve() / version:
+        raise ValueError('Invalid CSS record location')
+    raw = path.read_bytes()
+    data = json.loads(raw)
+    if name == 'index.json' and data.get('version') != version:
+        raise ValueError('CSS index version mismatch')
+    return data, sha256(raw).hexdigest()
+
+
+def share_records(folder, version, name, data):
+    if not version:
+        return data
+    earlier, digest = record_source(folder, version, name)
+    if not earlier["schema"].endswith(".v1"):
+        raise ValueError("Choose a complete CSS record as the sharing source")
+    result = dict(data)
+    for field in RECORDS[name]:
+        if field not in data or field not in earlier:
+            continue
+        # Compare the serialized values too. Python considers 0 and False
+        # equal, but they must not be interchanged in a published record.
+        if json.dumps(earlier[field]) == json.dumps(data[field]):
+            result[field] = {'$record': version, 'sha256': digest}
+    if result != data:
+        result['schema'] = data['schema'].removesuffix('.v1') + '.v2'
+    return result
+
+
+def read_record(path):
+    data = json.loads(path.read_bytes())
+    for field in RECORDS[path.name]:
+        ref = data.get(field)
+        if not isinstance(ref, dict) or '$record' not in ref:
+            continue
+        source, digest = record_source(path.parent, ref['$record'], path.name)
+        if ref.get('sha256') != digest:
+            raise ValueError('Shared CSS record checksum mismatch')
+        if not source['schema'].endswith('.v1') or field not in source:
+            raise ValueError('Shared CSS records need a complete source')
+        data[field] = source[field]
+    return data
+
+
 def prepare(site, config_path, archive_path=None):
     config = json.loads(config_path.read_text(encoding='utf-8'))
     assert config['schema'] == 'fullbleed.css-corpus-publication.v1'
@@ -161,12 +217,15 @@ def prepare(site, config_path, archive_path=None):
             'fixtures': sorted(fixtures, key=lambda row: row['key'])}
         if config.get('compressReport'):
             index['reportZip'] = True
+        share = config.get('shareRecordsFrom')
+        index = share_records(output, share, 'index.json', index)
         put('index.json', (json.dumps(index, ensure_ascii=False, separators=(',', ':')) + '\n').encode('utf-8'))
     summary = {'schema': 'fullbleed.css-explorer-build.v1', 'archiveSha256': config['archiveSha256'],
         'counts': expected, 'fixtures': len(fixtures), 'files': written,
         'scope': 'Presentation copy of verified published-wheel evidence. Original fixture verdicts, reference metadata, images and PDF bytes are preserved.'}
     for field, older, shared in sources:
         summary[field] = {'version': older.name, 'files': shared}
+    summary = share_records(output, share, 'site-manifest.json', summary)
     (output / 'site-manifest.json').write_text(json.dumps(summary, indent=2) + '\n', encoding='utf-8', newline='\n')
     print(json.dumps({'fixtures': len(fixtures), 'counts': expected, 'files': len(written),
         'bytes': sum(item['bytes'] for item in written.values()), 'gatePassed': provenance['gate_passed']}))
@@ -186,7 +245,7 @@ if __name__ == '__main__':
     for config_path in [*historical, args.config]:
         config = json.loads(config_path.read_text(encoding='utf-8'))
         assert config['version'] not in versions, f'Duplicate published evidence version: {config["version"]}'
-        for option in ('shareImagesFrom', 'shareFilesFrom'):
+        for option in ('shareImagesFrom', 'shareFilesFrom', 'shareRecordsFrom'):
             if option in config:
                 assert config[option] in versions, 'Shared files require an earlier pinned release'
         versions.add(config['version'])

@@ -14,6 +14,8 @@ from urllib.parse import parse_qs, quote, unquote, urlsplit
 from playwright.sync_api import expect, sync_playwright
 from pypdf import PdfReader
 
+from prepare_css_corpus_site import read_record
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -27,12 +29,12 @@ def main():
     publication = json.loads((root / 'assets/css-corpus/published.json').read_text(encoding='utf-8'))
     index_path = f"assets/css-corpus/{publication['version']}/index.json"
     index_bytes = (root / index_path).read_bytes()
-    index = json.loads(index_bytes)
+    index = read_record(root / index_path)
     fixtures = {row['key']: row for row in index['fixtures']}
     # Check every path against the corresponding verified asset, including
     # local fallbacks when just one page differs from a previous package.
     folder = (root / index_path).parent
-    manifest = json.loads((folder / 'site-manifest.json').read_bytes())
+    manifest = read_record(folder / 'site-manifest.json')
     expected_assets = dict(manifest['files'])
     shared_paths = set()
     for option, field in [('shareImagesFrom', 'sharedImages'), ('shareFilesFrom', 'sharedFiles')]:
@@ -123,7 +125,7 @@ def main():
                     response = context.request.get(base + historical_prefix + 'index.json')
                     check('historical index remains byte-identical: ' + historical['version'],
                           response.ok and response.body() == historical_bytes)
-                    historical_index = json.loads(historical_bytes)
+                    historical_index = read_record(root / historical_prefix / 'index.json')
                     assert historical_index['version'] == historical['version']
                     assert historical_index['archiveUrl'] == historical['archiveUrl']
                     historical_indices.append((historical, historical_index))
@@ -329,6 +331,20 @@ def main():
                 expect(page.locator('#ce-detail')).to_contain_text('This preview could not load.')
                 expect(page.get_by_role('link', name='Download Fullbleed PDF')).to_be_visible()
                 check('preview failure preserves the actual PDF download', True)
+
+                if json.loads(index_bytes)['schema'] == 'fullbleed.css-explorer.v2':
+                    source_version = publication['shareRecordsFrom']
+                    pattern = f'**/assets/css-corpus/{source_version}/index.json'
+                    source = (folder.parent / source_version / 'index.json').read_bytes()
+                    # Changing only whitespace preserves valid JSON and all
+                    # fixture values. A client skipping the digest would accept it.
+                    page.route(pattern, lambda route: route.fulfill(
+                        status=200, content_type='application/json', body=source + b'\n'))
+                    page.reload(wait_until='domcontentloaded')
+                    expect(page.locator('#ce-loading')).to_contain_text('The fixture browser could not load')
+                    expect(page.locator('#ce-controls')).to_be_hidden()
+                    check('mismatched shared fixture bytes stop the explorer', True)
+                    page.unroute(pattern)
 
                 page.route('**/' + index_path, lambda route: route.fulfill(status=503, body='Unavailable'))
                 page.reload(wait_until='domcontentloaded')

@@ -6,13 +6,13 @@ description: Create a Python environment for HTML to PDF, render an editable inv
 # Install Fullbleed with Conda
 
 Make your first PDF in a fresh environment. The commands below install
-Python 3.12 and Fullbleed 2.5.62, check the engine and create a sample invoice
+Python 3.12 and Fullbleed 2.5.63, check the engine and create a sample invoice
 you can edit. Start in an empty folder.
 
 === "Conda"
 
     ```sh
-    conda create --solver libmamba -n fullbleed-demo --override-channels -c https://docs.fullbleed.dev/conda -c conda-forge python=3.12 fullbleed=2.5.62
+    conda create --solver libmamba -n fullbleed-demo --override-channels -c https://docs.fullbleed.dev/conda -c conda-forge python=3.12 fullbleed=2.5.63
     conda run -n fullbleed-demo fullbleed doctor --strict
     conda run -n fullbleed-demo fullbleed demo
     ```
@@ -20,7 +20,7 @@ you can edit. Start in an empty folder.
 === "Micromamba"
 
     ```sh
-    micromamba create -n fullbleed-demo --override-channels -c https://docs.fullbleed.dev/conda -c conda-forge python=3.12 fullbleed=2.5.62
+    micromamba create -n fullbleed-demo --override-channels -c https://docs.fullbleed.dev/conda -c conda-forge python=3.12 fullbleed=2.5.63
     micromamba run -n fullbleed-demo fullbleed doctor --strict
     micromamba run -n fullbleed-demo fullbleed demo
     ```
@@ -100,8 +100,9 @@ These commands leave your configured channels unchanged. Keep a single
 installation of Fullbleed in each environment.
 
 Each package contains the native extension, fonts, CLI and Python files
-from the [original release](https://github.com/fullbleed-engine/fullbleed-official/releases/tag/v2.5.62).
-To recreate an older environment, keep `fullbleed=2.5.59` or `fullbleed=2.5.60`
-in your saved `environment.yml`.
-[Check package hashes for all three releases](https://docs.fullbleed.dev/conda/SHA256SUMS)
+from the [original release](https://github.com/fullbleed-engine/fullbleed-official/releases/tag/v2.5.63).
+To recreate an older environment, keep the exact version in your saved
+`environment.yml`, for example `fullbleed=2.5.62`. The channel retains
+2.5.59 through 2.5.63.
+[Check package hashes for all retained releases](https://docs.fullbleed.dev/conda/SHA256SUMS)
 or [inspect the current release’s source wheels](https://docs.fullbleed.dev/conda/packages.json).

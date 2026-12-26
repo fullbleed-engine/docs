@@ -81,7 +81,7 @@ class CondaChannelTests(unittest.TestCase):
 
             with patch.object(channel, "TARGETS", targets), patch.object(channel, "load_release", release):
                 pins = []
-                versions = ("2.5.59", "2.5.60", "2.5.61", "2.5.62")
+                versions = ("2.5.59", "2.5.60", "2.5.61", "2.5.62", "2.5.63")
                 for version in versions:
                     (root / f"fullbleed-{version}-cp310-abi3-win_amd64.whl").write_bytes(wheel(version=version))
                     manifest = {"version": version, "timestamp": 1797952673, "build_number": 0}
@@ -114,7 +114,7 @@ class CondaChannelTests(unittest.TestCase):
                 self.assertEqual(metadata["info"], {"subdir": "win-64", "base_url": channel.PACKAGE_BASE})
                 self.assertEqual(metadata["packages"], entries)
                 for name, row in entries.items():
-                    if row["version"] in ("2.5.61", "2.5.62"):
+                    if row["version"] in versions[2:]:
                         self.assertFalse((platform / name).exists())
                         if row["version"] == versions[-1]:
                             self.assertEqual(public["win-64"]["url"], f"{channel.PACKAGE_BASE}/{name}")

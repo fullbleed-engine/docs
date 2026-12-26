@@ -141,6 +141,25 @@
     renderResults();
     showDetail(params.get('case'));
   }
+  async function readFixtures(record, versions) {
+    if (record.schema === 'fullbleed.css-explorer.v1') return record.fixtures;
+    const ref = record.fixtures;
+    const version = ref?.$record;
+    if (record.schema !== 'fullbleed.css-explorer.v2' || !versions.includes(version)
+      || version === record.version || !/^[0-9a-f]{64}$/.test(ref?.sha256)) {
+      throw new Error('Invalid shared fixture reference');
+    }
+    const source = await fetch(new URL(`${version}/index.json`, versionsUrl));
+    if (!source.ok) throw new Error('Shared fixture index unavailable');
+    const bytes = await source.arrayBuffer();
+    const digest = await crypto.subtle.digest('SHA-256', bytes);
+    const hex = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('');
+    if (hex !== ref.sha256) throw new Error('Shared fixture checksum mismatch');
+    const prior = JSON.parse(new TextDecoder().decode(bytes));
+    if (prior.schema !== 'fullbleed.css-explorer.v1' || prior.version !== version
+      || prior.packageSource !== 'published') throw new Error('Invalid shared fixture index');
+    return prior.fixtures;
+  }
   async function start() {
     const versionsResponse = await fetch(versionsUrl);
     if (!versionsResponse.ok) throw new Error('Package versions unavailable');
@@ -162,7 +181,8 @@
     const response = await fetch(indexUrl);
     if (!response.ok) throw new Error('Fixture index unavailable');
     data = await response.json();
-    if (data.schema !== 'fullbleed.css-explorer.v1' || data.packageSource !== 'published' || data.version !== version
+    data.fixtures = await readFixtures(data, versions.versions);
+    if (data.packageSource !== 'published' || data.version !== version
       || !Array.isArray(data.fixtures) || data.fixtures.length !== data.total) throw new Error('Invalid fixture index');
     fixtures = new Map(data.fixtures.map((f) => [f.key, f]));
     if (fixtures.size !== data.total || data.fixtures.some((f) => !verdicts.includes(f.status))) throw new Error('Invalid verdict inventory');

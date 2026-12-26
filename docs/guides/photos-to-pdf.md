@@ -28,6 +28,10 @@ The editor prepares new JPEGs at 150 ppi for print or 96 ppi for smaller
 files. It flattens transparent areas onto the page color. Keep the originals
 for larger prints, transparency or a different crop.
 
+To keep transparent pixels and the original resolution, [print a folder
+of PNGs with Python](png-contact-sheet.md). The Fullbleed 2.5.63 project
+numbers each image and adds a page every six files.
+
 ## Check a transparent PNG on light and dark backgrounds { #logo-proof }
 
 A white fringe around a logo can disappear on a white page. Place the same
