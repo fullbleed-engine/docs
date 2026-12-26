@@ -1,7 +1,7 @@
 {
   "schema": "fullbleed.laravel-verification.v1",
   "ok": true,
-  "platform": "Linux",
+  "platform": "Windows",
   "checks": [
     "archive hash matches manifest",
     "installed Fullbleed matches starter pin",
@@ -99,9 +99,6 @@
     "php-version exit status",
     "laravel-version exit status",
     "create-renderer-runtime exit status",
-    "POSIX virtual-environment launcher is a symlink",
-    "resolved-launcher-control exit status",
-    "resolving launcher would bypass virtual environment",
     "install-renderer-runtime exit status",
     "setup exit status",
     "setup preserves virtual-environment executable path",
@@ -150,7 +147,7 @@
     "invoice text: 5,400.00",
     "invoice glyph bounds on every page",
     "ready duplicate is 200",
-    "private path unavailable /storage/documents/2b1a66e3-a4bc-46d6-8095-423b6af0a099.pdf",
+    "private path unavailable /storage/documents/c302f230-a947-443f-85a0-52bfe80e01d4.pdf",
     "private path unavailable /.env",
     "private path unavailable /database/database.sqlite",
     "completed-replay exit status",
@@ -210,8 +207,7 @@
     "browser stores no service key",
     "blade-render exit status",
     "native preview produced",
-    "application logs exclude service keys and invoice customer",
-    "matches published sample PDF"
+    "application logs exclude service keys and invoice customer"
   ],
   "pdfs": [
     {
@@ -256,10 +252,6 @@
     },
     {
       "label": "create-renderer-runtime",
-      "exit_code": 0
-    },
-    {
-      "label": "resolved-launcher-control",
       "exit_code": 0
     },
     {
@@ -368,32 +360,32 @@
     "laravel": "Laravel Framework 13.48.0",
     "browser": "153.0.8010.12"
   },
-  "archive_sha256": "4c6773d66d65a0b90119b82d4f3eb488ea7d5ea19c9d036fbb82ac0ae243536b",
+  "archive_sha256": "7ba0a2d09c2f2a3d884c41223327a52f8ade4fe501fb2c9be78e27cf12de52fa",
   "concurrent_responses": [
     {
       "status": 202,
-      "id": "5a7e48d7-d621-4011-842c-6c7a9f99abf7",
+      "id": "389e5660-b3a4-46dd-b396-06620d41f104",
       "state": "queued",
       "retry_after": "2"
     },
     {
       "status": 202,
-      "id": "5a7e48d7-d621-4011-842c-6c7a9f99abf7",
+      "id": "389e5660-b3a4-46dd-b396-06620d41f104",
       "state": "queued",
       "retry_after": "2"
     },
     {
       "status": 202,
-      "id": "5a7e48d7-d621-4011-842c-6c7a9f99abf7",
+      "id": "389e5660-b3a4-46dd-b396-06620d41f104",
       "state": "queued",
       "retry_after": "2"
     },
     {
       "status": 202,
-      "id": "5a7e48d7-d621-4011-842c-6c7a9f99abf7",
+      "id": "389e5660-b3a4-46dd-b396-06620d41f104",
       "state": "queued",
       "retry_after": "2"
     }
   ],
-  "check_count": 209
+  "check_count": 205
 }
