@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" data-runtime="../browser-demo/fullbleed/">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>JSON to PDF invoices · Fullbleed</title>
+  <meta name="description" content="Edit a JSON invoice, preview every page and download the PDF or the working JavaScript project.">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="editor.css">
+  <script type="module" src="editor.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="mark.svg" width="32" height="32" alt="">Fullbleed</div>
+    <nav aria-label="Project">
+      <a id="guide" href="https://docs.fullbleed.dev/guides/javascript-invoice/"><span class="wide">Developer </span>guide <span aria-hidden="true">↗</span></a>
+      <button id="project" title="Includes your current invoice data" disabled><span class="wide">Download project</span><span class="compact">Project ZIP</span> <span aria-hidden="true">↓</span></button>
+    </nav>
+  </header>
+  <main>
+    <section class="edit" aria-labelledby="title">
+      <h1 id="title">JSON to PDF invoice</h1>
+      <p>Edit the data and render in this browser. <span id="privacy">The project ZIP includes your current JSON.</span></p>
+      <div class="examples">
+        <label for="data">Invoice data</label>
+        <div role="group" aria-label="Load example">
+          <button data-example="invoice.json" disabled>3 items</button>
+          <button data-example="launch.json" disabled>24 items</button>
+        </div>
+      </div>
+      <textarea id="data" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="40000" aria-describedby="hint" disabled></textarea>
+      <p id="hint">Enter <code>rateCents</code> as whole cents. <code>12500</code> means $125 per hour.</p>
+      <div class="actions">
+        <button id="render" disabled>Render invoice</button>
+        <a id="download" class="button" download="northstar-invoice.pdf" aria-disabled="true">Download PDF <span aria-hidden="true">↓</span></a>
+      </div>
+      <p id="status" role="status" aria-live="polite">Loading the sample…</p>
+      <noscript>Enable JavaScript to run the editor.</noscript>
+    </section>
+    <section class="output" aria-label="PDF preview">
+      <div class="tools">
+        <span class="label">A4 preview</span>
+        <div class="pages">
+          <button id="previous" aria-label="Previous page" disabled>←</button>
+          <span id="counter" aria-live="polite">– / –</span>
+          <button id="next" aria-label="Next page" disabled>→</button>
+        </div>
+        <button id="zoom" disabled>Enlarge</button>
+      </div>
+      <div class="canvas">
+        <div id="waiting">Preparing preview…</div>
+        <img id="page" hidden alt="">
+      </div>
+    </section>
+  </main>
+  <dialog aria-label="Enlarged invoice preview">
+    <button id="close" autofocus>Close <span aria-hidden="true">×</span></button>
+    <img id="large" alt="">
+  </dialog>
+</body>
+</html>

@@ -189,6 +189,9 @@ for previews and cancellation.
 
 ## Try the browser starter
 
+Have your order data ready? [Make an invoice from JSON](javascript-invoice.md)
+and download a version that runs offline.
+
 The `fullbleed/browser` package entry returns PDF bytes and optional
 PNG previews. Use the Vite starter to try it with your own templates.
 

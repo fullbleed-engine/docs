@@ -264,6 +264,9 @@ and `{{reference}}` in HTML and `{{ink}}` in CSS, with escaped customer text.
 
 ### Add rows to the HTML invoice
 
+For variable-length orders, [fill the invoice from a JSON array](javascript-invoice.md).
+The example calculates totals in cents and includes a 24-item order.
+
 Add `<tr>` rows inside `src/invoice.html`'s `<tbody>` and update both sample
 totals. The HTML template does not calculate amounts. It can continue onto new
 pages with repeated column headings and `Page N of M` footers. Keep the `@page`

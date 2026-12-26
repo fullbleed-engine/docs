@@ -59,6 +59,9 @@ compatibility with the project's `vue-tsc` type checker.
 
 ## Customize the document
 
+To build a table from your order data, [try the JSON invoice](javascript-invoice.md).
+Its JavaScript helper escapes each description and totals the amounts in cents.
+
 Expand **Edit the HTML & CSS** to paste a print template. These edits stay in
 the tab until reload or closing the editor. Keep a layout in the source files:
 

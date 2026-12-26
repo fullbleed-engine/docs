@@ -74,6 +74,9 @@ With Pandoc you can [print Word and Markdown files with the same CSS](guides/pan
     and report, editable templates, previews, cancellation, and PDF downloads.
     Build it with `npm run build` and serve the result as a static site.
 
+    Already have JSON? [Turn line items into an invoice](guides/javascript-invoice.md)
+    and download a working offline project with your data.
+
     Using React? [Print a component with JSX and CSS](guides/react-pdf.md#print-an-existing-react-component),
     [use Tailwind CSS](guides/tailwind-pdf.md) or [edit the workshop ticket](https://fullbleed-engine.github.io/fullbleed-node/react/).
     [Export a TanStack table](guides/tanstack-table-pdf.md), [print a Recharts graph](guides/recharts-pdf.md) or [edit the TypeScript invoice in StackBlitz](assets/react-starter/edit-online.html).
