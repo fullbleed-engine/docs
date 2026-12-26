@@ -138,6 +138,7 @@ nav:
     - JavaScript apps:
       - HTML to PDF without Puppeteer: guides/node-html-to-pdf.md
       - Browser PDF generation: guides/browser-pdf.md
+      - JSON to PDF invoices: guides/javascript-invoice.md
       - React PDF previews: guides/react-pdf.md
       - Vue PDF previews: guides/vue-pdf.md
       - Next.js PDF downloads: guides/nextjs-pdf.md

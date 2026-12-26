@@ -19,6 +19,7 @@ def main():
     parser.add_argument('--kind', choices=['browser', 'react', 'vue'], required=True)
     site = parser.add_mutually_exclusive_group(required=True)
     site.add_argument('--dist', type=Path)
+    site.add_argument('--assets', type=Path, help='Serve all hosted demos from the same assets directory.')
     site.add_argument('--origin', help='URL of the deployed starter, including its path.')
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument('--templates', type=Path)
@@ -50,8 +51,8 @@ def main():
         assert all(case['name'] in reference for case in fixtures)
     server = None
     thread = None
-    if args.dist:
-        root = args.dist.resolve()
+    if args.dist or args.assets:
+        root = (args.assets or args.dist).resolve()
         prefix = '/nested/invoices/'
 
         class Handler(SimpleHTTPRequestHandler):
@@ -82,6 +83,8 @@ def main():
         thread = threading.Thread(target=server.serve_forever, daemon=True)
         thread.start()
         origin = f'http://127.0.0.1:{server.server_port}{prefix}'
+        if args.assets:
+            origin += f'{args.kind}-demo/'
     else:
         origin = args.origin.rstrip('/') + '/'
     records = []
@@ -92,8 +95,11 @@ def main():
             browser = p.chromium.launch(channel='chrome') if args.browser == 'chrome' else getattr(p, args.browser).launch()
             context = browser.new_context(viewport={'width': 1440, 'height': 1000}, accept_downloads=True)
             page = context.new_page()
-            page.on('request', lambda r: network.append({'method': r.method, 'url': r.url}))
+            context.on('request', lambda r: network.append({'method': r.method, 'url': r.url}))
             page.on('pageerror', lambda error: errors.append(str(error)))
+
+            responses = []
+            context.on('response', lambda r: responses.append((r.url, r.status)))
 
             def ready():
                 expect(page.locator('#download')).to_be_enabled(timeout=60000)
@@ -107,6 +113,14 @@ def main():
             try:
                 page.goto(origin + '?design=invoice', wait_until='domcontentloaded')
                 ready()
+                if args.assets:
+                    runtime = f'{prefix}browser-demo/fullbleed/'
+                    if args.kind != 'browser':
+                        assert not (root / f'{args.kind}-demo/fullbleed').exists()
+                    assert page.evaluate("""async () => {
+                        const faces = await document.fonts.load('15px Inter');
+                        return faces.length > 0 && faces.every(font => font.status === 'loaded');
+                    }""")
                 if page.locator('#auto-preview').count():
                     page.locator('#auto-preview').uncheck()
                 page.locator('#template-editor summary').click()
@@ -162,6 +176,16 @@ def main():
                           'cases': records, 'errors': errors, 'nonGetRequests': 0,
                           'sourceSha256': {'html': sha256(original.encode()).hexdigest(), 'css': sha256(css.encode()).hexdigest()},
                           'scope': 'These synthetic invoice records, actual PDF downloads and displayed previews. No universal layout, accessibility, conformance or adoption claim.'}
+                if args.assets:
+                    received = {urlsplit(url).path for url, status in responses if status == 200}
+                    required = {runtime + name for name in ['worker.js', 'engine.wasm', 'fonts/Inter-Variable.ttf',
+                                'fonts/BebasNeue-Regular.ttf', 'fonts/DMSerifDisplay-Regular.ttf',
+                                'fonts/DMSerifDisplay-Italic.ttf']}
+                    assert required <= received, (required - received, responses)
+                    local = f'http://127.0.0.1:{server.server_port}{prefix}'
+                    assert all(url.startswith(local) and status == 200 for url, status in responses
+                               if url.startswith(('http:', 'https:'))), responses
+                    record['sharedRuntime'] = sorted(name for name in received if name.startswith(runtime))
                 (out / 'verification.json').write_text(json.dumps(record, indent=2) + '\n', encoding='utf-8')
             except Exception:
                 page.screenshot(path=str(out / 'failure.png'))

@@ -1160,10 +1160,10 @@ jobs:
           retention-days: 14
       - name: Build the exact React starter ZIP and check its live-preview workflow
         run: |
-          python tools/build_react_starter.py
+          python tools/build_react_starter.py --shared-runtime
           python tools/check_online_starter.py react
-          python tools/check_react_starter.py --dist docs/assets/react-demo --out output/react-starter-ui --browser chrome
-          python tools/check_starter_invoices.py --kind react --dist docs/assets/react-demo --archive docs/assets/react-starter/project.zip --out output/react-starter-ui/invoices --reference docs/assets/react-starter/invoice-verification.json
+          python tools/check_react_starter.py --dist output/react-starter/standalone --out output/react-starter-ui --browser chrome
+          python tools/check_starter_invoices.py --kind react --dist output/react-starter/standalone --archive docs/assets/react-starter/project.zip --out output/react-starter-ui/invoices --reference docs/assets/react-starter/invoice-verification.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -1176,10 +1176,10 @@ jobs:
           retention-days: 14
       - name: Build the exact Vue starter ZIP and check reactive previews
         run: |
-          python tools/build_vue_starter.py
+          python tools/build_vue_starter.py --shared-runtime
           python tools/check_online_starter.py vue
-          python tools/check_vue_starter.py --dist docs/assets/vue-demo --out output/vue-starter-ui --browser chrome
-          python tools/check_starter_invoices.py --kind vue --dist docs/assets/vue-demo --archive docs/assets/vue-starter/project.zip --out output/vue-starter-ui/invoices --reference docs/assets/vue-starter/invoice-verification.json
+          python tools/check_vue_starter.py --dist output/vue-starter/standalone --out output/vue-starter-ui --browser chrome
+          python tools/check_starter_invoices.py --kind vue --dist output/vue-starter/standalone --archive docs/assets/vue-starter/project.zip --out output/vue-starter-ui/invoices --reference docs/assets/vue-starter/invoice-verification.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -1195,6 +1195,26 @@ jobs:
       - name: Check the Python wheel inventory and versioned hash pins
         run: python tools/test_python_wheels.py
       - run: python -m mkdocs build --strict
+      - name: Test starter downloads and offline JSON invoice export from the built site
+        run: |
+          python tools/test_hosted_starter.py
+          for kind in browser react vue; do
+            python tools/check_starter_invoices.py --kind "$kind" --assets site/assets \
+              --archive "docs/assets/$kind-starter/project.zip" --out "output/hosted-invoices/$kind" \
+              --reference "docs/assets/$kind-starter/invoice-verification.json"
+          done
+          python tools/check_json_invoice.py --root site --out output/hosted-invoices/json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hosted-invoices
+          path: |
+            output/hosted-invoices/*/verification.json
+            output/hosted-invoices/*/*.png
+            output/hosted-invoices/*/*.pdf
+            output/hosted-invoices/*/*/browser-*.png
+            output/hosted-invoices/*/*/document.pdf
+          retention-days: 14
       - name: Generate an invoice using the built wheel index
         run: |
           python -m venv output/wheel-env

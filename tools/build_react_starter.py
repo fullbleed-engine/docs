@@ -11,12 +11,15 @@ import subprocess
 import tempfile
 import zipfile
 
+from hosted_starter import install_hosted_demo
 from online_starter import check_online_links, write_online_launcher
 
 ROOT = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--node', default=shutil.which('node'))
 parser.add_argument('--out', type=Path, default=ROOT / 'output/react-starter')
+parser.add_argument('--shared-runtime', action='store_true',
+                    help='Publish with the browser demo runtime and keep the standalone build under --out.')
 args = parser.parse_args()
 if not args.node:
     raise SystemExit('Node.js 22.13+ on 22.x, or Node.js 23.5+ (including 24.x), is required.')
@@ -77,7 +80,8 @@ assert runtime['engineFeatures'] == ['svg_raster']
 for name, expected in runtime['files'].items():
     value = (project / 'dist/fullbleed' / name).read_bytes()
     assert len(value) == expected['bytes'] and digest(value) == expected['sha256']
-site = ROOT / 'docs/assets/react-demo'
+demo = ROOT / 'docs/assets/react-demo'
+site = out / 'standalone' if args.shared_runtime else demo
 shutil.copytree(project / 'dist', site, dirs_exist_ok=True)
 files = {p.relative_to(project / 'dist').as_posix(): digest(p.read_bytes()) for p in (project / 'dist').rglob('*') if p.is_file()}
 assert all(digest((site / name).read_bytes()) == sha for name, sha in files.items())
@@ -92,5 +96,7 @@ record = dict(ok=True, checked_at=datetime.now(timezone.utc).isoformat(),
     fresh_cache=True, empty_user_config=True, files=files,
     guide_tsx_typechecked=True, guide_tsx_sha256=digest(guide_examples[0].encode()),
     scope='Exact downloadable project installed from its registry lockfile, production build, copied runtime hashes, and online launcher generated from the same source files.')
+if args.shared_runtime:
+    record['hosted'] = install_hosted_demo(project, demo, node, env)
 (out / 'verification.json').write_text(json.dumps(record, indent=2) + '\n', encoding='utf-8')
 print(json.dumps(dict(ok=True, files=len(files), package=manifest['package_version'], zip_sha256=manifest['zip_sha256'])))

@@ -1,0 +1,24 @@
+{
+  "customer": "Maple & Finch",
+  "reference": "NS-1042",
+  "items": [
+    {
+      "title": "Discovery & brand workshop",
+      "note": "Positioning, priorities, and a clear creative direction",
+      "hours": 8,
+      "rateCents": 12500
+    },
+    {
+      "title": "Digital design & implementation",
+      "note": "A cohesive visual system, from layout to launch",
+      "hours": 6,
+      "rateCents": 9500
+    },
+    {
+      "title": "Review & studio handoff",
+      "note": "Final refinements, documentation, and delivery",
+      "hours": 2,
+      "rateCents": 15000
+    }
+  ]
+}
