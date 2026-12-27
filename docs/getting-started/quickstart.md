@@ -13,7 +13,7 @@ Generate a sample invoice on Windows, macOS or Linux with
 [uv](https://docs.astral.sh/uv/). Run this in an empty folder.
 
 ```sh
-uvx --default-index https://docs.fullbleed.dev/simple fullbleed@2.5.63 demo
+uvx --default-index https://docs.fullbleed.dev/simple fullbleed@2.5.64 demo
 ```
 
 Open `fullbleed-demo/output/invoice.pdf`.
@@ -35,11 +35,11 @@ If you [created the Conda environment](../conda.md), activate
 it and skip this pip command.
 
 ```bash
-python -m pip install -i https://docs.fullbleed.dev/simple fullbleed==2.5.63
+python -m pip install -i https://docs.fullbleed.dev/simple fullbleed==2.5.64
 ```
 
 Choose one tab and save its complete example as `hello.py`. These examples are
-checked with Fullbleed **2.5.63**.
+checked with Fullbleed **2.5.64**.
 
 === "HTML/CSS"
 
@@ -213,6 +213,8 @@ The statement also has editable `data.json`. The accessible starter uses Python
 components and writes its PDF, previews, and internal validation reports into
 `my-accessible-document/output`. Those checks support authoring and debugging;
 they do not establish independent PDF/UA certification.
+
+Printing several orders? [Share one engine across worker threads](../guides/python-concurrency.md) and compare each PDF with a single-worker run.
 
 ## Bring your own HTML and CSS
 
