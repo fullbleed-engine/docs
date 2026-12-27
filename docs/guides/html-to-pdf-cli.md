@@ -60,7 +60,22 @@ Open a terminal in the extracted folder. In the examples below, replace
 
 ### Build from source
 
-To build with Rust, extract the [source archive for 0.3.1](https://github.com/fullbleed-engine/fullbleed-official/archive/refs/tags/fullbleed-print-v0.3.1.tar.gz)
+To install Fullbleed Print 0.3.1 with an empty Cargo cache, download the
+[offline Rust project](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.3.1/fullbleed-print-0.3.1-rust.zip) and its [SHA-256](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.3.1/fullbleed-print-0.3.1-rust.zip.sha256).
+You need Rust, Cargo and a linker. Extract the ZIP, keep `.cargo` and run
+these commands from `fullbleed-print-0.3.1-rust`.
+
+```sh
+cargo install --frozen --path .
+fullbleed-print --version
+```
+
+Expect `fullbleed-print 0.3.1 (Fullbleed 2.5.62)`. To try it before installing,
+[print the included invoice](../getting-started/rust.md#offline). HTML uses the
+included fonts. [Word and OpenDocument import](pandoc-pdf.md) needs a separate
+Pandoc 3.6 or newer. Markdown works with Pandoc 3.3 or newer.
+
+If you prefer the full repository, extract the [source archive for 0.3.1](https://github.com/fullbleed-engine/fullbleed-official/archive/refs/tags/fullbleed-print-v0.3.1.tar.gz)
 and run `cargo install --locked --path packages/fullbleed-print` from the top
 directory of that checkout. Then use `fullbleed-print` from your PATH.
 [Read the source](https://github.com/fullbleed-engine/fullbleed-official/tree/fullbleed-print-v0.3.1/packages/fullbleed-print).
