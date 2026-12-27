@@ -73,7 +73,7 @@ for the available architectures and how to use Micromamba.
 ## Pin a release for CI
 
 The [2.5.65 requirements file](https://docs.fullbleed.dev/install/2.5.65.txt)
-pins the version and lists the allowed SHA-256 hashes for all 15 wheels.
+pins the version and lists the allowed SHA-256 hashes for all 16 wheels.
 Review it and commit a copy for repeatable builds. Run it in a separate
 pip command because it disables other package indexes and source builds.
 
@@ -109,7 +109,7 @@ alongside `pyproject.toml` to share the resolved version with your team.
 ## Windows wheels for 2.5.56 { #windows-256 }
 
 If your project needs exactly 2.5.56, install it from the same index.
-The following command works across the [supported platforms](#published-platforms).
+This version predates the Linux RISC-V wheel.
 
 ```sh
 python -m pip install -i https://docs.fullbleed.dev/simple fullbleed==2.5.56
@@ -159,9 +159,23 @@ python -m pip install -i https://docs.fullbleed.dev/simple fullbleed==2.5.65
 | Windows | x86-64, x86, ARM64 |
 | macOS | Intel, Apple silicon |
 | Linux, manylinux2014 | x86-64, x86, ARM64, ARMv7, s390x, ppc64le |
+| Linux, glibc 2.39 or later | RISC-V 64-bit (`riscv64`), starting with 2.5.65 |
 | Linux, musllinux 1.2 | x86-64, x86, ARM64, ARMv7 |
 
-The stable-ABI wheels cover supported CPython versions. For an unsupported target, a source build requires Rust; [source build instructions](https://github.com/fullbleed-engine/fullbleed-official#install) are in the engine repository.
+### Linux on RISC-V { #riscv64 }
+
+Use the [pip command above](#python-stable) on a 64-bit RISC-V system.
+Check for `riscv64` with `uname -m` and glibc 2.39 or newer with
+`getconf GNU_LIBC_VERSION`. The wheel includes the native extension, so
+you can install it without a Rust toolchain.
+
+The [2.5.65 checks](https://github.com/fullbleed-engine/fullbleed-official/actions/runs/52172767822)
+installed the wheel offline on CPython 3.10 and 3.13 under QEMU.
+[Download the checksum, build reports and sample PDF and PNG files](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.65/fullbleed-2.5.65-riscv64-verification.zip).
+
+For a platform without a matching wheel, follow the
+[source build instructions](https://github.com/fullbleed-engine/fullbleed-official#install)
+in the engine repository.
 
 <span id="python-315-preview"></span>
 
