@@ -57,7 +57,8 @@ class PythonWheelTests(unittest.TestCase):
                                  f"/releases/download/v{path.stem}/{name}#sha256={digest}"),
                         "data-requires-python": ">=3.10",
                     }
-            self.assertEqual(len(set(hashes)), 15)
+            expected_count = 16 if tuple(map(int, path.stem.split("."))) >= (2, 5, 65) else 15
+            self.assertEqual(len(set(hashes)), expected_count)
             pins = (self.site / "install" / f"{path.stem}.txt").read_text(encoding="ascii")
             self.assertEqual(pins.replace(" \\\n    ", " ").splitlines(), [
                 "--no-index", "--only-binary :all:", "--require-hashes",
@@ -66,6 +67,24 @@ class PythonWheelTests(unittest.TestCase):
             ])
         self.assertEqual(len(links), len(expected))
         self.assertEqual(dict(links), expected)
+
+    def test_riscv64_wheel_starts_at_2_5_65(self):
+        target = "manylinux_2_39_riscv64"
+        for version, required in [("2.5.64", False), ("2.5.65", True)]:
+            with self.subTest(version=version):
+                path = self.root / f"{version}.json"
+                source = self.releases / path.name
+                name = f"fullbleed-{version}-cp310-abi3-{target}.whl"
+                _, wheels = load_release(source)
+                self.assertEqual(name in wheels, required)
+                data = json.loads(source.read_bytes())
+                if required:
+                    del data["files"][name]
+                else:
+                    data["files"][name] = {"size": 1, "sha256": "a" * 64}
+                path.write_text(json.dumps(data), encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "missing distribution"):
+                    load_release(path)
 
     def test_incomplete_or_malformed_inventory_never_publishes(self):
         path = self.root / "2.5.57.json"

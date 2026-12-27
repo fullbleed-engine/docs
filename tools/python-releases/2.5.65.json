@@ -36,6 +36,11 @@
       "size": 7871183,
       "sha256": "a61dcfe9f8f4a7c02aa2da2dbb7f0996f0f1d5be390000b815937e08d735df41"
     },
+    "fullbleed-2.5.65-cp310-abi3-manylinux_2_39_riscv64.whl": {
+      "size": 7594264,
+      "sha256": "f0ba3d4dca8a87433e399b8af9debfdbb2d0002834898828527423f0da501eb1",
+      "run_id": 52172767822
+    },
     "fullbleed-2.5.65-cp310-abi3-musllinux_1_2_aarch64.whl": {
       "size": 7423730,
       "sha256": "906422d129000cc90982ff9d098d13832648f7cb280b3af09cdc017574bfdae5"

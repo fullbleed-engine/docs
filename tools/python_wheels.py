@@ -9,7 +9,7 @@ from pathlib import Path
 TOOLS = Path(__file__).resolve().parent
 RELEASES = "https://github.com/fullbleed-engine/fullbleed-official/releases/download"
 INDEX = "https://docs.fullbleed.dev/simple"
-# The full cp310-abi3 set. Require review when any supported target or ABI changes.
+# Targets shared by every release in the index.
 PLATFORMS = {
     "win_amd64": "Windows · x86-64",
     "win_arm64": "Windows · ARM64",
@@ -41,15 +41,18 @@ def load_release(path: Path) -> tuple[str, dict]:
     # Inventories also record the sdist. Never trigger a source build on a
     # platform without a compatible prebuilt wheel.
     files = data["files"]
+    platforms = PLATFORMS.copy()
+    if tuple(map(int, version.split("."))) >= (2, 5, 65):
+        platforms["manylinux_2_39_riscv64"] = "Linux · glibc 2.39+ · riscv64"
     expected = {f"fullbleed-{version}-cp310-abi3-{platform}.whl": platform
-                for platform in PLATFORMS}
+                for platform in platforms}
     if set(files) != set(expected) | {f"fullbleed-{version}.tar.gz"}:
         raise ValueError(f"Unexpected or missing distribution in {path.name}")
     for name, record in files.items():
         if (not re.fullmatch("[0-9a-f]{64}", record["sha256"])
                 or type(record["size"]) is not int or record["size"] < 1):
             raise ValueError(f"Invalid distribution metadata for {name}")
-    return version, {name: {**files[name], "target": PLATFORMS[platform]}
+    return version, {name: {**files[name], "target": platforms[platform]}
                      for name, platform in expected.items()}
 
 
