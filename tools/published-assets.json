@@ -1,9 +1,9 @@
 {
   "schema": "fullbleed.docs-published-assets.v1",
   "base_url": "https://docs.fullbleed.dev/",
-  "source_commit": "59b76cf5cf9a06fd77a6ff3c683d6f929f6d72b5",
-  "source_run": 52010437842,
-  "deployment_id": 8870041993,
+  "source_commit": "9fad198729a1d4b25d09d47283584bc99f942dea",
+  "source_run": 52027189686,
+  "deployment_id": 8872101752,
   "files": [
     {
       "path": "assets/browser-demo/assets/index-1CrfmytV.css",
@@ -98,7 +98,7 @@
     {
       "path": "assets/node/guide-verification.json",
       "bytes": 5733,
-      "sha256": "e46accff6b2dce00207aa9fa59d3f52e9aaab042c96ba468ed2ed1d14cf599dc"
+      "sha256": "6684f1781759ac5ce9b30c0c6c9e26936f64bf48e01f1725d41f62fb4f93ffc4"
     },
     {
       "path": "assets/playground/build.json",
@@ -128,7 +128,7 @@
     {
       "path": "assets/playground/node-project-verification.json",
       "bytes": 96230,
-      "sha256": "af8bb71641815b2f5b0777870a5b88de9337aea0fab4f6c5ab148782a69cbeca"
+      "sha256": "966bf50d37d89c1eb1a922be4adfa9e4103cea11ab6334c9c46e235025bd1a35"
     },
     {
       "path": "assets/playground/page-font-verification.json",
@@ -138,7 +138,7 @@
     {
       "path": "assets/playground/project-verification.json",
       "bytes": 93187,
-      "sha256": "8731941b0258cef06e92da555ccda31f820e2f26720f29fa314a9a992b274d50"
+      "sha256": "9a4e4af28078148d03b8d8c0d2568518f9163e07f97183c007a0076c197a208a"
     },
     {
       "path": "assets/playground/radial-gradient-verification.json",
@@ -148,7 +148,7 @@
     {
       "path": "assets/playground/verification.json",
       "bytes": 170635,
-      "sha256": "31c8e6418a8855657a8bbb9b97779b2eb4bb0384a05b107521bd8f97f70e4a65"
+      "sha256": "fe3a6a5a46647a4b20972e122e4ce1f5bd2fa52494a1b99529921f8a25fef4b6"
     },
     {
       "path": "assets/playground/wasi/debug.js",
@@ -191,14 +191,14 @@
       "sha256": "0db0f42ba330749a7b05095ea1fd0ff63fd2b30e84cead30fe4c28359d15f194"
     },
     {
-      "path": "assets/react-demo/assets/index-4lTmXce8.css",
-      "bytes": 9341,
-      "sha256": "e5d40a5aa1ab79dece82b1bd8f79fb0375af6e0b705240b7bbce62150173042e"
+      "path": "assets/react-demo/assets/index-BhHq_-_r.js",
+      "bytes": 285410,
+      "sha256": "0857620650f077d25fde1c463a060ccc4409981822698ccd855808ac431ffe78"
     },
     {
-      "path": "assets/react-demo/assets/index-JdoDRXNU.js",
-      "bytes": 285394,
-      "sha256": "7ea94ac015d7c1628713bac90fe592b4da1f8321d7885826cbb8014d87f691bf"
+      "path": "assets/react-demo/assets/index-DlqE5-0y.css",
+      "bytes": 9357,
+      "sha256": "511d36c878dcb93832938b54a1910ec8b8d34863b0a1b8e55073667800844334"
     },
     {
       "path": "assets/react-demo/favicon.svg",
@@ -206,74 +206,9 @@
       "sha256": "14e54700b07ee8762556b4fdeb1b406bfc79492bc1d6958e3f97dbd83c2cd0d0"
     },
     {
-      "path": "assets/react-demo/fullbleed/LICENSE.txt",
-      "bytes": 1079,
-      "sha256": "36a2115938f6e68cf0d87eccff7a6a3e57c17017e909cbd640d51aff1fa0c5a9"
-    },
-    {
-      "path": "assets/react-demo/fullbleed/THIRD_PARTY_NOTICES.txt",
-      "bytes": 81572,
-      "sha256": "7fd439fafc65de4bc5bda7518050c17c57ed650bfe2214e6a183bc14610d3777"
-    },
-    {
-      "path": "assets/react-demo/fullbleed/build.json",
-      "bytes": 1875,
-      "sha256": "2e1e72cb591351494711cdbbfe6111f388e43456c4997326f8b2be48fe172578"
-    },
-    {
-      "path": "assets/react-demo/fullbleed/client.js",
-      "bytes": 12639,
-      "sha256": "ef500e3d4194f690c4cbb52aa9c807bab8401ba47faff7b961c4fc2bfa472d1d"
-    },
-    {
-      "path": "assets/react-demo/fullbleed/engine.wasm",
-      "bytes": 5741331,
-      "sha256": "8a4d5ee825ce641ea0588f85624dc78197cc3b3285b46d7f423438220dc24371"
-    },
-    {
-      "path": "assets/react-demo/fullbleed/fonts/BebasNeue-OFL.txt",
-      "bytes": 4337,
-      "sha256": "72082f6cb4d04be2ecf7cc7d9e1e7d73787f0af8a5a278a47cade70c16b78341"
-    },
-    {
-      "path": "assets/react-demo/fullbleed/fonts/BebasNeue-Regular.ttf",
-      "bytes": 61400,
-      "sha256": "08e4623805102d819f58601e46e345648846075e363b2ceb23313c2d1c83ec73"
-    },
-    {
-      "path": "assets/react-demo/fullbleed/fonts/DMSerifDisplay-Italic.ttf",
-      "bytes": 71208,
-      "sha256": "df74c0ac387baeaeb0fe4f2324e1668e6a3ed8c09cd9796fe162c71753e19e45"
-    },
-    {
-      "path": "assets/react-demo/fullbleed/fonts/DMSerifDisplay-OFL.txt",
-      "bytes": 4512,
-      "sha256": "aa49c876a28d8c0b0a3027d6c25b9c607eee8c0fb96165011d42a6ace1408fe1"
-    },
-    {
-      "path": "assets/react-demo/fullbleed/fonts/DMSerifDisplay-Regular.ttf",
-      "bytes": 76580,
-      "sha256": "8cc3643535edf039aa5d95440a8542735e9197e4f4b8d9303e980fefbf5ab616"
-    },
-    {
-      "path": "assets/react-demo/fullbleed/fonts/Inter-OFL.txt",
-      "bytes": 4377,
-      "sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57"
-    },
-    {
-      "path": "assets/react-demo/fullbleed/fonts/Inter-Variable.ttf",
-      "bytes": 876576,
-      "sha256": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031"
-    },
-    {
-      "path": "assets/react-demo/fullbleed/worker.js",
-      "bytes": 52165,
-      "sha256": "a36dd703d6ec922172748a8c1bae8b8368b20c1d2b72b9f77f6a349fbe6a9b9f"
-    },
-    {
       "path": "assets/react-demo/index.html",
       "bytes": 707,
-      "sha256": "10180ad9fb6944b4cd17a64a908a477cc9c856fa1b4006bad2b0731a193abb2f"
+      "sha256": "51465086f152476c0f1c0634f7b147db49544f1c7adad8844440f234c431478d"
     },
     {
       "path": "assets/react-starter/edit-online.html",
@@ -281,14 +216,14 @@
       "sha256": "1afd00b0496286790e7b001ce2de6f44c012826c6ee25c3967b1cb56c07a8c42"
     },
     {
-      "path": "assets/vue-demo/assets/index-Bx6vHxzy.js",
-      "bytes": 101109,
-      "sha256": "ba40b72736a8559e1e48c7f6eaff96fc170c3121cd162ba5c48330f842936c52"
+      "path": "assets/vue-demo/assets/index-BIt2Pmei.js",
+      "bytes": 101125,
+      "sha256": "09b8ca8ad0a28f83f4bc1dd839f39e912a2fb77cd298dc6b9252f6c00ef0e6dc"
     },
     {
-      "path": "assets/vue-demo/assets/index-DNgK7jc7.css",
-      "bytes": 8452,
-      "sha256": "06fb5aeac33f1494ac75aca2aa69bf6f826e11061cfe508afcf428fd869c2ddd"
+      "path": "assets/vue-demo/assets/index-CTWQ-X_2.css",
+      "bytes": 8468,
+      "sha256": "3fe5fd406bb129e0800777f3d2883689da26631556feeca5ccf0363f685e6bcc"
     },
     {
       "path": "assets/vue-demo/favicon.svg",
@@ -296,74 +231,9 @@
       "sha256": "14e54700b07ee8762556b4fdeb1b406bfc79492bc1d6958e3f97dbd83c2cd0d0"
     },
     {
-      "path": "assets/vue-demo/fullbleed/LICENSE.txt",
-      "bytes": 1079,
-      "sha256": "36a2115938f6e68cf0d87eccff7a6a3e57c17017e909cbd640d51aff1fa0c5a9"
-    },
-    {
-      "path": "assets/vue-demo/fullbleed/THIRD_PARTY_NOTICES.txt",
-      "bytes": 81572,
-      "sha256": "7fd439fafc65de4bc5bda7518050c17c57ed650bfe2214e6a183bc14610d3777"
-    },
-    {
-      "path": "assets/vue-demo/fullbleed/build.json",
-      "bytes": 1875,
-      "sha256": "2e1e72cb591351494711cdbbfe6111f388e43456c4997326f8b2be48fe172578"
-    },
-    {
-      "path": "assets/vue-demo/fullbleed/client.js",
-      "bytes": 12639,
-      "sha256": "ef500e3d4194f690c4cbb52aa9c807bab8401ba47faff7b961c4fc2bfa472d1d"
-    },
-    {
-      "path": "assets/vue-demo/fullbleed/engine.wasm",
-      "bytes": 5741331,
-      "sha256": "8a4d5ee825ce641ea0588f85624dc78197cc3b3285b46d7f423438220dc24371"
-    },
-    {
-      "path": "assets/vue-demo/fullbleed/fonts/BebasNeue-OFL.txt",
-      "bytes": 4337,
-      "sha256": "72082f6cb4d04be2ecf7cc7d9e1e7d73787f0af8a5a278a47cade70c16b78341"
-    },
-    {
-      "path": "assets/vue-demo/fullbleed/fonts/BebasNeue-Regular.ttf",
-      "bytes": 61400,
-      "sha256": "08e4623805102d819f58601e46e345648846075e363b2ceb23313c2d1c83ec73"
-    },
-    {
-      "path": "assets/vue-demo/fullbleed/fonts/DMSerifDisplay-Italic.ttf",
-      "bytes": 71208,
-      "sha256": "df74c0ac387baeaeb0fe4f2324e1668e6a3ed8c09cd9796fe162c71753e19e45"
-    },
-    {
-      "path": "assets/vue-demo/fullbleed/fonts/DMSerifDisplay-OFL.txt",
-      "bytes": 4512,
-      "sha256": "aa49c876a28d8c0b0a3027d6c25b9c607eee8c0fb96165011d42a6ace1408fe1"
-    },
-    {
-      "path": "assets/vue-demo/fullbleed/fonts/DMSerifDisplay-Regular.ttf",
-      "bytes": 76580,
-      "sha256": "8cc3643535edf039aa5d95440a8542735e9197e4f4b8d9303e980fefbf5ab616"
-    },
-    {
-      "path": "assets/vue-demo/fullbleed/fonts/Inter-OFL.txt",
-      "bytes": 4377,
-      "sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57"
-    },
-    {
-      "path": "assets/vue-demo/fullbleed/fonts/Inter-Variable.ttf",
-      "bytes": 876576,
-      "sha256": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031"
-    },
-    {
-      "path": "assets/vue-demo/fullbleed/worker.js",
-      "bytes": 52165,
-      "sha256": "a36dd703d6ec922172748a8c1bae8b8368b20c1d2b72b9f77f6a349fbe6a9b9f"
-    },
-    {
       "path": "assets/vue-demo/index.html",
       "bytes": 695,
-      "sha256": "d2c0f049c0c0ab42fef267881252ee71cce2752e7ea92ae63623ebc29aa14a62"
+      "sha256": "09d8bc4bb9cfef884e964053fdfd5e93dbfa6abbd871a2b1802cd59d26987fbc"
     },
     {
       "path": "assets/vue-starter/edit-online.html",
