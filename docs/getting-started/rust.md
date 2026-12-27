@@ -1,6 +1,6 @@
 ---
 title: Generate PDFs from Rust with HTML and CSS
-description: Use the published Fullbleed Rust crate to render HTML/CSS into a PDF, register explicit fonts, and generate PNG previews. Includes runnable invoice and report examples.
+description: Render HTML and CSS to PDF in Rust. Try a project with fonts and dependencies included, build an invoice with Cargo offline and preview the saved PDF.
 search:
   boost: 2
 ---
@@ -12,6 +12,7 @@ you do not need Python or a browser to render them.
 
 For editable invoice and report templates with fonts included,
 [start with the complete Rust project](#render-a-designed-invoice-or-report).
+For a first build without registry access, [print an invoice with Cargo offline](#offline).
 For a host without WASI, [build a Rust PDF module for WebAssembly](#make-a-pdf-in-bare-webassembly).
 
 ## Create your first PDF
@@ -123,6 +124,42 @@ The three examples produced the same PDF bytes with
 
 From the extracted folder, run `cargo run --locked --release`.
 Change `USD 48.00` and run it again to update `receipt.pdf`.
+
+## Print an invoice with Cargo offline { #offline }
+
+[Download the offline Rust project](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.3.1/fullbleed-print-0.3.1-rust.zip){ .md-button .md-button--primary }
+[View the PDF](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.3.1/invoice.pdf){ .md-button }
+
+The ZIP includes the Northstar HTML and CSS, four fonts, Fullbleed 2.5.62 and
+all five dependencies from the CLI lockfile. You need a Rust toolchain with a
+linker. The first build compiles the renderer. Cargo can start with an empty
+cache.
+
+Extract the ZIP, keep the hidden `.cargo` directory and open a terminal in
+`fullbleed-print-0.3.1-rust` next to `Cargo.toml`.
+
+```sh
+cargo run --frozen --example invoice
+```
+
+Open `northstar/invoice.pdf` and `northstar/invoice.png`. You should see a single
+A4 page with a total of USD 1,870.00. The [Rust example](https://github.com/fullbleed-engine/fullbleed-official/blob/master/examples/rust-offline/invoice.rs)
+registers the fonts, checks for missing glyphs and renders the preview from the
+saved PDF at 96 dpi.
+
+In `assets/invoice.html`, change `Maple &amp; Finch` to `Pine &amp; Finch`.
+Change `#f8f5ec` to `#ffffff` in `assets/invoice.css`, then run
+
+```sh
+cargo run --frozen --example invoice -- revised
+```
+
+Compare `revised/invoice.png` with the original. Use a new folder for each
+revision. This example expects one page and uses fixed amounts.
+
+[Check the ZIP’s SHA-256](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.3.1/fullbleed-print-0.3.1-rust.zip.sha256) ·
+[Build and test the project](https://github.com/fullbleed-engine/fullbleed-official/tree/master/examples/rust-offline) ·
+[Install the CLI from the same folder](../guides/html-to-pdf-cli.md#build-from-source)
 
 ## Render a designed invoice or report
 

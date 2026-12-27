@@ -52,7 +52,7 @@ Choose a language or search by task. For finished designs, [browse the gallery](
 - [**Command line** <span>Print local HTML and CSS with Fullbleed Print.</span>](html-to-pdf-cli.md){ data-for="cli" data-search="homebrew scoop standalone" }
 - [**HTML to PDF in Docker** <span>Print an itinerary or pipe your HTML through a local container.</span>](docker-html-to-pdf.md){ data-for="cli" data-search="stdin stdout linux arm64 container" }
 - [**Go quickstart** <span>Run a sample invoice and create PDF bytes and PNG previews.</span>](../getting-started/go.md){ data-for="go" data-search="go run" }
-- [**Rust quickstart** <span>Render HTML with the published crate and register fonts.</span>](../getting-started/rust.md){ data-for="rust" data-search="crate" }
+- [**Rust quickstart** <span>Print an invoice with Cargo offline or add the library to an app.</span>](../getting-started/rust.md){ data-for="rust" data-search="crate offline cargo invoice" }
 - [**C# and .NET quickstart** <span>Install the NuGet package and run an example with HTML or components.</span>](../getting-started/dotnet.md){ data-for="dotnet" data-search="asp" }
 - [**PHP quickstart** <span>Print a repair ticket, then try a Laravel Blade view.</span>](php-pdf.md){ data-for="php" data-search="composer" }
 - [**Install Python wheels** <span>Choose pip, uv or Conda for Windows, macOS or Linux.</span>](../getting-started/installation.md){ data-for="python cli" data-search="anaconda conda forge" }
