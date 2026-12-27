@@ -7,6 +7,32 @@ python -m fullbleed init my-report
 python -m fullbleed assets list --json
 ```
 
+## Render without a temporary image file
+
+Call `AssetBundle.add_bytes("mark.svg", logo, "svg")` with a Python `bytes`
+value. Register the bundle before rendering. On Fullbleed 2.5.65, use
+`render_pdf_bundled_assets` and `render_image_pages_bundled_assets` to
+reject image reads from disk. [Print a tram ticket in Python or Rust](../guides/bundled-assets.md).
+
+## Print color symbols
+
+A font can contain several colored layers for a single character. Use a
+local TrueType font with COLR and CPAL tables, and give each important
+symbol a label. Fullbleed 2.5.65 can paint solid layers from COLR v0 and
+some COLR v1 glyphs in ordinary text with the default PDF profile.
+
+The [A5 packing list](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.65/packing-list.pdf)
+uses a parcel, check mark and receipt from Noto COLRv1 v2.051. The
+Windows PDF went from 4,995,708 bytes on 2.5.64 to 23,917 bytes on 2.5.65.
+The earlier file showed three blank spaces. The new file paints all three
+symbols. [Run the example](https://github.com/fullbleed-engine/fullbleed-official/tree/master/examples/color_glyphs)
+or [inspect the measurements](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.65/build-checks.json).
+
+Some paints, including gradients, can still leave a blank. One unsupported
+glyph can cause the full font to remain embedded. Check the final PDF in
+your target reader. PDFium displayed these three symbols but omitted them
+from extracted text. PyMuPDF and pypdf recovered all three.
+
 ## Register a font
 
 ```python
