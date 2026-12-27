@@ -102,6 +102,7 @@ nav:
       - Variable-data documents: guides/bank-statements.md
     - Complete HTML documents: guides/complete-html.md
     - Print PDFs with Python threads: guides/python-concurrency.md
+    - Render with images in memory: guides/bundled-assets.md
     - PNG contact sheet in Python: guides/png-contact-sheet.md
     - Printable itinerary from JSON: guides/printable-itinerary.md
     - Custom paper sizes and print CSS: guides/custom-paper-sizes.md
