@@ -63,12 +63,25 @@ def extract_project(archive, root, data):
         assert {'engine.wasm', 'worker.js', 'client.js', 'THIRD_PARTY_NOTICES.txt', 'LICENSE.txt'} <= manifest['files'].keys()
         expected = {'invoice.js', 'editor.js', 'editor.css', 'invoice.html.txt', 'invoice.css', 'README.txt',
                     'index.html', 'mark.svg', 'current.json', 'invoice.json', 'launch.json', 'project.js',
-                    'zip-store.js', 'fullbleed/build.json'}
+                    'node-project.json', 'zip-store.js', 'fullbleed/build.json'}
         assert names == expected | {'fullbleed/' + name for name in manifest['files']}
         for name, info in manifest['files'].items():
             raw = bundle.read('fullbleed/' + name)
             assert len(raw) == info['bytes'] and sha256(raw).hexdigest() == info['sha256']
         bundle.extractall(root)
+
+
+def verify_node_archive(archive, data):
+    manifest = json.loads((ROOT / 'docs/assets/node/project.json').read_bytes())
+    with ZipFile(archive) as z:
+        assert z.testzip() is None
+        assert sorted(z.namelist()) == sorted(manifest['files'])
+        for name, expected in manifest['files'].items():
+            if name == 'invoice.json':
+                assert json.loads(z.read(name)) == data
+            else:
+                assert sha256(z.read(name)).hexdigest() == expected['sha256'], name
+    return digest(archive)
 
 
 def check(browser, url, out, prior=None):
@@ -108,6 +121,11 @@ def check(browser, url, out, prior=None):
         event.value.save_as(out / name)
         return out / name
 
+    def open_json(source):
+        with page.expect_file_chooser() as chooser:
+            page.locator('#open-json').click()
+        chooser.value.set_files(dict(name='import.json', mimeType='application/json', buffer=source))
+
     try:
         page.goto(url, wait_until='domcontentloaded')
         ready()
@@ -116,6 +134,8 @@ def check(browser, url, out, prior=None):
             assert data == prior['data']
             assert digest(download('#download', 'roundtrip.pdf')) == prior['edited']['pdfSha256']
             assert digest(download('#project', 'roundtrip.zip')) == prior['zipSha256']
+            assert digest(download('#node-project', 'offline-node.zip')) == prior['nodeZipSha256']
+            assert json.loads(download('#save-json', 'offline.json').read_bytes()) == data
             # Run the exact code block and order printed in the guide.
             guide = (ROOT / 'docs/guides/javascript-invoice.md').read_text(encoding='utf-8')
             module, = re.findall(r'```js\n(.*?)```', guide, re.S)
@@ -143,7 +163,16 @@ def check(browser, url, out, prior=None):
         expect(page.locator('dialog')).to_be_visible()
         page.keyboard.press('Escape')
         expect(page.locator('dialog')).not_to_be_visible()
-        page.locator('[data-example="launch.json"]').click()
+        saved = download('#save-json', 'saved.json')
+        assert json.loads(saved.read_bytes()) == data
+        for invalid in [b'{', b'{"items":[]}', b' ' * 40001, b' ' * 120001]:
+            open_json(invalid)
+            expect(page.locator('#status')).to_contain_text('Could not open file.')
+            assert json.loads(field.input_value()) == data and pdf.get_attribute('href')
+            expect(page.locator('#node-project')).to_be_enabled()
+        assert digest(download('#download', 'after-invalid.pdf')) == short['pdfSha256']
+        open_json((SAMPLES / 'launch.json').read_bytes())
+        expect(page.locator('#counter')).to_have_text('1 / 3', timeout=60000)
         ready()
         long = verify_invoice(download('#download', 'long.pdf'), json.loads(field.input_value()))
         assert long['pages'] == 3 and long['items'] == 24 and long['cents'] == 1095000
@@ -157,26 +186,37 @@ def check(browser, url, out, prior=None):
         expect(page.locator('#next')).to_be_disabled()
         page.locator('#previous').click()
         expect(page.locator('#counter')).to_have_text(f'{long["pages"] - 1} / {long["pages"]}')
+        open_json(saved.read_bytes())
+        expect(page.locator('#counter')).to_have_text('1 / 1', timeout=60000)
+        assert digest(download('#download', 'restored.pdf')) == short['pdfSha256']
+        page.locator('[data-example="launch.json"]').click()
+        ready()
+        assert digest(download('#download', 'long-example.pdf')) == long['pdfSha256']
         page.locator('[data-example="invoice.json"]').click()
+        ready()
         for invalid in ['{', '{"items":[]}', json.dumps({**data, 'items': [dict(data['items'][0], hours=1.5)]}),
                         json.dumps({**data, 'items': [dict(data['items'][0], rateCents=-1)]})]:
             field.fill(invalid)
             render.click()
             expect(field).to_have_attribute('aria-invalid', 'true')
-            expect(page.locator('#project')).to_be_disabled()
+            for selector in ('#project', '#node-project', '#save-json'):
+                expect(page.locator(selector)).to_be_disabled()
             assert not pdf.get_attribute('href')
         data['customer'] = 'A & B <Test> {{rows}}'
         data['items'][0]['rateCents'] = 10001
         field.fill(json.dumps(data))
+        expect(page.locator('#node-project')).to_be_disabled()
         render.click()
         ready()
         edited = verify_invoice(download('#download', 'edited.pdf'), data)
         assert edited['cents'] == 167008
+        assert json.loads(download('#save-json', 'edited.json').read_bytes()) == data
+        node_sha = verify_node_archive(download('#node-project', 'node.zip'), data)
         bundle = download('#project', 'project.zip')
         extract_project(bundle, out / 'project', data)
         assert not errors, errors
         return dict(data=data, short=short, long=long, edited=edited, zipSha256=digest(bundle),
-                    sameOriginRequests=len(requests), invalidCases=4)
+                    nodeZipSha256=node_sha, sameOriginRequests=len(requests), invalidCases=4, invalidFiles=4)
     except Exception:
         page.screenshot(path=out / 'failed.png', full_page=True)
         print(page.locator('#status').text_content(), errors, flush=True)

@@ -1,11 +1,11 @@
 ---
 title: JSON to PDF invoices in JavaScript
-description: Turn JSON line items into a PDF invoice in the browser. Try a three-page example, download a working offline project or use the template with React and Vue.
+description: Turn JSON line items into a PDF invoice in the browser. Try a three-page example, take your order into Node.js or download the offline editor.
 ---
 
 # Turn JSON into a PDF invoice in JavaScript
 
-Paste an order into the [invoice editor](../assets/json-invoice/index.html), choose **Render invoice** and download the PDF. The browser calculates the totals and lays out every page. You can take the code, template, fonts and renderer with you in one ZIP.
+Paste an order into the [invoice editor](../assets/json-invoice/index.html) and choose **Render invoice**, or use **Open JSON** to load a file. The browser calculates the total and lays out every page locally. Download the PDF, save the data with **Save JSON** or take the project into Node.js.
 
 [Open the JSON editor](../assets/json-invoice/index.html){ .md-button .md-button--primary }
 [View a one-page invoice](../assets/json-invoice/northstar.pdf){ .md-button }
@@ -34,7 +34,22 @@ Select **24 items** to see how the [larger order](../assets/json-invoice/launch.
 
 ## Run the downloaded project
 
-1. Choose **Download project** after rendering. The ZIP includes the data currently in the editor as `current.json`. Replace private values before sharing it.
+Both ZIPs include your current order. Remove private values before sharing either one.
+
+### Use the order in Node.js
+
+Choose **Node.js ZIP** after rendering. Extract it and run these commands in the project folder with Node.js 22 or newer.
+
+```sh
+npm ci --ignore-scripts
+npm run render
+```
+
+Open `output/invoice/invoice.pdf`. Edit `invoice.json` and run `npm run render` again, or reopen that file in the editor. Use `npm run render:long` for the three-page sample. The ZIP includes [a function for rendering an order in your application](../getting-started/node.md#start-with-a-designed-invoice).
+
+### Keep the editor offline
+
+1. Choose **Browser ZIP** after rendering. The editor will open your order from `current.json`.
 2. Extract the ZIP. In its folder, run the command below.
 3. Open `http://127.0.0.1:8000/`. You can disconnect from the internet and keep rendering.
 
@@ -46,7 +61,7 @@ Any local static server works. The browser needs HTTP to load the JavaScript mod
 
 ## Generate a PDF from your own code
 
-To use the template without the editor, save this module as `render.js` next to `index.html` in the extracted folder. Call `renderInvoice(order)` from another module on that page. It returns PDF bytes as a `Uint8Array`.
+To use the template without the editor, save this module as `render.js` next to `index.html` in the extracted **Browser ZIP**. Call `renderInvoice(order)` from another module on that page. It returns PDF bytes as a `Uint8Array`.
 
 ```js
 import { createRenderer } from './fullbleed/client.js';

@@ -1,13 +1,13 @@
 {
-  "package_version": "0.9.0",
-  "engine_version": "2.5.46",
+  "package_version": "0.20.0",
+  "engine_version": "2.5.51",
   "source_commit": "c5513fe4f7d0c82cfef084d76ff6df7ab3b0c710",
-  "package_url": "https://registry.npmjs.org/fullbleed/-/fullbleed-0.9.0.tgz",
-  "package_integrity": "sha512-2gzzGjTTW5O4eWmwU2Gek8VcJ/pR9yT0+Ujsk61ISKGuRL4IeDwq8m0QvqXBiKicfXyFmfABAXCOXxHOpG+G5g==",
-  "package_sha256": "83aed411499affbeef0a4401dff09b254c532f5f970403836e82e72f8e10d472",
+  "package_url": "https://registry.npmjs.org/fullbleed/-/fullbleed-0.20.0.tgz",
+  "package_integrity": "sha512-mzwG1AA6orKFvEnKPv3e+49vNkCMg0tmsG34+WowKOeOTS86fOBgO81PtxViwtuU9Qwa85b61JdDanSRzkN8fQ==",
+  "package_sha256": "c2d5b814c8bd69b1f36364a3e3bf422532cb7c2fb79c029051f1509d1692d3ba",
   "rendered": {
-    "invoice.pdf": "3078d155f30536f5ad721f7be3c241cd78661ae41249131fc0fd65f37f23e408",
-    "invoice.png": "72420749ccc3deaa8025daf7baffcdf79be716b6e8e93ed605effebed01e86c7"
+    "invoice.pdf": "85c991aff1d8c5f846e7a7ec218e26c2a9c818f2436aba218f7eb665d6120db0",
+    "invoice.png": "06a968aee07f77fa11a8d8f417953fb62eeecee2eb76c43b246ae1a5aff75894"
   },
   "quickstart": {
     "invoice.pdf": "1486fd3a94f088196e8f70687df0f16a33782c138466a5626cddc46e69f5e419",
@@ -15,14 +15,14 @@
   },
   "fictional_data": true,
   "license": "MIT",
-  "verification_scope": "Reviewed invoice and quickstart, installed from the published npm package. No PDF standards certification.",
+  "verification_scope": "Northstar sample, 24-item invoice, Common Ground and guide snippets with the published npm package. No conformance claim.",
   "report": {
     "report.pdf": "80fc4306db1898688d846cfea4fb1b4ef5bf07713fe9301662143619441205b5",
     "report-2.png": "9e883a04ab32392aa87ef5931761285b8dc15f8fd642b4f9bbea582c044bcdbe"
   },
-  "report_package_version": "0.9.0",
-  "report_engine_version": "2.5.46",
-  "package_source_commit": "4f94363b7de7bf46f037c779809ad8bfd4d4bf15",
+  "report_package_version": "0.20.0",
+  "report_engine_version": "2.5.51",
+  "package_source_commit": "7337eac818cbe84032541f3e72ec95ec38a9329a",
   "report_source": {
     "repository": "https://github.com/fullbleed-engine/fullbleed-node",
     "commit": "4f94363b7de7bf46f037c779809ad8bfd4d4bf15",
@@ -37,34 +37,61 @@
       }
     }
   },
+  "invoice_source": "docs/assets/json-invoice",
+  "demo": {
+    "invoice.pdf": "3078d155f30536f5ad721f7be3c241cd78661ae41249131fc0fd65f37f23e408",
+    "invoice.png": "72420749ccc3deaa8025daf7baffcdf79be716b6e8e93ed605effebed01e86c7"
+  },
+  "long_invoice": {
+    "pages": 3,
+    "pdf_sha256": "e089080615f837c068ec7d1b92aef5770f8960722133699cef0e54e6c3845e48",
+    "items": 24,
+    "total_cents": 1095000
+  },
   "files": {
     "LICENSE": {
       "bytes": 1079,
       "sha256": "36a2115938f6e68cf0d87eccff7a6a3e57c17017e909cbd640d51aff1fa0c5a9"
     },
     "README.md": {
-      "bytes": 1200,
-      "sha256": "10af1c4da0d951325559748db9f586c0b94d6f10342838b9fb5e92c8c1d699cd"
-    },
-    "invoice.css": {
-      "bytes": 3546,
-      "sha256": "cda22b39ab1f7a1eeac7cd76d162b05cd3568c2430c099123ba30a2fbd58a296"
+      "bytes": 2487,
+      "sha256": "0c7721cd7c09b32b6979d1317dc4104fa2eeaf9c93b67c0841c880af333476bd"
     },
     "invoice.html": {
-      "bytes": 2933,
-      "sha256": "195725eeeb32c521e19b47dbacbb55048bebb6df8566ab135cdc41fbf33fe57a"
+      "bytes": 2182,
+      "sha256": "aac0247f1c1f020294c90fdcddb129378476942be19b379f1f55da04e06b7d1a"
+    },
+    "invoice.css": {
+      "bytes": 3834,
+      "sha256": "3697ea678ffdb56cd438d7ea9fcedd83b7d0d48c40c3c4755ef6091fa7a12cb8"
+    },
+    "invoice.js": {
+      "bytes": 2023,
+      "sha256": "fbe8c8b8bc0bbe5268738fdfb4a6f0782ba8135c5eb6d8f60c0a8b27def5bcaa"
+    },
+    "invoice.json": {
+      "bytes": 583,
+      "sha256": "9ae582d7c8ce47458bcbd44584b16c638b4b6a2e7fcce26363ee52e2636d92ee"
+    },
+    "launch.json": {
+      "bytes": 3496,
+      "sha256": "9d2e33a6835a179321a5d970b086bb71133b9c6fb7198e9dc6f2646717674edd"
+    },
+    "make-invoice.mjs": {
+      "bytes": 687,
+      "sha256": "96620d5c68e68abbab36130d1c35b239e9b6160507e682194aa1099cd50e723a"
     },
     "package-lock.json": {
-      "bytes": 1165,
-      "sha256": "447932b20ab93d5ba05e34edff9b1e28d72216e58b372a1b5ecdd5dd963b4989"
+      "bytes": 1572,
+      "sha256": "2acc79c7bb7644edf37898bb969c17fbeef5dc9840eaf2e481a7a34b7b245c08"
     },
     "package.json": {
-      "bytes": 288,
-      "sha256": "640403ed901b143492710d2c70301311c61c8599d26aa40b96a75dd583ada8e7"
+      "bytes": 353,
+      "sha256": "ca0c8dce54ad91ba0b99177039df2101d9b46c5acbe87fb1d0d1248acc9c7266"
     },
     "render.mjs": {
-      "bytes": 1064,
-      "sha256": "dd63e83658800df2672c8c5ca1b176dbe49fc0d5c49b8c2b79af91515a68e776"
+      "bytes": 833,
+      "sha256": "477751d57d69538b6f05f9896ae91d29910accd4138086c3649afbe11e5de0cc"
     },
     "report.html": {
       "bytes": 7756,
@@ -79,5 +106,5 @@
       "sha256": "9b7dc35c1dd3a5562c3e86ccad114bc11803ac69eccf606bd8b857367a5579b8"
     }
   },
-  "zip_sha256": "805c21e322785f24f7303316fb637ec0b150d46a4a610f726d29659aa624f35a"
+  "zip_sha256": "537f2c4dc8a157da5e83ead1f06c1aceb03af93d91469fb815aecbf5e1aec4bc"
 }

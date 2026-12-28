@@ -1,6 +1,6 @@
 ---
 title: Generate PDFs from HTML and Markdown in Node.js
-description: Generate a PDF with one npx command. Edit a working invoice or convert Markdown and HTML to PDF using local fonts, images and CSS.
+description: Generate a PDF with one npx command. Turn JSON into an invoice, print a three-page report or render HTML with your own fonts and CSS.
 search:
   boost: 2
 ---
@@ -8,40 +8,27 @@ search:
 
 With **Node.js 22 or newer**, you can make your first PDF from the terminal.
 Fullbleed renders static HTML and CSS locally using a bundled WebAssembly engine
-and fonts. This guide uses **Node package 0.16.0** and **Fullbleed 2.5.51**.
+and fonts. This guide uses **Node package 0.20.0** and **Fullbleed 2.5.51**.
 
-Starting with a spreadsheet? [Print selected columns from CSV or TSV](../guides/csv-to-pdf.md)
-with `npx fullbleed@0.17.0 csv orders.csv` or the `prepareCsv` API.
-For an address list, [print mailing labels from CSV](../guides/mailing-labels.md).
-For a class list, [generate one certificate per person](../guides/bulk-certificates.md) and keep the Node.js project.
-With a `resume.json` file, [generate a résumé PDF from Node.js](../guides/json-resume-pdf.md#run-the-same-project-with-nodejs).
+[Edit an invoice in the browser](../assets/json-invoice/index.html){ .md-button .md-button--primary }
+[Download the Node invoice project](../assets/node/project.zip){ .md-button }
 
-Have an array of records? [Print a table and repeat its headers](../guides/tanstack-table-pdf.md#print-an-array-in-nodejs)
-or [try the interactive example](https://fullbleed-engine.github.io/fullbleed-node/table/).
-
-Using Tailwind CSS? [Preview your HTML](https://fullbleed-engine.github.io/fullbleed-node/tailwind/)
-in the browser or [print a label or a React certificate](../guides/tailwind-pdf.md)
-with the bundled compiler.
-
-Have a Markdown file? [Open a public GitHub file](../guides/markdown-pdf.md#print-a-github-readme-as-a-pdf),
-[print your README](../guides/markdown-pdf.md#print-a-readme-from-the-terminal)
-in one command, [convert it in JavaScript](../guides/markdown-pdf.md#convert-markdown-in-javascript)
-or [preview the PDF in VS Code](../guides/markdown-pdf.md#convert-markdown-to-pdf-in-vs-code).
-
-For pull requests, [download a GitHub Actions workflow](../guides/markdown-pdf.md#print-on-github-actions)
-that prints your README or an HTML invoice and attaches the PDF for review.
+To use your own order, choose **Open JSON** in the editor or paste your data
+and click **Render invoice**. Choose **Node.js ZIP** to keep your changes,
+then [run the project](#start-with-a-designed-invoice). The direct download
+uses the three-item sample. Both projects include the [Common Ground report](#style-a-report-with-gradients).
 
 ## Try the invoice
 
 ```sh
-npx fullbleed@0.16.0 demo
+npx fullbleed@0.20.0 demo
 ```
 
-If npm asks to install `fullbleed@0.16.0`, confirm to continue.
-Open `fullbleed-demo/invoice.pdf` or [see the same PDF here](../assets/node/invoice.pdf).
+If npm asks to install `fullbleed@0.20.0`, confirm to continue.
+Open `fullbleed-demo/invoice.pdf` or [view the demo PDF](https://github.com/fullbleed-engine/fullbleed-node/releases/download/v0.20.0/northstar.pdf).
 The new directory also contains a PNG preview, HTML, CSS, a Node script and
 `package.json`. If the directory already exists, give the demo a new name
-with `npx fullbleed@0.16.0 demo my-invoice`.
+with `npx fullbleed@0.20.0 demo my-invoice`.
 
 Replace `Maple` with `Pine` in `invoice.html` or change the green background of
 `.invoice .total` in `invoice.css`. From the directory where you ran the demo,
@@ -49,11 +36,11 @@ save a second PDF for comparison.
 
 ```sh
 cd fullbleed-demo
-npx fullbleed@0.16.0 render invoice.html --css invoice.css -o revised.pdf
+npx fullbleed@0.20.0 render invoice.html --css invoice.css -o revised.pdf
 ```
 
 To regenerate the original filenames after editing, run `npm install` once
-inside `fullbleed-demo`, then `npm start`. The [Node script](https://github.com/fullbleed-engine/fullbleed-node/blob/v0.16.0/examples/invoice.mjs)
+inside `fullbleed-demo`, then `npm start`. The [Node script](https://github.com/fullbleed-engine/fullbleed-node/blob/v0.20.0/examples/invoice.mjs)
 writes `invoice.pdf` and one `page-N.png` per page. Use this script as a starting
 point for passing in your own data.
 
@@ -64,7 +51,7 @@ checkout, run the demo in a separate project with its own `package.json`.
 ### Render your own HTML
 
 ```sh
-npx fullbleed@0.16.0 render letter.html
+npx fullbleed@0.20.0 render letter.html
 ```
 
 This writes `letter.pdf` beside the input. Use `-o` to pick a different filename.
@@ -74,7 +61,7 @@ Pass a stylesheet with `--css print.css` or put the CSS inside a `<style>` block
 Use `--asset logo.svg=brand.svg` for `<img src="assets/logo.svg">` and
 `--font Brand.ttf` for a local font. Paths on the command line start at the
 working directory. The renderer does not download images or execute page scripts.
-See [the CLI options](https://github.com/fullbleed-engine/fullbleed-node/blob/v0.16.0/docs/cli.md)
+See [the CLI options](https://github.com/fullbleed-engine/fullbleed-node/blob/v0.20.0/docs/cli.md)
 for pipes and [the HTML migration guide](../guides/node-html-to-pdf.md)
 for a long table and a Puppeteer comparison.
 
@@ -89,7 +76,7 @@ before sending the file. From inside `fullbleed-demo`, try the same invoice
 with a one-page limit and a 30-second deadline.
 
 ```sh
-npx fullbleed@0.16.0 render invoice.html --css invoice.css --isolation process --max-pages 1 --timeout-ms 30000 -o checked.pdf
+npx fullbleed@0.20.0 render invoice.html --css invoice.css --isolation process --max-pages 1 --timeout-ms 30000 -o checked.pdf
 ```
 
 The CLI writes `checked.pdf` only after the child exits successfully. Try
@@ -107,13 +94,13 @@ resource limits and sandbox the job. See [process isolation in the Node API](#co
 To generate PDFs in an application, install the [npm package](https://www.npmjs.com/package/fullbleed) in that project.
 
 ```bash
-npm install --save-exact fullbleed@0.16.0
+npm install --save-exact fullbleed@0.20.0
 ```
 
 This pins the version used below. The npm tarball contains the same verified
-bytes as the [0.16.0 GitHub release](https://github.com/fullbleed-engine/fullbleed-node/releases/tag/v0.16.0).
+bytes as the [0.20.0 GitHub release](https://github.com/fullbleed-engine/fullbleed-node/releases/tag/v0.20.0).
 
-Save this as `invoice.mjs` and run `node invoice.mjs`:
+Save this as `invoice.mjs` and run `node invoice.mjs`.
 
 ```javascript
 import { writeFile } from 'node:fs/promises';
@@ -143,7 +130,7 @@ TypeScript declarations are included for both module styles.
     It produces the same PDF and PNG as the HTML/CSS example above; React and a
     JSX compiler are not required.
 
-    ```javascript title="invoice.mjs · fullbleed 0.16.0"
+    ```javascript title="invoice.mjs · fullbleed 0.20.0"
     import { writeFile } from 'node:fs/promises';
     import { renderPdf } from 'fullbleed';
     import { Document, Heading, Paragraph, StyleSheet } from 'fullbleed/ui';
@@ -185,7 +172,7 @@ with `PdfDownloadButton` in a browser or `renderReactPdf` on Node.js.
 For a plain HTML page, [add a PDF download button with one script](../guides/browser-pdf.md#add-a-pdf-download-button-to-an-html-page).
 For a bundled web app, [use the browser entry and starter](../guides/browser-pdf.md#try-the-browser-starter).
 For Cloudflare Workers, [use the Workers adapter and invoice endpoint](../guides/cloudflare-pdf.md)
-introduced in package 0.8.0 and included in 0.16.0.
+introduced in package 0.8.0 and included in 0.20.0.
 
 For many records sharing one design, [generate a combined PDF batch](../guides/node-pdf-batches.md).
 That guide uses package 0.9.0 and covers variable page counts and per-record reports.
@@ -216,35 +203,64 @@ to preserve font inheritance and CSS layers exactly as entered in the playground
 
 ## Start with a designed invoice
 
-The downloadable invoice and report share a project that pins
-**Node package 0.9.0** and **Fullbleed 2.5.46**. Its lockfile keeps both
-examples reproducible.
+The Northstar starter reads `invoice.json`, calculates each line and adds
+the amounts in whole US cents. The sample totals **$1,870.00**. Use the
+[editor](../assets/json-invoice/index.html) to try a different order first,
+or start with the [sample data](../assets/json-invoice/invoice.json).
 
-[![Northstar Studio invoice generated by the Node package, with cream paper, serif typography, a green total panel, and orange accents.](../assets/node/invoice.png)](../assets/node/invoice.pdf)
+[![Northstar Studio invoice with cream paper, serif typography and a green total panel.](../assets/node/invoice.png)](../assets/node/invoice.pdf)
 
-[Download the Node invoice project](../assets/node/project.zip){ .md-button .md-button--primary }
-[Open its generated PDF](../assets/node/invoice.pdf){ .md-button }
+[Open the sample PDF](../assets/node/invoice.pdf){ .md-button }
+[See all 24 items on three pages](../assets/json-invoice/launch.pdf){ .md-button }
 
-Extract the project and run these commands in its directory:
+Extract the Node.js ZIP from the top of this page or the editor.
+Run these commands from the extracted folder.
 
 ```bash
 npm ci --ignore-scripts
 npm run render
 ```
 
-Open `output/invoice/invoice.pdf` and `output/invoice/page-1.png`. Edit the
-`customer` value in `render.mjs` or change the HTML/CSS. The script escapes the
-customer name before inserting it into the document. All example data is fictional.
-The lockfile pins the npm package version and its integrity hash.
+Open `output/invoice/invoice.pdf` and `output/invoice/page-1.png`. Edit
+`invoice.json` and run `npm run render` again. If you used the editor,
+that file contains your order. Check it before sharing the project.
 
-The layout uses the bundled Inter, DM Serif Display, and Bebas Neue families.
+- Set `customer` and `reference`. Add 1–50 items with a title, optional note,
+  whole `hours` and an hourly rate in `rateCents`. Use `9550` for $95.50.
+- Change the studio details, dates and zero-tax line in `invoice.html`.
+  Adjust the print layout in `invoice.css`. All sample data is fictional.
+- Run `npm run render:long` for the 24 items in `launch.json`. The three pages
+  in `output/launch/invoice.pdf` total **$10,950.00**.
+- To keep orders separate, use `node render.mjs output/june orders/june.json`
+  with your own JSON file.
+
+### Return PDF bytes from your application
+
+Save this as `order.mjs` next to `make-invoice.mjs` and run `node order.mjs`.
+The function returns a PDF buffer and the formatted total, **$382.00**.
+You can send `result.pdf` in an HTTP response without writing a file.
+
+```js
+import { makeInvoice } from './make-invoice.mjs';
+
+const result = await makeInvoice({
+  customer: 'June & Oak',
+  reference: 'NS-1044',
+  items: [{ title: 'Cover artwork', hours: 4, rateCents: 9550 }],
+});
+console.log(result.total, result.pdf.length);
+```
+
+Pass `{ previewDpi: 96 }` as the second argument to request a PNG preview
+for each page. The [browser example](../guides/javascript-invoice.md)
+uses the same template and `invoice.js` for input checks, text escaping and totals.
 
 ## Style a report with gradients
 
 [![Report page with serif headings, large summary figures, gradient chart bars, and a numbered footer.](../assets/node/report-2.png)](../assets/node/report.pdf)
 
 The same project ZIP includes the three-page Common Ground report. After
-extracting the project and running `npm ci --ignore-scripts`, render it with:
+extracting the project and running `npm ci --ignore-scripts`, run the report command.
 
 ```bash
 npm run render:report
@@ -252,12 +268,10 @@ npm run render:report
 
 Open `output/report/report.pdf` and `output/report/page-2.png`. Edit `report.html`
 and `report.css` to adapt its layout and fictional data. The chart uses CSS
-`linear-gradient(180deg, #d9bc77, #a9b884)`; the image above is a native preview
-of the finalized PDF. Fullbleed 2.5.5 fixes gradient fills that were missing from
-these PNG previews in earlier releases.
+`linear-gradient(180deg, #d9bc77, #a9b884)`. The preview above comes from the finalized PDF.
 
 [Open the report PDF](../assets/node/report.pdf){ .md-button }
-[Explore its HTML and CSS](https://github.com/fullbleed-engine/fullbleed-node/tree/v0.9.0/examples/browser/src){ .md-button }
+[Explore its HTML and CSS](https://github.com/fullbleed-engine/docs/tree/main/examples/node){ .md-button }
 
 ## Bring fonts and image assets
 
@@ -272,7 +286,7 @@ in CSS. Pass images through `assets`, mapping relative names to `Buffer` or
 
 The engine uses an in-memory filesystem for the supplied inputs and does not
 fetch remote URLs. Data URIs also work for document images. The
-[package API reference](https://github.com/fullbleed-engine/fullbleed-node/tree/v0.16.0#fonts-and-assets)
+[package API reference](https://github.com/fullbleed-engine/fullbleed-node/tree/v0.20.0#fonts-and-assets)
 includes a complete font and asset example.
 
 With **package 0.8.5 or newer**, you can preserve the filename used by a CSS
@@ -297,11 +311,11 @@ names automatically.
 ### Fonts in page headers and footers
 
 Custom `@font-face` aliases in page headers and footers require **Node package
-0.9.1 or newer** (first included with engine **2.5.48**). The **0.16.0** installation
+0.9.1 or newer** (first included with engine **2.5.48**). The **0.20.0** installation
 above includes that fix. When upgrading an older project, use:
 
 ```sh
-npm install --save-exact fullbleed@0.16.0
+npm install --save-exact fullbleed@0.20.0
 ```
 
 Register the named font bytes as above, then use `font-family: Brand` in a
@@ -312,8 +326,7 @@ The [font registration guide](../engine/font-registration.md#fonts-in-page-heade
 shows the CSS and explains fallback families and weight selection.
 
 The [0.9.1 release](https://github.com/fullbleed-engine/fullbleed-node/releases/tag/v0.9.1)
-retains the font comparisons. The invoice and report downloads above keep their
-tested 0.9.0 dependency pins and use explicit family names.
+retains the font comparisons. The invoice and report use explicit family names.
 
 Unembedded PDF Standard 14 faces now have bundled substitutes for native PNG
 previews. The PDF keeps its original font resources, text, and advances; a PDF
@@ -339,7 +352,7 @@ calls to fit your server's memory; each worker's WebAssembly memory ceiling is
 512 MiB. Preview images can use more memory than PDF-only rendering.
 
 On a server, share one [render queue](../guides/node-render-queue.md)
-across request handlers. In Node package 0.19.0, you can set `isolation: 'process'`
+across request handlers. Since Node package 0.19.0, you can set `isolation: 'process'`
 once on the queue and share the same limits across tables, HTML and batches.
 [Run the dispatch example](../guides/node-render-queue.md#queue-tables-html-and-batches)
 to generate a ledger, a receipt and two pick lists from fictional orders.
@@ -393,47 +406,48 @@ This first Node API covers ordinary PDF rendering and previews. Use the
 template overlays, and compiled variable-data workflows. Unknown Node options
 are rejected. For JavaScript execution or live website behavior, use a browser.
 
+## More ways to start
+
+Starting with a spreadsheet? [Print selected columns from CSV or TSV](../guides/csv-to-pdf.md)
+with `npx fullbleed@0.20.0 csv orders.csv` or the `prepareCsv` API.
+For an address list, [print mailing labels from CSV](../guides/mailing-labels.md).
+For a class list, [generate one certificate per person](../guides/bulk-certificates.md) and keep the Node.js project.
+With a `resume.json` file, [generate a résumé PDF from Node.js](../guides/json-resume-pdf.md#run-the-same-project-with-nodejs).
+
+Have an array of records? [Print a table and repeat its headers](../guides/tanstack-table-pdf.md#print-an-array-in-nodejs)
+or [try the interactive example](https://fullbleed-engine.github.io/fullbleed-node/table/).
+
+Using Tailwind CSS? [Preview your HTML](https://fullbleed-engine.github.io/fullbleed-node/tailwind/)
+in the browser or [print a label or a React certificate](../guides/tailwind-pdf.md)
+with the bundled compiler.
+
+Have a Markdown file? [Open a public GitHub file](../guides/markdown-pdf.md#print-a-github-readme-as-a-pdf),
+[print your README](../guides/markdown-pdf.md#print-a-readme-from-the-terminal)
+in one command, [convert it in JavaScript](../guides/markdown-pdf.md#convert-markdown-in-javascript)
+or [preview the PDF in VS Code](../guides/markdown-pdf.md#convert-markdown-to-pdf-in-vs-code).
+
+For pull requests, [download a GitHub Actions workflow](../guides/markdown-pdf.md#print-on-github-actions)
+that prints your README or an HTML invoice and attaches the PDF for review.
+
 ## Verification and source
 
-The [0.16.0 release report](https://github.com/fullbleed-engine/fullbleed-node/releases/download/v0.16.0/release-verification.json)
-includes the demo PDF and PNG hashes for Node 22, 24 and 26 on Windows, Linux
-and macOS. For this invoice, the default render, the isolated render and the
-generated Node project produced the same PDF as the demo.
+The [0.20.0 release report](https://github.com/fullbleed-engine/fullbleed-node/releases/download/v0.20.0/release-verification.json)
+covers the published package on Node.js 22, 24 and 26 on Windows, Linux and macOS.
 
-The quickstart's HTML/CSS and component examples were executed from this page
-with public package **0.16.0**, engine **2.5.51**, and Node **24.21.0** on Windows.
-Their PDFs and PNG previews matched byte for byte. The checks also covered
-CommonJS, named fonts and process isolation. These results apply to the
-examples on this page.
+The [download manifest](../assets/node/project.json) records file hashes and
+the npm integrity value. See the [0.20.0 guide verification](../assets/node/guide-verification.json)
+for results. The checks install the downloaded project, compare the short and long invoices with the
+browser samples, render the report and run the code examples on this page.
+The original `npx` demo has its own HTML and expected PDF. The browser editor
+and the HTML playground each keep their own runtime versions.
 
-The older 0.9.0 release evidence checks real document output, failure recovery,
-ESM/CommonJS, and TypeScript. It compares retained native and WebAssembly fixtures
-and installs the same tarball across Node 22, 24, and 26 on Windows, Linux, and
-macOS. These are scoped engineering checks, not PDF standards certification.
-
-Version 0.8.7 fixes radial gradients that change color or opacity at the final
-stop. Earlier long-code wrapping and `pre-line` whitespace fixes remain included,
-with explicit no-wrap controls preserved. See the
-[preformatted-text checks](https://github.com/fullbleed-engine/fullbleed-node/blob/v0.9.0/docs/preformatted-whitespace.md)
-for the tested cases.
-
-The [0.9.0 release verification](https://github.com/fullbleed-engine/fullbleed-node/releases/download/v0.9.0/release-verification.json)
-retains native/Wasm comparisons, installed-package queue and recovery checks,
-and browser downloads in Chrome, Firefox and Playwright WebKit. Its
-[pagination checks](https://github.com/fullbleed-engine/fullbleed-node/blob/v0.9.0/docs/pagination.md)
-use independent PDF readers to check row preservation, repeated table headings,
-page bounds and footnote placement, with the previous release as a failing control.
-
-The invoice and report on this page were rendered with package 0.8.7 / engine
-2.5.43. The [download manifest](../assets/node/project.json) records the public
-package integrity and exact PDF/preview hashes. The downloadable projects retain
-their **0.9.0 / 2.5.46** pins; see their
-[0.9.0 guide verification](../assets/node/guide-verification.json). These older
-assets are separate from the 0.16.0 quickstart and the 0.9.5 playground exports.
+See also the [preformatted text checks](https://github.com/fullbleed-engine/fullbleed-node/blob/v0.9.0/docs/preformatted-whitespace.md)
+and [pagination checks](https://github.com/fullbleed-engine/fullbleed-node/blob/v0.9.0/docs/pagination.md)
+for the earlier release fixtures.
 
 [Package source and API](https://github.com/fullbleed-engine/fullbleed-node) ·
 [npm package](https://www.npmjs.com/package/fullbleed) ·
-[Versioned release and evidence](https://github.com/fullbleed-engine/fullbleed-node/releases/tag/v0.16.0) ·
+[Versioned release and evidence](https://github.com/fullbleed-engine/fullbleed-node/releases/tag/v0.20.0) ·
 [CSS coverage](../css-coverage.md) · [Examples](../examples.md)
 
 Ask a question or share a document in [GitHub Discussions](https://github.com/fullbleed-engine/fullbleed-official/discussions/6).

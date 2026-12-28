@@ -1,0 +1,150 @@
+{
+  "customer": "Maple & Finch",
+  "reference": "NS-1043",
+  "items": [
+    {
+      "title": "Studio kickoff",
+      "note": "Scope, milestones, and launch dates",
+      "hours": 2,
+      "rateCents": 12500
+    },
+    {
+      "title": "Customer interviews",
+      "note": "Five conversations with returning readers",
+      "hours": 5,
+      "rateCents": 12500
+    },
+    {
+      "title": "Workshop facilitation",
+      "note": "Brand attributes, priorities, and voice",
+      "hours": 4,
+      "rateCents": 12500
+    },
+    {
+      "title": "Creative direction",
+      "note": "Material samples and color studies",
+      "hours": 6,
+      "rateCents": 12500
+    },
+    {
+      "title": "Wordmark sketches",
+      "note": "Three routes for the studio review",
+      "hours": 8,
+      "rateCents": 11500
+    },
+    {
+      "title": "Lettering refinement",
+      "note": "Optical spacing and alternate glyphs",
+      "hours": 4,
+      "rateCents": 11500
+    },
+    {
+      "title": "Palette development",
+      "note": "Color pairs for print and screen",
+      "hours": 3,
+      "rateCents": 9500
+    },
+    {
+      "title": "Type specimens",
+      "note": "Display, body, and caption sizes",
+      "hours": 3,
+      "rateCents": 9500
+    },
+    {
+      "title": "Art direction",
+      "note": "Brief and shot list for the launch collection",
+      "hours": 5,
+      "rateCents": 11500
+    },
+    {
+      "title": "Photo selects",
+      "note": "Contact sheets, sequencing, and crops",
+      "hours": 2,
+      "rateCents": 9500
+    },
+    {
+      "title": "Homepage layout",
+      "note": "Product grid and lead story",
+      "hours": 6,
+      "rateCents": 11500
+    },
+    {
+      "title": "Collection page",
+      "note": "Card layout and filtering states",
+      "hours": 4,
+      "rateCents": 11500
+    },
+    {
+      "title": "Mobile design",
+      "note": "Menu, product gallery, and checkout",
+      "hours": 6,
+      "rateCents": 11500
+    },
+    {
+      "title": "Prototype review",
+      "note": "Walkthrough and interaction notes",
+      "hours": 2,
+      "rateCents": 12500
+    },
+    {
+      "title": "Template implementation",
+      "note": "Responsive collection and story pages",
+      "hours": 8,
+      "rateCents": 12500
+    },
+    {
+      "title": "Product migration",
+      "note": "Image sizes and catalog fields",
+      "hours": 4,
+      "rateCents": 9500
+    },
+    {
+      "title": "Print collateral",
+      "note": "Two-sided launch announcement",
+      "hours": 4,
+      "rateCents": 11500
+    },
+    {
+      "title": "Proof review",
+      "note": "Paper stock, trim, and ink coverage",
+      "hours": 2,
+      "rateCents": 12500
+    },
+    {
+      "title": "Email artwork",
+      "note": "Announcement and reminder layouts",
+      "hours": 3,
+      "rateCents": 9500
+    },
+    {
+      "title": "Launch checklist",
+      "note": "Link, keyboard, and form checks",
+      "hours": 3,
+      "rateCents": 9500
+    },
+    {
+      "title": "Production files",
+      "note": "Print masters and web exports",
+      "hours": 3,
+      "rateCents": 9500
+    },
+    {
+      "title": "Brand manual",
+      "note": "Usage examples and spacing rules",
+      "hours": 5,
+      "rateCents": 11500
+    },
+    {
+      "title": "Editor training",
+      "note": "Recording and publishing notes",
+      "hours": 2,
+      "rateCents": 12500
+    },
+    {
+      "title": "Studio handoff",
+      "note": "Asset library and final walkthrough",
+      "hours": 2,
+      "rateCents": 12500
+    }
+  ]
+}

@@ -148,16 +148,18 @@ With Pandoc you can [print Word and Markdown files with the same CSS](guides/pan
     With Node.js 22 or newer, generate the Northstar invoice and its editable project in one command.
 
     ```sh
-    npx fullbleed@0.16.0 demo
+    npx fullbleed@0.20.0 demo
     ```
 
-    Open `fullbleed-demo/invoice.pdf`. [Edit the invoice or render your own HTML](getting-started/node.md#try-the-invoice).
+    Open `fullbleed-demo/invoice.pdf`. [Edit the HTML and CSS](getting-started/node.md#try-the-invoice)
+    or [try an invoice with your own JSON](assets/json-invoice/index.html).
+    Choose **Node.js ZIP** in the editor to keep your data and the code that renders it.
 
     To add PDF output to an application, install the package in that project.
     It includes the WebAssembly engine, fonts and TypeScript declarations.
 
     ```bash
-    npm install fullbleed
+    npm install --save-exact fullbleed@0.20.0
     ```
 
     Save as `invoice.mjs`:
