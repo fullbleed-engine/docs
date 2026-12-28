@@ -91,11 +91,15 @@ Compatible Windows, macOS and Linux wheels need no Rust build. On other platform
 pip may build the source distribution, which needs Rust/Cargo and native build tools.
 See the [alpha release](https://github.com/fullbleed-engine/fullbleed-official/releases/tag/v2.6.0a6).
 
-The [alpha 3 kit](../assets/bootstrap-alpha3/project.zip),
-[alpha 2 kit](../assets/bootstrap-alpha2/project.zip),
-[alpha 1 kit](../assets/bootstrap-alpha/project.zip) and older
-[pinned preview kit](../assets/bootstrap-preview/project.zip) remain available
-with their original source, installer and version metadata.
+The [alpha 3 kit](../assets/bootstrap-alpha3/project.zip) and earlier
+[pinned preview kit](../assets/bootstrap-preview/project.zip) retain their original installers.
+
+The [alpha 1 kit](../assets/bootstrap-alpha/project.zip) and
+[alpha 2 kit](../assets/bootstrap-alpha2/project.zip) are historical snapshots.
+**Their pinned releases are no longer on PyPI.** Use the kit above for this
+guide or [start with the stable API](python-components.md). For reproducibility,
+the [archive checks](https://github.com/fullbleed-engine/docs/blob/main/tools/bootstrap_archive.py)
+use the original GitHub release wheels and verify their recorded SHA-256 hashes.
 
 ## Compose content, then choose an output
 
