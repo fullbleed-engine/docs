@@ -1,6 +1,6 @@
 ---
 title: Markdown to PDF from GitHub, VS Code, npx or Python
-description: Print a GitHub README, a section or a Mermaid diagram as a PDF. Try the browser editor, export a Node.js project or convert Markdown with VS Code, npx and Python.
+description: Print Markdown with TeX math and Mermaid diagrams in your browser. Export a Node.js project or convert a README with VS Code, npx or Python.
 ---
 
 # Markdown to PDF
@@ -11,6 +11,7 @@ browser and keeps your edits on your device.
 
 [Open the Markdown editor](https://fullbleed-engine.github.io/fullbleed-node/){ .md-button .md-button--primary }
 [Print from GitHub](#print-a-github-readme-as-a-pdf){ .md-button }
+[Print equations](#print-markdown-with-tex-equations){ .md-button }
 [Print diagrams](#print-mermaid-diagrams-from-markdown){ .md-button }
 [Use VS Code](#convert-markdown-to-pdf-in-vs-code){ .md-button }
 [Use npx](#print-a-readme-from-the-terminal){ .md-button }
@@ -42,6 +43,49 @@ their text, and raw HTML appears literally.
 The editor supports up to 20 pages, 200 KiB of Markdown and 32 KiB of custom
 CSS. You can attach up to 12 pictures and 20 MiB of assets including the font.
 Save your work before leaving the tab.
+
+## Print Markdown with TeX equations
+
+[Edit the pendulum handout](https://fullbleed-engine.github.io/fullbleed-node/#math){ .md-button .md-button--primary }
+[View the Markdown source](https://github.com/fullbleed-engine/fullbleed-node/blob/main/examples/markdown/math/sample.md){ .md-button }
+
+In the first equation, change `L` to `2L` under the square root. The preview
+updates the fraction while the table stays on the same page.
+
+For your own notes, open the file and turn on **TeX math** below the editor.
+Use single dollar signs for math within a sentence and double dollar signs for
+an equation on its own line. You can also use a fenced block marked `math`. The editor understands common LaTeX math
+commands for fractions, square roots, sums and matrices.
+
+```markdown
+A pendulum of length $L$ has period $T$.
+
+$$
+T = 2\pi \sqrt{\frac{L}{g}}
+$$
+```
+
+Choose **Download PDF** for the finished page. To change the numbers later,
+choose **Export project** and extract the ZIP. In that folder, with Node.js
+22 or later, run
+
+```sh
+npm install --ignore-scripts
+npm run render
+```
+
+Open `document.pdf`. Edit `document.md` and run `npm run render` again to
+print a new copy. The project includes the same MathJax converter as the
+editor. You can use it without installing a TeX distribution.
+
+The [converter](https://github.com/fullbleed-engine/fullbleed-node/tree/main/examples/markdown#print-equations-from-markdown)
+supports common TeX and AMS expressions. Keep each file within 80 equations
+and each expression within 1,024 characters. If the editor flags a formula,
+check its braces and commands or split it into shorter blocks.
+
+Equations print as vector outlines. Keep the Markdown for copying formulas
+and explain important results in words for readers who use assistive technology.
+The **TeX math** setting applies to the browser editor and its exported project.
 
 ## Print Mermaid diagrams from Markdown
 
@@ -96,8 +140,7 @@ Try the sample, then choose **Open file** to load the Markdown from GitHub.
 
 ### Add a print badge to your README
 
-If your file includes diagrams, enable **Mermaid diagrams** to save the
-setting in the link. Select **Copy README badge** and paste the Markdown
+Turn on **Mermaid diagrams** or **TeX math** to save those settings in the link. Select **Copy README badge** and paste the Markdown
 into your project. For a
 plain link, use **Copy print link**. Readers see the file name and choose
 whether to load it. No build step or GitHub account is required to read it.
