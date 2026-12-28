@@ -19,12 +19,11 @@ Use **Back to contents** at the top to return to page 1.
 ## Build the example
 
 Use a fresh [Python virtual environment](../getting-started/installation.md#use-a-virtual-environment)
-with Python 3.10 or later. Install the plugin wheel from the
-[GitHub release](https://github.com/fullbleed-engine/fullbleed-official/releases/tag/mkdocs-fullbleed-v0.1.0).
-Its dependencies include MkDocs 1.6 and Fullbleed.
+with Python 3.10 or later. Installing [mkdocs-fullbleed from PyPI](https://pypi.org/project/mkdocs-fullbleed/)
+also installs MkDocs and Fullbleed.
 
 ```sh
-python -m pip install "https://github.com/fullbleed-engine/fullbleed-official/releases/download/mkdocs-fullbleed-v0.1.0/mkdocs_fullbleed-0.1.0-py3-none-any.whl"
+python -m pip install mkdocs-fullbleed
 ```
 
 Extract the sample ZIP. In the `print-room` folder, run the following command.
@@ -39,7 +38,7 @@ and build again. The PDF changes while the web theme stays the same.
 
 ## Add a PDF download to your site
 
-Install the same wheel in your documentation build environment. In
+Install `mkdocs-fullbleed` in your documentation build environment. In
 `mkdocs.yml`, keep your existing plugins and put `fullbleed` after any
 plugins that edit the articles.
 
@@ -110,9 +109,15 @@ inside complex cells can be inactive.
 [PDFs with Python](https://github.com/fullbleed-engine/fullbleed-official/releases/download/mkdocs-fullbleed-v0.1.0/python-guide.pdf) combines five of our own guides
 in 16 pages. It starts with [a first invoice](../getting-started/quickstart.md)
 and covers fonts, a 300-line print run, automatic rebuilds and PDF checks in CI.
-We built this edition with Fullbleed 2.5.60. To use that exact engine, install
-it from the [Fullbleed wheel index](../getting-started/installation.md#python-stable)
-before installing the plugin.
+We built this edition with Fullbleed 2.5.60. To use that exact engine, run
+these commands in a fresh environment. The first uses the
+[Fullbleed wheel index](../getting-started/installation.md#wheel-index)
+for the engine. The second installs the plugin from PyPI.
+
+```sh
+python -m pip install -i https://docs.fullbleed.dev/simple fullbleed==2.5.60
+python -m pip install mkdocs-fullbleed==0.1.0
+```
 
 [Check the files and page destinations](https://github.com/fullbleed-engine/fullbleed-official/releases/download/mkdocs-fullbleed-v0.1.0/verification.json) ·
 [Print a single Markdown file](markdown-pdf.md)

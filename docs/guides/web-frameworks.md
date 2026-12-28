@@ -166,7 +166,7 @@ for response construction and headers.
 
 [Compare a web statement with its PDF](https://fullbleed-engine.github.io/fullbleed-django-demo/){ .md-button }
 
-Already have a Django template? The optional [django-fullbleed adapter](https://github.com/fullbleed-engine/fullbleed-django-demo)
+Already have a Django template? The optional [django-fullbleed adapter](https://pypi.org/project/django-fullbleed/)
 lets you return a PDF from a view, use a class-based view or generate an email
 attachment. The [sample statement](https://fullbleed-engine.github.io/fullbleed-django-demo/statement.pdf)
 uses the same account details as the web page, with a separate print stylesheet.
@@ -176,12 +176,13 @@ installs Fullbleed 2.5.55 or newer, so keep it separate from the invoice
 starter above.
 
 ```bash
-python -m pip install https://github.com/fullbleed-engine/fullbleed-django-demo/releases/download/v0.1.0/django_fullbleed-0.1.0-py3-none-any.whl
+python -m pip install django-fullbleed
 ```
 
-For a minimal example, save [statement.html](https://github.com/fullbleed-engine/fullbleed-django-demo/blob/v0.1.0/billing/templates/statement.html)
-and [print.css](https://github.com/fullbleed-engine/fullbleed-django-demo/blob/v0.1.0/billing/templates/print.css)
-in your app's `templates/` directory. Add this view to `views.py`.
+[Download both templates](https://fullbleed-engine.github.io/fullbleed-django-demo/statement-templates.zip)
+and extract the `templates/` folder into an app listed in `INSTALLED_APPS`.
+If the folder already exists, check for files named `statement.html` or
+`print.css` before copying. Add this view to `views.py`.
 
 ```python
 from django_fullbleed import PDFTemplateResponse
