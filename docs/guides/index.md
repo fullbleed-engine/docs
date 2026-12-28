@@ -87,7 +87,7 @@ Choose a language or search by task. For finished designs, [browse the gallery](
 
 ## Markdown and Word
 
-- [**Markdown files** <span>Print a README, a section or a Mermaid diagram from GitHub or VS Code.</span>](markdown-pdf.md){ data-for="node browser python cli" data-search="md mermaid vscode" }
+- [**Markdown files** <span>Print a README, TeX equations or Mermaid diagrams.</span>](markdown-pdf.md){ data-for="node browser python cli" data-search="md mermaid vscode github latex mathjax math formulas fractions" }
 - [**Word and Markdown with Pandoc** <span>Style DOCX, ODT and Markdown files with CSS.</span>](pandoc-pdf.md){ data-for="cli" data-search="office libreoffice docx" }
 - [**MkDocs sites** <span>Publish selected chapters as one downloadable PDF.</span>](mkdocs-pdf.md){ data-for="python cli" data-search="documentation" }
 
