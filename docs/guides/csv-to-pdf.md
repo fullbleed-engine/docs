@@ -1,14 +1,59 @@
 ---
-title: Convert CSV and TSV to PDF with Node.js or in your browser
-description: Print CSV and TSV files as searchable PDF tables. Choose columns by name, repeat headings, keep leading zeros and apply print CSS with the Fullbleed CLI or JavaScript.
+title: Excel, CSV and TSV to PDF in the browser or Node.js
+description: Choose a sheet and columns from an Excel workbook or print a CSV or TSV table. Preview a searchable PDF locally and reuse the layout in Node.js.
 ---
 
-# Convert CSV and TSV to PDF
+# Convert Excel, CSV and TSV to PDF {#convert-csv-and-tsv-to-pdf}
 
-For a one-off export, [open the spreadsheet editor](https://fullbleed-engine.github.io/fullbleed-node/csv/)
-and paste a range from Excel or Google Sheets. For a report you run every
-week, save your sheet as UTF-8 CSV or TSV and run this command with Node.js 22
-or newer.
+[Open an Excel workbook](https://fullbleed-engine.github.io/fullbleed-node/xlsx/){ .md-button .md-button--primary }
+[Print CSV or paste cells](https://fullbleed-engine.github.io/fullbleed-node/csv/){ .md-button }
+
+For an `.xlsx` file, choose a worksheet and the columns to print. For just a
+few cells, copy a range with its headings from Excel or Google Sheets and
+paste it into the CSV editor. Both editors run locally in your browser.
+
+## Print selected Excel columns
+
+Suppose your warehouse needs a packing list without prices. Try this with
+the [sample workbook](https://fullbleed-engine.github.io/fullbleed-node/xlsx/example.xlsx) in the Excel editor.
+
+1. Choose **June orders** and leave **Header row** at **1**. If your own
+   workbook has a title above the table, enter the row number of the headings.
+2. Clear **Revenue** and change **Report title** to **Packing list**.
+3. Check **Rows**. The first order should read `DS-0204`, `Pine & Co.`,
+   `Jun 01` and `38`. Check **PDF** and choose **Download PDF**.
+
+The editor builds a new table from the displayed values. It skips hidden
+sheets, rows and columns. Saved formula results can still reveal data from
+other cells. Recalculate in Excel before exporting and review the values
+before sharing. Use a trusted workbook up to 5 MB with one table per sheet.
+
+### Print next week's workbook
+
+Download **Node.js ZIP** from your edited report. The ZIP includes the
+selected values and print settings, so treat it like the report itself.
+Extract it and run these commands in its folder with Node.js 22 or newer.
+
+```sh
+npm ci --ignore-scripts
+node render.mjs
+```
+
+Open `report.pdf` to check your saved layout. To reuse it, put the updated
+workbook in that folder as `next.xlsx` and run this command.
+
+```sh
+node render.mjs next.xlsx next.pdf
+```
+
+Keep the same sheet name, header row, selected column letters and headings.
+If a heading changes, reselect the columns in the editor and export a new
+project. [See the code and workbook limits](https://github.com/fullbleed-engine/fullbleed-node/tree/main/examples/xlsx).
+
+## Print a CSV or TSV file from the terminal
+
+Save your sheet as UTF-8 CSV or TSV with a header row. Run this command
+with Node.js 22 or newer.
 
 ```sh
 npx fullbleed@0.17.0 csv orders.csv
