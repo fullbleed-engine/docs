@@ -42,6 +42,10 @@ examples/arabic-invoice/fonts/OFL.txt -text -whitespace
 docs/assets/arabic-invoice/** -text
 docs/assets/arabic-invoice/*.pdf binary
 examples/node/** text eol=lf
+docs/assets/json-invoice/*.js text eol=lf
+docs/assets/json-invoice/*.json text eol=lf
+docs/assets/json-invoice/*.txt text eol=lf
+docs/assets/json-invoice/*.css text eol=lf
 examples/node-queue/** text eol=lf
 docs/assets/node-queue/** -text
 docs/assets/node-queue/*.pdf binary

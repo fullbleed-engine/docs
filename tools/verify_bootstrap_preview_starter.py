@@ -10,6 +10,7 @@ import sys
 import tempfile
 import zipfile
 
+from bootstrap_archive import ARCHIVES, github_wheels
 from pypdf import PdfReader
 import pypdfium2 as pdfium
 
@@ -41,7 +42,10 @@ def main():
         package = packages[0]
         assert package["metadata"]["version"] == manifest["engine_wheels"]["package_version"]
         download = package["download_info"]
-        matches = [item for item in manifest["engine_wheels"]["files"] if item["url"] == download["url"]]
+        wheels = manifest["engine_wheels"]
+        if args.channel in ARCHIVES:
+            wheels = github_wheels(args.channel, wheels)
+        matches = [item for item in wheels["files"] if item["url"] == download["url"]]
         assert len(matches) == 1 and matches[0]["sha256"] == download["archive_info"]["hashes"]["sha256"]
         installation = {"url": download["url"], "sha256": matches[0]["sha256"]}
 

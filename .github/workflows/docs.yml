@@ -281,7 +281,13 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+      - name: Install archived Bootstrap wheels from their original GitHub releases
+        if: matrix.channel == 'alpha' || matrix.channel == 'alpha2'
+        run: |
+          python tools/bootstrap_archive.py --channel ${{ matrix.channel }} --out target/archive
+          python -m pip install --pre --force-reinstall --report bootstrap-install.json -r target/archive/requirements-preview.txt
       - name: Install the exact Bootstrap wheel
+        if: matrix.channel != 'alpha' && matrix.channel != 'alpha2'
         run: python -m pip install --pre --force-reinstall --report bootstrap-install.json -r examples/bootstrap-${{ matrix.channel }}/${{ matrix.channel != 'preview' && 'requirements.txt' || 'requirements-preview.txt' }}
       - name: Install independent verification readers
         run: python -m pip install pypdf==6.19.0 pypdfium2==5.14.0 Pillow==12.3.0

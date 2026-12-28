@@ -1,16 +1,19 @@
 // SPDX-License-Identifier: MIT
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
-import { renderPdf } from 'fullbleed';
+import { makeInvoice } from './make-invoice.mjs';
 
-const customer = 'Maple & Finch';
-const escapeHtml = text => text.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const html = (await readFile(new URL('./invoice.html', import.meta.url), 'utf8'))
-  .replace('Maple &amp; Finch', escapeHtml(customer));
-const css = await readFile(new URL('./invoice.css', import.meta.url), 'utf8');
-const result = await renderPdf({ html, css, previewDpi: 96 });
 const output = resolve(process.argv[2] ?? 'output/invoice');
+const input = process.argv[3] ?? new URL('./invoice.json', import.meta.url);
+const data = JSON.parse(await readFile(input, 'utf8'));
+const result = await makeInvoice(data, { previewDpi: 96 });
+const pdf = join(output, 'invoice.pdf');
 await mkdir(output, { recursive: true });
-await writeFile(join(output, 'invoice.pdf'), result.pdf);
-for (let i = 0; i < result.previews.length; i++) await writeFile(join(output, `page-${i + 1}.png`), result.previews[i]);
-console.log(JSON.stringify({ pdf: join(output, 'invoice.pdf'), pages: result.pages, missingGlyphs: result.missingGlyphs, engine: result.engineVersion }));
+await writeFile(pdf, result.pdf);
+for (const [i, preview] of result.previews.entries()) {
+  await writeFile(join(output, `page-${i + 1}.png`), preview);
+}
+console.log(JSON.stringify({
+  pdf, total: result.total, pages: result.pages, missingGlyphs: result.missingGlyphs,
+  engine: result.engineVersion,
+}));

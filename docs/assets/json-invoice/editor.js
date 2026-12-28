@@ -9,6 +9,12 @@ const dialog = document.querySelector('dialog');
 let renderer, template, css, samples;
 let job, pdf, previews = [], page = 0;
 let saving = false;
+let revision = 0;
+
+function syncDownloads() {
+  $('project').disabled = $('node-project').disabled = saving || !pdf;
+  $('save-json').disabled = !pdf;
+}
 
 function message(value, error = false) {
   $('status').textContent = value;
@@ -30,10 +36,12 @@ function showPage(n) {
 }
 
 function reset() {
+  revision++;
   job?.abort();
   job = null;
   if (pdf) URL.revokeObjectURL(pdf);
   pdf = null;
+  syncDownloads();
   $('download').removeAttribute('href');
   $('download').setAttribute('aria-disabled', 'true');
   for (const url of previews) URL.revokeObjectURL(url);
@@ -43,21 +51,53 @@ function reset() {
   $('waiting').hidden = false;
   $('waiting').textContent = 'Render to see your changes';
   $('counter').textContent = '– / –';
-  for (const key of ['next', 'previous', 'zoom', 'project']) $(key).disabled = true;
+  for (const key of ['next', 'previous', 'zoom']) $(key).disabled = true;
   $('render').disabled = false;
   $('data').removeAttribute('aria-invalid');
 }
 
-async function render() {
+function invoice(text) {
+  if (text.length > 40000) throw new Error('Keep the JSON below 40,000 characters.');
+  let data;
+  try { data = JSON.parse(text); }
+  catch { throw new Error('Check the JSON for missing quotes, braces or commas.'); }
+  return fillInvoice(data, template);
+}
+
+async function openJson() {
+  const file = $('file').files[0];
+  if (!file) return;
+  $('file').value = '';
+  const snapshot = ++revision;
+  try {
+    if (file.size > 120000) throw new Error('Keep the JSON below 40,000 characters.');
+    const text = await file.text();
+    if (snapshot !== revision) return;
+    // Validate before replacing the last working invoice.
+    const layout = invoice(text);
+    $('data').value = text;
+    $('data').scrollTop = 0;
+    await render(layout);
+  } catch (error) {
+    if (snapshot === revision) message('Could not open file. ' + error.message, true);
+  }
+}
+
+function saveJson() {
+  const url = URL.createObjectURL(new Blob([$('data').value], { type: 'application/json' }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'invoice.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+
+async function render(layout) {
   reset();
   const task = new AbortController();
   job = task;
   try {
-    let data;
-    try { data = JSON.parse($('data').value); }
-    catch { throw new Error('Check the JSON for missing quotes, braces or commas.'); }
-    if ($('data').value.length > 40000) throw new Error('Keep the JSON below 40,000 characters.');
-    const { html, total } = fillInvoice(data, template);
+    const { html, total } = layout ?? invoice($('data').value);
     $('render').disabled = true;
     $('waiting').textContent = 'Rendering…';
     message('Rendering the invoice…');
@@ -70,7 +110,7 @@ async function render() {
     showPage(0);
     $('download').href = pdf;
     $('download').removeAttribute('aria-disabled');
-    $('project').disabled = saving;
+    syncDownloads();
     message(`${total} USD · ${result.pages} ${result.pages === 1 ? 'page' : 'pages'} · Ready to download`);
   } catch (error) {
     if (job !== task) return;
@@ -86,6 +126,27 @@ async function load(name) {
   const response = await fetch(new URL(name, import.meta.url));
   if (!response.ok) throw new Error('Could not load ' + name);
   return response.text();
+}
+
+async function saveProject(node) {
+  const snapshot = job;
+  const json = $('data').value;
+  saving = true;
+  syncDownloads();
+  message(node ? 'Packing your JSON and the Node.js starter…' : 'Packing your JSON and the offline editor…');
+  try {
+    const { downloadProject, downloadNodeProject } = await import('./project.js');
+    const download = node ? downloadNodeProject : downloadProject;
+    await download(runtime, json);
+    if (snapshot === job) message(node
+      ? 'Node.js ZIP downloaded. Extract it and open README.md.'
+      : 'Browser ZIP downloaded. Extract it and open README.txt.');
+  } catch (error) {
+    if (snapshot === job) message(error.message, true);
+  } finally {
+    saving = false;
+    syncDownloads();
+  }
 }
 
 async function start() {
@@ -112,7 +173,11 @@ async function start() {
     };
   }
   $('data').oninput = () => { reset(); message('Render again to update your download.'); };
-  $('render').onclick = render;
+  $('render').onclick = () => render();
+  $('open-json').disabled = false;
+  $('open-json').onclick = () => $('file').click();
+  $('file').onchange = openJson;
+  $('save-json').onclick = saveJson;
   $('previous').onclick = () => showPage(page - 1);
   $('next').onclick = () => showPage(page + 1);
   $('zoom').onclick = () => {
@@ -122,23 +187,8 @@ async function start() {
     dialog.scrollTop = 0;
   };
   $('close').onclick = () => dialog.close();
-  $('project').onclick = async () => {
-    const snapshot = job;
-    const json = $('data').value;
-    saving = true;
-    $('project').disabled = true;
-    message('Packing the source, your JSON and the local engine…');
-    try {
-      const { downloadProject } = await import('./project.js');
-      await downloadProject(runtime, json);
-      if (snapshot === job) message('Project downloaded. See README.txt to run it locally.');
-    } catch (error) {
-      if (snapshot === job) message(error.message, true);
-    } finally {
-      saving = false;
-      $('project').disabled = !pdf;
-    }
-  };
+  $('project').onclick = () => saveProject(false);
+  $('node-project').onclick = () => saveProject(true);
   await render();
 }
 start().catch(error => {

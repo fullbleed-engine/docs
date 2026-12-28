@@ -14,9 +14,27 @@ async function digest(bytes) {
   return Array.from(hash, x => x.toString(16).padStart(2, '0')).join('');
 }
 
+function writer(runtime) {
+  const offline = runtime.href === local('./fullbleed/').href;
+  return local(offline ? 'zip-store.js' : '../playground/zip-store.js');
+}
+
+export async function downloadNodeProject(runtime, json) {
+  const { storeZip } = await import(writer(runtime));
+  const source = await read(local('node-project.json'));
+  const files = JSON.parse(new TextDecoder().decode(source));
+  const entries = Object.entries(files).map(([name, text]) => {
+    if (!/^[A-Za-z0-9][A-Za-z0-9.-]*$/.test(name) || name.toLowerCase() === 'invoice.json' ||
+        typeof text !== 'string') throw new Error('Invalid Node.js project file.');
+    return { name, bytes: utf8.encode(text) };
+  });
+  entries.push({ name: 'invoice.json', bytes: utf8.encode(json) });
+  saveZip(storeZip(entries), 'fullbleed-node-invoice.zip');
+}
+
 export async function downloadProject(runtime, json) {
   const offline = runtime.href === local('./fullbleed/').href;
-  const zipWriter = local(offline ? 'zip-store.js' : '../playground/zip-store.js');
+  const zipWriter = writer(runtime);
   const { storeZip } = await import(zipWriter);
   const manifest = await read(new URL('build.json', runtime));
   const build = JSON.parse(new TextDecoder().decode(manifest));
@@ -30,7 +48,7 @@ export async function downloadProject(runtime, json) {
     return { name: 'fullbleed/' + name, bytes };
   }));
   const source = ['editor.js', 'editor.css', 'project.js', 'invoice.js', 'invoice.html.txt', 'invoice.css',
-    'invoice.json', 'launch.json', 'mark.svg', 'README.txt'];
+    'invoice.json', 'launch.json', 'node-project.json', 'mark.svg', 'README.txt'];
   const files = await Promise.all(source.map(async name => ({ name, bytes: await read(local(name)) })));
   const html = new TextDecoder().decode(await read(local('index.html')));
   const index = html.replace('data-runtime="../browser-demo/fullbleed/"', 'data-runtime="./fullbleed/"');
@@ -42,10 +60,14 @@ export async function downloadProject(runtime, json) {
     { name: 'fullbleed/build.json', bytes: manifest },
     ...files, ...assets,
   ]);
+  saveZip(zip, 'fullbleed-json-invoice.zip');
+}
+
+function saveZip(zip, filename) {
   const url = URL.createObjectURL(new Blob([zip], { type: 'application/zip' }));
   const link = document.createElement('a');
   link.href = url;
-  link.download = 'fullbleed-json-invoice.zip';
+  link.download = filename;
   document.body.append(link);
   link.click();
   link.remove();

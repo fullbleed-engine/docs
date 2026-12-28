@@ -113,7 +113,7 @@ def main(args):
                         print(json.dumps(dict(guide=name, width=width, downloadVerified=True)), flush=True)
                 page.set_viewport_size({'width': 1440, 'height': 1000})
                 page.goto(origin + '/', wait_until='domcontentloaded')
-                for label, expected in [('Node.js', 'npm install fullbleed'), ('Rust', f"fullbleed@={quickstart}"), ('C# / .NET', f"FullBleed.DotNet --version {dotnet['packageVersion']}")]:
+                for label, expected in [('Node.js', f"npm install --save-exact fullbleed@{node['package_version']}"), ('Rust', f"fullbleed@={quickstart}"), ('C# / .NET', f"FullBleed.DotNet --version {dotnet['packageVersion']}")]:
                     page.locator('.tabbed-labels label').filter(has_text=re.compile('^' + re.escape(label) + '$')).click()
                     expect(page.locator('.tabbed-block:visible')).to_contain_text(expected)
                     checks.append('homepage ' + label + ' tab shows tested setup')

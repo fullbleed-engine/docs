@@ -6,7 +6,8 @@ header, nav, .brand, .actions, .examples, .pages, .tools { display: flex; align-
 header, .examples { justify-content: space-between; }
 header { padding: 16px clamp(20px,4vw,72px); border-bottom: 1px solid #d0d9d2; }
 .brand { font-size: 21px; letter-spacing: -.9px; font-weight: 740; gap: 8px; }
-nav { gap: 24px; }
+nav { gap: 10px; }
+#guide { margin-right: 12px; }
 a { color: inherit; font-size: 14px; font-weight: 570; text-underline-offset: 4px; }
 button, .button {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -21,15 +22,19 @@ main { display: grid; grid-template-columns: minmax(402px, 46%) 1fr; min-height:
 .edit { display: flex; flex-direction: column; width: 100%; max-width: 780px; margin-left: auto; padding: clamp(20px,3.3vw,64px) clamp(24px,4vw,72px) 24px; }
 h1 { font-size: clamp(28px,2.8vw,48px); line-height: 1.12; letter-spacing: -.045em; font-weight: 710; }
 p { color: #4a6258; margin-top: 10px; }
-.examples { margin: 26px 0 10px; }
+.examples { margin: 20px 0 8px; }
 label { font-size: 14px; font-weight: 640; }
 .examples button { font-size: 13px; min-height: 34px; padding: 6px 10px; }
+.files {
+  display: flex; gap: 4px; padding: 3px 6px; border: 1px solid #c8d3cc; border-bottom: none;
+  background: #eef3ed; border-radius: 8px 8px 0 0;
+}
+.files button { padding: 4px 9px; min-height: 32px; font-size: 13px; background: transparent; border-color: transparent; }
 textarea {
   flex: 1; width: 100%; resize: vertical; min-height: 265px; height: 41svh;
-  border: 1px solid #c8d3cc; border-radius: 8px; padding: 14px 16px;
+  border: 1px solid #c8d3cc; border-radius: 0 0 8px 8px; padding: 14px 16px;
   color: #123b2f; background: #fff; font: 13px/1.56 Consolas, "Liberation Mono", monospace;
 }
-.compact { display: none; }
 #hint, #status { font-size: 13px; }
 #status { min-height: 1.5em; font-weight: 540; }
 #status.error { color: #a13314; }
@@ -62,13 +67,13 @@ dialog::backdrop { background: #0b241fcc; }
   .canvas { width: min(100%, 550px); }
   textarea { flex: auto; min-height: 190px; height: 34svh; }
   .examples, .actions { margin-top: 16px; }
-  nav { gap: 10px; }
+  #guide { margin-right: 0; }
 }
-@media (max-width: 540px) {
+@media (max-width: 612px) {
   header { flex-wrap: wrap; padding: 12px 16px; gap: 8px; }
   .brand { font-size: 18px; }
   .brand img { width: 26px; height: 26px; }
-  nav { width: 100%; justify-content: space-between; }
+  nav { width: 100%; gap: 6px; justify-content: space-between; flex-wrap: wrap; }
   nav > *, .actions > * { padding: 7px 9px; font-size: 13px; }
   .tools { gap: 3px; }
   .tools button { padding: 6px; }
@@ -76,8 +81,8 @@ dialog::backdrop { background: #0b241fcc; }
   #counter { min-width: 44px; }
   .label, #counter { font-size: 12px; }
 }
-@media (max-width: 365px) {
+@media (max-width: 415px) {
   .wide { display: none; }
-  .compact { display: inline; }
+  nav > * { padding: 6px; gap: 4px; }
   #guide { text-transform: capitalize; }
 }

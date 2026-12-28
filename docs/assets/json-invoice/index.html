@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>JSON to PDF invoices · Fullbleed</title>
-  <meta name="description" content="Edit a JSON invoice, preview every page and download the PDF or the working JavaScript project.">
+  <meta name="description" content="Edit a JSON invoice, preview every page and download the PDF or a working browser or Node.js project.">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="editor.css">
   <script type="module" src="editor.js"></script>
@@ -15,19 +15,25 @@
     <div class="brand"><img src="mark.svg" width="32" height="32" alt="">Fullbleed</div>
     <nav aria-label="Project">
       <a id="guide" href="https://docs.fullbleed.dev/guides/javascript-invoice/"><span class="wide">Developer </span>guide <span aria-hidden="true">↗</span></a>
-      <button id="project" title="Includes your current invoice data" disabled><span class="wide">Download project</span><span class="compact">Project ZIP</span> <span aria-hidden="true">↓</span></button>
+      <button id="project" title="Download the offline editor with your invoice data" disabled>Browser ZIP <span aria-hidden="true">↓</span></button>
+      <button id="node-project" title="Download a Node.js starter with your invoice data" disabled>Node.js ZIP <span aria-hidden="true">↓</span></button>
     </nav>
   </header>
   <main>
     <section class="edit" aria-labelledby="title">
       <h1 id="title">JSON to PDF invoice</h1>
-      <p>Edit the data and render in this browser. <span id="privacy">The project ZIP includes your current JSON.</span></p>
+      <p>Render in your browser. <span id="privacy">Both ZIPs include your invoice data.</span></p>
       <div class="examples">
         <label for="data">Invoice data</label>
         <div role="group" aria-label="Load example">
           <button data-example="invoice.json" disabled>3 items</button>
           <button data-example="launch.json" disabled>24 items</button>
         </div>
+      </div>
+      <div class="files" role="group" aria-label="Invoice files">
+        <input hidden type="file" id="file" accept=".json,application/json">
+        <button id="open-json" disabled>Open JSON</button>
+        <button id="save-json" disabled>Save JSON</button>
       </div>
       <textarea id="data" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="40000" aria-describedby="hint" disabled></textarea>
       <p id="hint">Enter <code>rateCents</code> as whole cents. <code>12500</code> means $125 per hour.</p>

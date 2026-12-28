@@ -5,12 +5,13 @@
   "type": "module",
   "scripts": {
     "render": "node render.mjs",
+    "render:long": "node render.mjs output/launch launch.json",
     "render:report": "node render-report.mjs"
   },
   "engines": {
     "node": ">=22"
   },
   "dependencies": {
-    "fullbleed": "0.9.0"
+    "fullbleed": "0.20.0"
   }
 }
