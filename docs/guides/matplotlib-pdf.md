@@ -145,15 +145,16 @@ includes the Python that produced the chart and table. The data is simulated.
 
 [Download harbor.ipynb](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-notebook-v0.1.0/harbor.ipynb){ .md-button .md-button--primary }
 
-In the download folder, use Python 3.11 in a fresh environment. Install the
-optional package from its GitHub release. Both commands use the same saved data.
+In the download folder, install the [notebook exporter from GitHub](https://github.com/fullbleed-engine/fullbleed-official/releases/tag/fullbleed-notebook-v0.1.0)
+in a fresh Python environment. Both exports use the same saved data.
 
 ```sh
 python -m pip install "https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-notebook-v0.1.0/fullbleed_notebook-0.1.0-py3-none-any.whl"
-fullbleed-notebook harbor.ipynb --no-input -o report.pdf
+fullbleed-notebook harbor.ipynb --no-input
 fullbleed-notebook harbor.ipynb -o review.pdf
 ```
 
+Open `harbor.pdf` to read the report and `review.pdf` to check the code.
 If you already use **nbconvert**, install the Jupyter extra in its environment.
 
 ```sh

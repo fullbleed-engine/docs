@@ -13,6 +13,8 @@ or need a Python or TeX installation.
 [Open the notebook converter](https://fullbleed-engine.github.io/fullbleed-node/notebook/){ .md-button .md-button--primary }
 [Download the sample notebook](https://fullbleed-engine.github.io/fullbleed-node/notebook/harbor.ipynb){ .md-button }
 
+Prefer a script? [Export with Python](#export-with-python) or [run the Node.js example](#repeat-the-export-locally).
+
 ## Try the same notebook three ways
 
 The sample follows two ferry routes over a week. On Saturday, Seal Island
@@ -69,8 +71,20 @@ Use a new output filename each time. Edit `settings.json` to change `mode`,
 `range` or `paper`. Clear the range with `"range": ""` when switching to
 a shorter file. Change colors, spacing or type sizes in `print.css`.
 
-For **Python or Jupyter**, [install the command and nbconvert exporter](matplotlib-pdf.md#export-a-jupyter-notebook-to-pdf).
-The Python exporter has its own layout and offers optional math rendering.
+## Export with Python
+
+[Install the Python exporter](matplotlib-pdf.md#export-a-jupyter-notebook-to-pdf)
+and download the [sample notebook](https://fullbleed-engine.github.io/fullbleed-node/notebook/harbor.ipynb).
+Open a terminal in its folder and create a report from the saved outputs.
+
+```sh
+fullbleed-notebook harbor.ipynb --no-input
+```
+
+Open `harbor.pdf` next to the notebook. To include the code, run
+`fullbleed-notebook harbor.ipynb -o review.pdf`. The original notebook
+stays untouched. For a Jupyter workflow,
+[install the nbconvert exporter](matplotlib-pdf.md#export-a-jupyter-notebook-to-pdf).
 
 ## Missing an output?
 

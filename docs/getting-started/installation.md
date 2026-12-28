@@ -60,6 +60,43 @@ only to this command.
 python -m pip install -i https://docs.fullbleed.dev/simple fullbleed==2.5.65
 ```
 
+## Python integrations
+
+Install just the integration you need. Each package includes Fullbleed as a dependency.
+
+=== "Django"
+
+    Return a PDF from a view using a Django template and a print stylesheet.
+
+    ```sh
+    python -m pip install django-fullbleed
+    ```
+
+    [Build an account statement](../guides/web-frameworks.md#render-django-templates-as-pdf-files)
+
+=== "MkDocs"
+
+    Make a downloadable PDF handbook each time you build your site.
+
+    ```sh
+    python -m pip install mkdocs-fullbleed
+    ```
+
+    [Build a four-page handbook](../guides/mkdocs-pdf.md#build-the-example)
+
+=== "Jupyter"
+
+    Turn a saved notebook into a report without running its cells.
+
+    [Install the notebook exporter](../guides/matplotlib-pdf.md#export-a-jupyter-notebook-to-pdf)
+    and download the sample. In the download folder, run
+
+    ```sh
+    fullbleed-notebook harbor.ipynb --no-input
+    ```
+
+    [Print a notebook with or without code](../guides/jupyter-notebook-to-pdf.md#export-with-python)
+
 ## Install with Conda or Micromamba { #conda }
 
 Give Fullbleed its own environment with Python 3.12. Run both commands
