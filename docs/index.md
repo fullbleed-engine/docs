@@ -92,12 +92,12 @@ With Pandoc you can [print Word and Markdown files with the same CSS](guides/pan
 
 === "Python"
 
-    Install 2.5.65 on standard CPython 3.10–3.15. The
-    [Fullbleed index](getting-started/installation.md#python-stable) provides the
-    engine, CLI and fonts in a single wheel for Windows, macOS or Linux.
+    Install [Fullbleed 2.5.65](getting-started/installation.md#python-stable)
+    from PyPI on standard CPython 3.10–3.15. Each wheel includes the engine,
+    CLI and fonts for Windows, macOS or Linux.
 
     ```sh
-    python -m pip install -i https://docs.fullbleed.dev/simple fullbleed==2.5.65
+    python -m pip install fullbleed==2.5.65
     python -m fullbleed demo
     ```
 

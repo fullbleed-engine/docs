@@ -13,25 +13,27 @@ Python interpreter, or install into an existing Python project below.
 
 ## Install 2.5.65 { #python-stable }
 
-In a [virtual environment](#use-a-virtual-environment), run these commands.
+<span id="installing-from-pypi"></span>
+
+Install [Fullbleed 2.5.65 from PyPI](https://pypi.org/project/fullbleed/2.5.65/)
+in a [virtual environment](#use-a-virtual-environment).
 Use `python3` if that’s your Python command.
 
 ```sh
-python -m pip install -i https://docs.fullbleed.dev/simple fullbleed==2.5.65
+python -m pip install fullbleed==2.5.65
 python -m fullbleed --version
 python -m fullbleed doctor --strict --json
 ```
 
-The `-i` option uses [Fullbleed’s wheel index](https://docs.fullbleed.dev/simple/fullbleed/)
-for this command. Pip selects the matching wheel from the
-[GitHub release](https://github.com/fullbleed-engine/fullbleed-official/releases/tag/v2.5.65)
-and checks its SHA-256 digest. Keep your usual index for other packages.
+To install the latest stable release in a new environment, use
+`python -m pip install fullbleed`. To upgrade an existing installation,
+run `python -m pip install --upgrade fullbleed`.
 
 Want to try it first? With [uv](https://docs.astral.sh/uv/) installed,
 run this in an empty folder and open `fullbleed-demo/output/invoice.pdf`.
 
 ```sh
-uvx --default-index https://docs.fullbleed.dev/simple fullbleed@2.5.65 demo
+uvx fullbleed@2.5.65 demo
 ```
 
 [Edit the invoice](../cli/commands.md#demo){ .md-button .md-button--primary }
@@ -47,13 +49,16 @@ For the matching Python version, run
 `python -m pip install -r https://docs.fullbleed.dev/install/2.5.57.txt`
 in a fresh environment and then run `python print_island.py`.
 
-### Installing from PyPI
+### Install from GitHub Releases { #wheel-index }
 
-`python -m pip install fullbleed` uses your configured package index.
-While the [PyPI storage request](https://github.com/pypi/support/issues/13657)
-is open, PyPI’s latest available version can vary by platform. It has
-2.5.56 for Linux and macOS and 2.5.55 for Windows. Use the versioned
-command above for 2.5.65 on all three systems.
+If your package index is missing 2.5.65, [Fullbleed’s wheel index](https://docs.fullbleed.dev/simple/fullbleed/)
+links to the same 16 wheels on [GitHub](https://github.com/fullbleed-engine/fullbleed-official/releases/tag/v2.5.65).
+Pip checks the SHA-256 digest of the selected wheel. The `-i` option applies
+only to this command.
+
+```sh
+python -m pip install -i https://docs.fullbleed.dev/simple fullbleed==2.5.65
+```
 
 ## Install with Conda or Micromamba { #conda }
 
@@ -88,9 +93,18 @@ as your destination. Copy the `wheels` folder and install with
 
 ## Add Fullbleed to a uv project
 
-For an existing project, add `"fullbleed==2.5.65"` to the dependencies in
-`pyproject.toml`. Add the following entries, merging them with any existing
-tables. The [explicit index](https://docs.astral.sh/uv/concepts/indexes/#pinning-a-package-to-an-index)
+From your project directory, add the PyPI release and check the version.
+
+```sh
+uv add fullbleed==2.5.65
+uv run fullbleed --version
+```
+
+Commit `pyproject.toml` and `uv.lock` to share the resolved version with your team.
+
+If you prefer the [Fullbleed wheel index](#wheel-index), add these entries to
+`pyproject.toml` before running `uv add`. Merge them with any existing tables.
+The [explicit index](https://docs.astral.sh/uv/concepts/indexes/#pinning-a-package-to-an-index)
 applies only to Fullbleed. Other dependencies keep their normal sources.
 
 ```toml
@@ -103,12 +117,9 @@ url = "https://docs.fullbleed.dev/simple"
 explicit = true
 ```
 
-Run `uv lock`, then `uv run fullbleed --version`. Commit `uv.lock`
-alongside `pyproject.toml` to share the resolved version with your team.
-
 ## Windows wheels for 2.5.56 { #windows-256 }
 
-If your project needs exactly 2.5.56, install it from the same index.
+If your project needs exactly 2.5.56, use the Fullbleed wheel index.
 This version predates the Linux RISC-V wheel.
 
 ```sh
@@ -142,14 +153,14 @@ On Windows PowerShell:
 
 ```powershell
 .venv\Scripts\Activate.ps1
-python -m pip install -i https://docs.fullbleed.dev/simple fullbleed==2.5.65
+python -m pip install fullbleed==2.5.65
 ```
 
 On macOS or Linux:
 
 ```bash
 source .venv/bin/activate
-python -m pip install -i https://docs.fullbleed.dev/simple fullbleed==2.5.65
+python -m pip install fullbleed==2.5.65
 ```
 
 ## Published platforms
