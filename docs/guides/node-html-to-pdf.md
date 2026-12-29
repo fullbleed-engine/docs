@@ -155,6 +155,9 @@ decision. Check both your shortest and longest realistic records.
 
 ## Compare with the optional Puppeteer reference
 
+Already have both PDFs? [Compare them in your browser](compare-pdf.md)
+to inspect alignment and page breaks and save a visual review.
+
 From the project's root:
 
 ```sh

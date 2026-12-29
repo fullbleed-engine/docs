@@ -425,6 +425,8 @@ writes both a PDF and a PNG preview, then shows how to inspect the result as JSO
 
 While editing HTML and CSS, [watch mode](guides/render-watch.md) rebuilds your
 PDF and PNG previews after saves. It is available in Fullbleed 2.5.0 and newer.
+[Compare two PDFs in your browser](guides/compare-pdf.md) to spot changes between
+revisions or test new print CSS against an approved PDF.
 Use the [PDF regression starter](guides/pdf-regression-ci.md) to compare a new
 render with a reviewed baseline in GitHub Actions and retain previews on failure.
 
