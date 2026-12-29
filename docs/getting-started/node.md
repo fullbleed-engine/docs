@@ -167,6 +167,10 @@ TypeScript declarations are included for both module styles.
     [JavaScript components and JSX](../guides/javascript-components.md) for
     reusable functions, tables, layouts and the HTML export options.
 
+For Angular 20.3–22, [download a PDF from a template](../guides/angular-pdf.md)
+with `fullbleed/angular` in Node package 0.21.0. The examples on this page
+remain pinned to 0.20.0.
+
 For React, [print an existing component](../guides/react-pdf.md#print-an-existing-react-component)
 with `PdfDownloadButton` in a browser or `renderReactPdf` on Node.js.
 For a plain HTML page, [add a PDF download button with one script](../guides/browser-pdf.md#add-a-pdf-download-button-to-an-html-page).
