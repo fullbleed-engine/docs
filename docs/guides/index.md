@@ -1,6 +1,6 @@
 ---
 title: PDF guides by language, framework and task
-description: Find a Fullbleed quickstart or working PDF example for Python, JavaScript, Go, Rust, PHP, C# and the command line. Browse by framework or document type.
+description: Find a Fullbleed quickstart or working PDF example for Python, JavaScript, Java, Kotlin, Go, Rust, PHP, C# and the command line. Browse by framework or document type.
 hide:
   - toc
 search:
@@ -25,6 +25,7 @@ Choose a language or search by task. For finished designs, [browse the gallery](
     <button type="button" data-stack="javascript">JavaScript</button>
     <button type="button" data-stack="node">Node.js</button>
     <button type="button" data-stack="browser">Browser</button>
+    <button type="button" data-stack="java">Java / Kotlin</button>
     <button type="button" data-stack="go">Go</button>
     <button type="button" data-stack="rust">Rust</button>
     <button type="button" data-stack="dotnet">C# / .NET</button>
@@ -52,6 +53,8 @@ Choose a language or search by task. For finished designs, [browse the gallery](
 - [**Browser JavaScript** <span>Add a download button to an HTML page with one script.</span>](browser-pdf.md){ data-for="browser" data-search="vanilla web worker receipt wasm" }
 - [**Command line** <span>Print local HTML and CSS with Fullbleed Print.</span>](html-to-pdf-cli.md){ data-for="cli" data-search="homebrew scoop standalone" }
 - [**HTML to PDF in Docker** <span>Print an itinerary or pipe your HTML through a local container.</span>](docker-html-to-pdf.md){ data-for="cli" data-search="stdin stdout linux arm64 container" }
+- [**Java and Kotlin** <span>Run a one-file invoice and add the JAR with Maven or Gradle.</span>](java-pdf.md){ data-for="java" data-search="kotlin jvm jdk print html css png" }
+- [**Spring Boot** <span>Return a PDF receipt from a Java controller.</span>](java-pdf.md#download-a-pdf-from-spring-boot){ data-for="java" data-search="springboot webmvc maven download" }
 - [**Go quickstart** <span>Run a sample invoice and create PDF bytes and PNG previews.</span>](../getting-started/go.md){ data-for="go" data-search="go run" }
 - [**Rust quickstart** <span>Print an invoice with Cargo offline or add the library to an app.</span>](../getting-started/rust.md){ data-for="rust" data-search="crate offline cargo invoice" }
 - [**C# and .NET quickstart** <span>Install the NuGet package and run an example with HTML or components.</span>](../getting-started/dotnet.md){ data-for="dotnet" data-search="asp" }

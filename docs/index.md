@@ -1,6 +1,6 @@
 ---
-title: PDF generation for Python, Go, Rust, JavaScript, PHP and C#
-description: Generate PDFs from HTML and CSS in Python, Go, Rust, JavaScript, PHP and C#. Try editable invoices and reports with bundled fonts and local rendering.
+title: PDF generation for Python, Java, Go, Rust, JavaScript, PHP and C#
+description: Generate PDFs from HTML and CSS in Python, Java, Go, Rust, JavaScript, PHP and C#. Try editable invoices and reports with bundled fonts and local rendering.
 hide:
   - toc
 ---
@@ -16,7 +16,7 @@ hide:
 [Choose your language](#choose-your-language){ .md-button .md-button--primary }
 [Try the PDF playground](playground.md){ .md-button }
 
-Python, Go, Rust, Node.js, C#, PHP and browser JavaScript.
+Python, Java, Kotlin, Go, Rust, Node.js, C#, PHP and browser JavaScript.
 [Find a guide by language or framework →](guides/index.md)
 </div>
 <figure markdown>
@@ -188,6 +188,21 @@ With Pandoc you can [print Word and Markdown files with the same CSS](guides/pan
     Open `invoice.pdf` or its `invoice.png` preview. This API covers ordinary PDF rendering and previews.
 
     [Node.js quickstart →](getting-started/node.md) · [Next.js PDF downloads](guides/nextjs-pdf.md) · [All Node.js guides](guides/index.md?stack=node)
+
+=== "Java"
+
+    **Generate an invoice with one Java file.** Save
+    [Invoice.java](https://github.com/fullbleed-engine/fullbleed-java/releases/download/v0.1.0/Invoice.java)
+    and [the JAR](https://github.com/fullbleed-engine/fullbleed-java/releases/download/v0.1.0/fullbleed-0.1.0.jar)
+    together. Run with a supported JDK 17 or newer.
+
+    ```sh
+    java --enable-native-access=ALL-UNNAMED -cp fullbleed-0.1.0.jar Invoice.java
+    ```
+
+    [Open the invoice](https://fullbleed-engine.github.io/fullbleed-java/invoice.pdf) ·
+    [Java, Kotlin, Maven and Gradle](guides/java-pdf.md) ·
+    [Spring Boot download](guides/java-pdf.md#download-a-pdf-from-spring-boot)
 
 === "Go"
 
