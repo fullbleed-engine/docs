@@ -17,7 +17,7 @@ For a host without WASI, [build a Rust PDF module for WebAssembly](#make-a-pdf-i
 
 ## Create your first PDF
 
-[Download the invoice project](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.65/fullbleed-2.5.65-rust-invoice.zip){ .md-button }
+[Download the invoice project](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.66/fullbleed-2.5.66-rust-invoice.zip){ .md-button }
 
 Extract the ZIP and run `cargo run --locked --release` inside it. Cargo
 fetches the pinned dependencies the first time. To create the same project
@@ -26,7 +26,7 @@ yourself, start in an empty directory with Rust 1.85 or newer and a native linke
 ```bash
 cargo new invoice-demo
 cd invoice-demo
-cargo add fullbleed@=2.5.65 --features svg_raster
+cargo add fullbleed@=2.5.66 --features svg_raster
 ```
 
 Replace `src/main.rs` with:
@@ -55,8 +55,8 @@ bytes, which you can also return from an HTTP handler or write to your own
 storage. For a file directly, use
 `engine.render_to_file(html, css, "invoice.pdf")?`.
 
-This example pins 2.5.65. If your project already accepts that version,
-use `cargo update -p fullbleed --precise 2.5.65` to update the lockfile.
+This example pins 2.5.66. If your project already accepts that version,
+use `cargo update -p fullbleed --precise 2.5.66` to update the lockfile.
 For photo-heavy documents, see [how to measure image time and choose image settings](../guides/photos-to-pdf.md#rust-image-settings).
 
 Adding a logo or scan? [Compare PDF size and render time with your PNGs](../guides/photos-to-pdf.md#png-streams).
@@ -242,7 +242,7 @@ playground font files.
 The `register_font_file` and `register_font_dir` helpers are also available,
 but skip unreadable or invalid files. A glyph report can find missing characters;
 it does not prove that the intended typeface loaded. The
-[API font guide](https://docs.rs/fullbleed/2.5.52/fullbleed/#supply-fonts-explicitly)
+[API font guide](https://docs.rs/fullbleed/2.5.66/fullbleed/#supply-fonts-explicitly)
 explains these choices.
 
 For one PNG per page, preview the PDF you just wrote at your chosen DPI:
@@ -409,10 +409,10 @@ For a Rust web application, [download the Axum PDF starter](../guides/axum-pdf.m
 It turns invoice JSON into a styled download with editable HTML/CSS, bundled
 fonts, a browser form, and bounded rendering work.
 
-Use [the hosted Rust API reference](https://docs.rs/fullbleed/2.5.52/fullbleed/)
+Use [the hosted Rust API reference](https://docs.rs/fullbleed/2.5.66/fullbleed/)
 for the first-PDF program, method selection, fonts, and executable examples of
-fixed-layout and reflowing templates. The first example uses 2.5.65 with
-SVG rendering enabled. See [the release checks](https://github.com/fullbleed-engine/fullbleed-official/releases/tag/v2.5.65). The downloadable designed starter remains
+fixed-layout and reflowing templates. The first example uses 2.5.66 with
+SVG rendering enabled. See [the release checks](https://github.com/fullbleed-engine/fullbleed-official/releases/tag/v2.5.66). The downloadable designed starter remains
 on its separately verified 2.5.51 dependency and Cargo lockfile, matching the
 [2.5.51 source](https://github.com/fullbleed-engine/fullbleed-official/blob/v2.5.51/src/lib.rs).
 Check

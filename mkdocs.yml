@@ -124,6 +124,7 @@ nav:
     - Fonts and languages:
       - Chinese text and fonts: guides/chinese-pdf.md
       - Arabic and English PDFs: guides/arabic-pdf.md
+      - Hindi and English PDFs: guides/hindi-pdf.md
     - Tagged PDFs and accessibility:
       - Tagged PDF workflow: accessibility/overview.md
       - Tagged PDFs in C#: guides/csharp-tagged-pdf.md

@@ -1,6 +1,6 @@
 ---
 title: Install Fullbleed for Python
-description: Install Fullbleed 2.5.65 on Windows, macOS or Linux with pip, uv or Conda. Download a pinned environment or try a PDF without creating a project.
+description: Install Fullbleed 2.5.66 on Windows, macOS or Linux with pip, uv or Conda. Download a pinned environment or try a PDF without creating a project.
 ---
 # Install Fullbleed for Python
 
@@ -11,16 +11,16 @@ third-party Python dependencies.
 Use [Conda or Micromamba](../conda.md) for a separate environment with its own
 Python interpreter, or install into an existing Python project below.
 
-## Install 2.5.65 { #python-stable }
+## Install 2.5.66 { #python-stable }
 
 <span id="installing-from-pypi"></span>
 
-Install [Fullbleed 2.5.65 from PyPI](https://pypi.org/project/fullbleed/2.5.65/)
+Install [Fullbleed 2.5.66 from PyPI](https://pypi.org/project/fullbleed/2.5.66/)
 in a [virtual environment](#use-a-virtual-environment).
 Use `python3` if that’s your Python command.
 
 ```sh
-python -m pip install fullbleed==2.5.65
+python -m pip install fullbleed==2.5.66
 python -m fullbleed --version
 python -m fullbleed doctor --strict --json
 ```
@@ -33,7 +33,7 @@ Want to try it first? With [uv](https://docs.astral.sh/uv/) installed,
 run this in an empty folder and open `fullbleed-demo/output/invoice.pdf`.
 
 ```sh
-uvx fullbleed@2.5.65 demo
+uvx fullbleed@2.5.66 demo
 ```
 
 [Edit the invoice](../cli/commands.md#demo){ .md-button .md-button--primary }
@@ -51,13 +51,13 @@ in a fresh environment and then run `python print_island.py`.
 
 ### Install from GitHub Releases { #wheel-index }
 
-If your package index is missing 2.5.65, [Fullbleed’s wheel index](https://docs.fullbleed.dev/simple/fullbleed/)
-links to the same 16 wheels on [GitHub](https://github.com/fullbleed-engine/fullbleed-official/releases/tag/v2.5.65).
+If your package index is missing 2.5.66, [Fullbleed’s wheel index](https://docs.fullbleed.dev/simple/fullbleed/)
+links to the same 16 wheels on [GitHub](https://github.com/fullbleed-engine/fullbleed-official/releases/tag/v2.5.66).
 Pip checks the SHA-256 digest of the selected wheel. The `-i` option applies
 only to this command.
 
 ```sh
-python -m pip install -i https://docs.fullbleed.dev/simple fullbleed==2.5.65
+python -m pip install -i https://docs.fullbleed.dev/simple fullbleed==2.5.66
 ```
 
 ## Python integrations
@@ -104,7 +104,7 @@ from an empty folder to create the example invoice. Keep `--solver libmamba`
 so Conda follows the package links to GitHub Releases.
 
 ```sh
-conda create --solver libmamba -n fullbleed-demo --override-channels -c https://docs.fullbleed.dev/conda -c conda-forge python=3.12 fullbleed=2.5.65
+conda create --solver libmamba -n fullbleed-demo --override-channels -c https://docs.fullbleed.dev/conda -c conda-forge python=3.12 fullbleed=2.5.66
 conda run -n fullbleed-demo fullbleed demo
 ```
 
@@ -114,26 +114,26 @@ for the available architectures and how to use Micromamba.
 
 ## Pin a release for CI
 
-The [2.5.65 requirements file](https://docs.fullbleed.dev/install/2.5.65.txt)
+The [2.5.66 requirements file](https://docs.fullbleed.dev/install/2.5.66.txt)
 pins the version and lists the allowed SHA-256 hashes for all 16 wheels.
 Review it and commit a copy for repeatable builds. Run it in a separate
 pip command because it disables other package indexes and source builds.
 
 ```sh
-python -m pip install -r https://docs.fullbleed.dev/install/2.5.65.txt
+python -m pip install -r https://docs.fullbleed.dev/install/2.5.66.txt
 ```
 
-To install offline, run `python -m pip download -r https://docs.fullbleed.dev/install/2.5.65.txt -d wheels`
+To install offline, run `python -m pip download -r https://docs.fullbleed.dev/install/2.5.66.txt -d wheels`
 on a connected computer with the same operating system, processor and Python
 as your destination. Copy the `wheels` folder and install with
-`python -m pip install --no-index --find-links wheels fullbleed==2.5.65`.
+`python -m pip install --no-index --find-links wheels fullbleed==2.5.66`.
 
 ## Add Fullbleed to a uv project
 
 From your project directory, add the PyPI release and check the version.
 
 ```sh
-uv add fullbleed==2.5.65
+uv add fullbleed==2.5.66
 uv run fullbleed --version
 ```
 
@@ -190,14 +190,14 @@ On Windows PowerShell:
 
 ```powershell
 .venv\Scripts\Activate.ps1
-python -m pip install fullbleed==2.5.65
+python -m pip install fullbleed==2.5.66
 ```
 
 On macOS or Linux:
 
 ```bash
 source .venv/bin/activate
-python -m pip install fullbleed==2.5.65
+python -m pip install fullbleed==2.5.66
 ```
 
 ## Published platforms

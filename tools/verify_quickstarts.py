@@ -14,12 +14,13 @@ from textwrap import dedent
 import fullbleed
 
 ROOT = Path(__file__).resolve().parents[1]
-QUICKSTART_RELEASE = "2.5.65"
+QUICKSTART_RELEASE = "2.5.66"
 FIXTURES = [
     ("index.md", "invoice.pdf", [("Invoice INV-1042", "USD 1,200.00")], True),
     ("getting-started/quickstart.md", "invoice.pdf", [("Invoice INV-1042", "USD 1,200.00")], True),
     ("getting-started/first-pdf.md", "output/invoice.pdf", [("Service invoice", "INV-1042", "USD 1,200.00")], True),
     ("engine/assets.md", "registered-font.pdf", [("Quarterly statement",)], True),
+    ("guides/hindi-pdf.md", "session.pdf", [("किताबें और कविता", "कवि से बातचीत", "Meet the poet")], True),
     ("guides/bank-statements.md", "statements.pdf", [("ST-001", "Ada"), ("ST-002", "Grace")], True),
 ]
 
@@ -150,6 +151,18 @@ def main():
                 "feature": "bundled_standard_font_previews", "available": available})
         if page == "getting-started/first-pdf.md":
             assert len(list((folder / "output/preview").glob("*.png"))) == 1
+
+    # Exercise the exact file readers download as well as the short example above.
+    programme = ROOT / "docs/assets/hindi/programme.py"
+    festival = workspace / "programme"
+    festival.mkdir()
+    run("programme", ["-I", programme], festival)
+    assert (festival / "programme.png").read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
+    titles = [("कविता पाठ", "कहानी की कार्यशाला", "कवि से बातचीत",
+               "Poetry reading", "Story workshop", "Meet the poet")]
+    snippets.append({"page": "assets/hindi/programme.py",
+                     "source_sha256": hashlib.sha256(programme.read_bytes()).hexdigest(),
+                     **inspect(festival / "programme.pdf", titles, True)})
 
     project = workspace / "my-report"
     project.mkdir()

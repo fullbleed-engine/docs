@@ -137,6 +137,7 @@ Choose a language or search by task. For finished designs, [browse the gallery](
 
 - [**Complete HTML documents** <span>Use embedded styles and print settings from an HTML file.</span>](complete-html.md){ data-for="python" data-search="css" }
 - [**Chinese and English text** <span>Use local fonts for a bilingual invoice.</span>](chinese-pdf.md){ data-for="python" data-search="cjk simplified" }
+- [**Hindi and English text** <span>Edit a bilingual event programme and check searchable Devanagari text.</span>](hindi-pdf.md){ data-for="python" data-search="devanagari noto sans hindi unicode" }
 - [**Arabic and English text** <span>Set right-to-left layout and fonts for an invoice.</span>](arabic-pdf.md){ data-for="python" data-search="rtl" }
 - [**Clickable links** <span>Add web, email and table of contents links in the Python alpha.</span>](pdf-links.md){ data-for="python" data-search="url" }
 - [**Accessible document example** <span>Inspect the component source and checks for a community guide.</span>](accessible-showcase.md){ data-for="python" data-search="accessibility pdf ua tagged" }

@@ -13,7 +13,7 @@ Generate a sample invoice on Windows, macOS or Linux with
 [uv](https://docs.astral.sh/uv/). Run this in an empty folder.
 
 ```sh
-uvx fullbleed@2.5.65 demo
+uvx fullbleed@2.5.66 demo
 ```
 
 Open `fullbleed-demo/output/invoice.pdf`.
@@ -35,11 +35,11 @@ If you [created the Conda environment](../conda.md), activate
 it and skip this pip command.
 
 ```bash
-python -m pip install fullbleed==2.5.65
+python -m pip install fullbleed==2.5.66
 ```
 
 Choose one tab and save its complete example as `hello.py`. These examples are
-checked with Fullbleed **2.5.65**.
+checked with Fullbleed **2.5.66**.
 
 === "HTML/CSS"
 
@@ -235,17 +235,17 @@ with a complete shelf-card project and checks of the actual PDF dimensions.
 
 ## Install from GitHub Releases
 
-If your Python index is missing 2.5.65, use the [Fullbleed wheel index](installation.md#wheel-index).
+If your Python index is missing 2.5.66, use the [Fullbleed wheel index](installation.md#wheel-index).
 Choose one of the following commands. For a project in a virtual environment, run
 
 ```sh
-python -m pip install -i https://docs.fullbleed.dev/simple fullbleed==2.5.65
+python -m pip install -i https://docs.fullbleed.dev/simple fullbleed==2.5.66
 ```
 
 To try the invoice in an empty folder with uv, run
 
 ```sh
-uvx --default-index https://docs.fullbleed.dev/simple fullbleed@2.5.65 demo
+uvx --default-index https://docs.fullbleed.dev/simple fullbleed@2.5.66 demo
 ```
 
 [Examples and generated PDFs](../examples.md) · [Web framework examples](../guides/web-frameworks.md) · [Python API](../engine/pdf-engine.md) · [CLI reference](../cli/commands.md)
