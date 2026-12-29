@@ -15,6 +15,8 @@ or need a Python or TeX installation.
 
 Prefer a script? [Export with Python](#export-with-python) or [run the Node.js example](#repeat-the-export-locally).
 
+To rerun the analysis as you print, [build a Quarto report from a CSV](quarto-pdf.md#update-a-chart-from-a-csv).
+
 ## Try the same notebook three ways
 
 The sample follows two ferry routes over a week. On Saturday, Seal Island

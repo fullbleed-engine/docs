@@ -79,6 +79,7 @@ Choose a language or search by task. For finished designs, [browse the gallery](
 
 - [**pandas DataFrames** <span>Export every row and repeat headers across pages.</span>](pandas-to-pdf.md){ data-for="python" data-search="csv table dataframe" }
 - [**Excel, CSV and TSV tables** <span>Pick a sheet, print selected columns and reuse the layout in Node.js.</span>](csv-to-pdf.md){ data-for="browser node cli" data-search="spreadsheet xlsx workbook" }
+- [**Quarto reports** <span>Render HTML and PDF together or update a chart from data.</span>](quarto-pdf.md){ data-for="python cli" data-search="qmd quarto render post-render matplotlib" }
 - [**Jupyter notebook export** <span>Choose cells from a saved notebook and keep charts and tables.</span>](jupyter-notebook-to-pdf.md){ data-for="browser node python" data-search="ipynb colab nbconvert" }
 - [**Invoice notebook** <span>Try Python in Google Colab with editable data and a PDF preview.</span>](../getting-started/notebook.md){ data-for="python" data-search="jupyter ipynb" }
 - [**Matplotlib figures** <span>Combine SVG plots, metrics and selectable tables in a report.</span>](matplotlib-pdf.md){ data-for="python" data-search="jupyter chart notebook nbconvert" }
