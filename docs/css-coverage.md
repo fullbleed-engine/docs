@@ -7,15 +7,20 @@ description: Check CSS support for PDF documents against 1,662 examples. Inspect
 Fullbleed lays out static HTML/CSS as paged documents. Use the tested examples
 below to evaluate the styling and page layout your invoices and reports need.
 
-The [2.5.65 Linux wheel](guides/css-corpus.md#verify-2565) matched 2.5.64 on
-all 1,662 PDF hashes, scores and verdicts. The comparison still fails on two
-border images and a blurred inset shadow.
+In the [2.5.66 release comparison](https://github.com/fullbleed-engine/fullbleed-official/actions/runs/52398328109),
+one result changed. The weight 600 example now prints heavier than weight 400
+when only the regular face is available. The reference draws both lines at
+the same weight. Set `font-synthesis-weight: none` to keep the regular face
+or [register the semibold file](engine/font-registration.md) for a closer match
+to your design. Two border images and a blurred inset shadow also differ.
 
-| Verdict | [2.5.64](https://github.com/fullbleed-engine/fullbleed-official/actions/runs/52061238137) | [2.5.65](https://github.com/fullbleed-engine/fullbleed-official/actions/runs/52109770564) |
+| Verdict | [2.5.65](https://github.com/fullbleed-engine/fullbleed-official/actions/runs/52109770564) | [2.5.66](https://github.com/fullbleed-engine/fullbleed-official/actions/runs/52398328109) |
 | --- | ---: | ---: |
-| Passed | 1,643 | 1,643 |
-| Failed | 3 | 3 |
+| Passed | 1,643 | 1,642 |
+| Failed | 3 | 4 |
 | Disputed | 16 | 16 |
+
+The explorer and offline review below show the [2.5.65 baseline](guides/css-corpus.md#verify-2565).
 
 [Explore CSS examples and PDFs](guides/css-explorer.md){ .md-button .md-button--primary }
 [Review 19 open cases offline](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.65/fullbleed-2.5.65-css-review.zip){ .md-button }
