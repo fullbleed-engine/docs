@@ -17,6 +17,9 @@ installation is needed to inspect the samples. Select **0356 Binding posts,
 nickel** to jump between pages. Choose **Wipe** to slide one page over the
 other, or **Changes** to highlight different pixels in red.
 
+To check your own documents, [open both PDFs in the comparison tool](compare-pdf.md).
+You can highlight changes on each page and download a review report.
+
 ## Try a one-point adjustment
 
 Open **`sample/after/review.html`**. The only change to the Fullbleed render
