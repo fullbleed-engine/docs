@@ -91,6 +91,7 @@ Choose a language or search by task. For finished designs, [browse the gallery](
 
 - [**Markdown files** <span>Print a README, TeX equations or Mermaid diagrams.</span>](markdown-pdf.md){ data-for="node browser python cli" data-search="md mermaid vscode github latex mathjax math formulas fractions" }
 - [**Word and Markdown with Pandoc** <span>Style DOCX, ODT and Markdown files with CSS.</span>](pandoc-pdf.md){ data-for="cli" data-search="office libreoffice docx" }
+- [**Sphinx to PDF** <span>Turn a toctree into a handbook with links and page numbers.</span>](sphinx-pdf.md){ data-for="python cli" data-search="documentation rst restructuredtext myst latex autodoc sphinx-build" }
 - [**MkDocs sites** <span>Publish selected chapters as one downloadable PDF.</span>](mkdocs-pdf.md){ data-for="python cli" data-search="documentation" }
 
 ## JavaScript and UI frameworks
