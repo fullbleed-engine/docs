@@ -1,9 +1,9 @@
 {
   "schema": "fullbleed.docs-published-assets.v1",
   "base_url": "https://docs.fullbleed.dev/",
-  "source_commit": "32b8af267edc69afcdc6b87f83693faa4498f8ee",
-  "source_run": 52233886939,
-  "deployment_id": 8896124270,
+  "source_commit": "1f2b4e47058b9d8b9c295c54960e4f827e21ce39",
+  "source_run": 52440203206,
+  "deployment_id": 8921287109,
   "files": [
     {
       "path": "assets/browser-demo/assets/index-1CrfmytV.css",
@@ -98,7 +98,7 @@
     {
       "path": "assets/node/guide-verification.json",
       "bytes": 6827,
-      "sha256": "f7f6d3ba0ef5c281212fef4896c238141f4777a634458db043bae3edec9c562f"
+      "sha256": "597f2f57656586048e45a6927c9f3f806f53e5956d09e4da7a41604a48a1e29e"
     },
     {
       "path": "assets/playground/build.json",
@@ -128,7 +128,7 @@
     {
       "path": "assets/playground/node-project-verification.json",
       "bytes": 96230,
-      "sha256": "e34d7db5cdf0e698ab832e9d79ba476e02c45eebb559e358403a4e472e59c72d"
+      "sha256": "e4afb8fab458ec0ae02ff469eb8f23c4699ee8bbba49dbb44bbc90ff9927cd55"
     },
     {
       "path": "assets/playground/page-font-verification.json",
@@ -138,7 +138,7 @@
     {
       "path": "assets/playground/project-verification.json",
       "bytes": 93187,
-      "sha256": "f9fa439df14c5869578f1cf80e096f896677f778b4a0b748d2466d1a07f44de2"
+      "sha256": "01351fa1346e99fde7762f1dbf0cce38133c8b07f32e1e92f088c56b53391b78"
     },
     {
       "path": "assets/playground/radial-gradient-verification.json",
@@ -148,7 +148,7 @@
     {
       "path": "assets/playground/verification.json",
       "bytes": 170635,
-      "sha256": "fe3a6a5a46647a4b20972e122e4ce1f5bd2fa52494a1b99529921f8a25fef4b6"
+      "sha256": "31c8e6418a8855657a8bbb9b97779b2eb4bb0384a05b107521bd8f97f70e4a65"
     },
     {
       "path": "assets/playground/wasi/debug.js",

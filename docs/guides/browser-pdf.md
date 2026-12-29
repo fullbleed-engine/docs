@@ -1,6 +1,6 @@
 ---
 title: Generate PDFs in the browser with JavaScript
-description: Add a PDF download button to an HTML page with one JavaScript file. Try a receipt with a print stylesheet, or use the browser SDK for previews and downloads.
+description: Download a PDF from HTML or an Angular template. Try an editable workshop pass, style a receipt with print CSS or add a PDF preview in JavaScript.
 ---
 
 # Generate PDFs in the browser
@@ -9,6 +9,9 @@ Give a receipt, invoice or report a downloadable PDF. Fullbleed lays out
 HTML and print CSS in a Web Worker on the visitor's device. Choose the
 single script below for a plain page or [use the browser SDK](#add-the-browser-sdk-to-an-existing-app)
 to manage the worker assets yourself.
+
+Using Angular? [Print an Angular template](angular-pdf.md) or
+[design a workshop pass](https://fullbleed-engine.github.io/fullbleed-node/angular/).
 
 To try an editable form, [print a résumé from JSON Resume](json-resume-pdf.md).
 The editor previews the PDF and downloads the source for another run in Node.js.
