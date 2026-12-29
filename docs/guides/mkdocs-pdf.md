@@ -16,6 +16,8 @@ bookmarks for chapters and sections.
 Try **Review** on the contents page. It jumps to the checklist on page 4.
 Use **Back to contents** at the top to return to page 1.
 
+Using Sphinx? [Print a toctree as one PDF](sphinx-pdf.md) with the `fullbleed` builder.
+
 ## Build the example
 
 Use a fresh [Python virtual environment](../getting-started/installation.md#use-a-virtual-environment)

@@ -147,6 +147,11 @@ If you are coming from JSX, change `className` to `class_name`. The class
 selects the element. Attach the rules to `@Document(styles=...)` as a
 `StyleSheet` or a CSS string, as in the [work order](#print-a-work-order).
 
+The [four-page pocket guide](https://github.com/fullbleed-engine/fullbleed-official/releases/download/sphinx-fullbleed-v0.1.0/fullbleed-ui.pdf)
+walks through a workshop pass, from `class_name` to the finished PDF.
+[Get the Python example](https://github.com/fullbleed-engine/fullbleed-official/releases/download/sphinx-fullbleed-v0.1.0/fullbleed-ui.zip) for Fullbleed 2.5.66 or
+[rebuild the guide with Sphinx](sphinx-pdf.md#document-a-python-api).
+
 | Argument | What it accepts | Where it applies |
 | --- | --- | --- |
 | `class_name="notice is-paid"` | Space-separated class names, without dots | The element returned by a built-in component |
