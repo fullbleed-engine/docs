@@ -52,6 +52,9 @@ Save your work before leaving the tab.
 In the first equation, change `L` to `2L` under the square root. The preview
 updates the fraction while the table stays on the same page.
 
+For a Python version that recalculates the table when you edit the length,
+[print a worksheet using MathML](mathml-pdf.md).
+
 For your own notes, open the file and turn on **TeX math** below the editor.
 Use single dollar signs for math within a sentence and double dollar signs for
 an equation on its own line. You can also use a fenced block marked `math`. The editor understands common LaTeX math
