@@ -18,6 +18,9 @@ and click **Render invoice**. Choose **Node.js ZIP** to keep your changes,
 then [run the project](#start-with-a-designed-invoice). The direct download
 uses the three-item sample. Both projects include the [Common Ground report](#style-a-report-with-gradients).
 
+Working in the browser? [Add a PDF download button with Vite or webpack](../guides/javascript-pdf-download.md)
+using the browser entry point in `fullbleed@0.22.0`.
+
 ## Try the invoice
 
 ```sh

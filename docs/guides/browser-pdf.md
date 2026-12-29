@@ -10,6 +10,9 @@ HTML and print CSS in a Web Worker on the visitor's device. Choose the
 single script below for a plain page or [use the browser SDK](#add-the-browser-sdk-to-an-existing-app)
 to manage the worker assets yourself.
 
+Using Vite or webpack? [Download an element as a PDF](javascript-pdf-download.md)
+with one import, or [try the estimate maker](https://fullbleed-engine.github.io/fullbleed-node/estimate/).
+
 Using Angular? [Print an Angular template](angular-pdf.md) or
 [design a workshop pass](https://fullbleed-engine.github.io/fullbleed-node/angular/).
 

@@ -48,6 +48,7 @@ Choose a language or search by task. For finished designs, [browse the gallery](
 
 - [**Python quickstart** <span>Make your first PDF with HTML and CSS or Python functions.</span>](../getting-started/quickstart.md){ data-for="python" data-search="pip" }
 - [**Node.js quickstart** <span>Run an invoice from the terminal, then edit it in JavaScript.</span>](../getting-started/node.md){ data-for="node cli" data-search="npx" }
+- [**Download an element as a PDF** <span>Print a receipt in Vite or webpack and preview a project estimate.</span>](javascript-pdf-download.md){ data-for="browser node" data-search="javascript download html button npm vite webpack estimate receipt quote" }
 - [**Browser JavaScript** <span>Add a download button to an HTML page with one script.</span>](browser-pdf.md){ data-for="browser" data-search="vanilla web worker receipt wasm" }
 - [**Command line** <span>Print local HTML and CSS with Fullbleed Print.</span>](html-to-pdf-cli.md){ data-for="cli" data-search="homebrew scoop standalone" }
 - [**HTML to PDF in Docker** <span>Print an itinerary or pipe your HTML through a local container.</span>](docker-html-to-pdf.md){ data-for="cli" data-search="stdin stdout linux arm64 container" }
