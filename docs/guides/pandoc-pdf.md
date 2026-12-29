@@ -17,6 +17,8 @@ The ZIP includes the same fictional bicycle count in DOCX, ODT and Markdown,
 the chart and its HTML source, a second stylesheet, and three rendered PDFs.
 Open the `rendered` folder to compare how the titles, images and tables flow.
 
+Working with a `.qmd` file? [Render HTML and PDF together with Quarto](quarto-pdf.md).
+
 ## Print the Word draft
 
 1. [Install Fullbleed Print](html-to-pdf-cli.md#install-fullbleed-print) with Homebrew,
