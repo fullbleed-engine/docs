@@ -52,8 +52,10 @@ To include local images or fonts, send the project ZIP privately instead.
 
 ## Edit the ticket in VS Code
 
-[Download the VSIX](https://github.com/fullbleed-engine/fullbleed-node/releases/download/vscode-v0.2.0/fullbleed-markdown-pdf.vsix){ .md-button .md-button--primary }
-[SHA-256 sums](https://github.com/fullbleed-engine/fullbleed-node/releases/download/vscode-v0.2.0/SHA256SUMS.txt)
+[Preview HTML, print CSS and Markdown in VS Code](vscode-pdf.md) with the same extension.
+
+[Download the VSIX](https://github.com/fullbleed-engine/fullbleed-node/releases/download/vscode-v0.3.0/fullbleed-markdown-pdf.vsix){ .md-button .md-button--primary }
+[SHA-256 sums](https://github.com/fullbleed-engine/fullbleed-node/releases/download/vscode-v0.3.0/SHA256SUMS.txt)
 
 1. In desktop VS Code 1.101 or newer, open **Extensions** and choose
    **… → Install from VSIX…**. Select the downloaded file. Its filename
@@ -63,8 +65,8 @@ To include local images or fonts, send the project ZIP privately instead.
    To start offline, run **Fullbleed: Try the HTML PDF Sample** instead.
 3. From the HTML tab run **Fullbleed: Preview HTML as PDF**. Change the
    title or stub color. The preview follows edits in both tabs.
-   Compare the [original PDF](https://github.com/fullbleed-engine/fullbleed-node/releases/download/vscode-v0.2.0/ticket.pdf) with the
-   [edited PDF](https://github.com/fullbleed-engine/fullbleed-node/releases/download/vscode-v0.2.0/moonlight.pdf).
+   Compare the [original PDF](https://github.com/fullbleed-engine/fullbleed-node/releases/download/vscode-v0.3.0/ticket.pdf) with the
+   [edited PDF](https://github.com/fullbleed-engine/fullbleed-node/releases/download/vscode-v0.3.0/moonlight.pdf).
 4. Choose **Save PDF…** to keep the result, or **Copy link…** to open
    your revision in the playground. Remove any private data before sharing.
 
@@ -74,7 +76,7 @@ remain open. Use `@page` for paper size and margins. Select local images
 with **+ Images** and reference them as `assets/logo.png`. Playground links
 carry only source text. Use the PDF to share a result with selected files.
 
-[See the preview controls](https://github.com/fullbleed-engine/fullbleed-node/releases/download/vscode-v0.2.0/ticket-preview-dark.png) ·
+[See the preview controls](https://github.com/fullbleed-engine/fullbleed-node/releases/download/vscode-v0.3.0/ticket-preview-dark.png) ·
 [Print a Markdown file](markdown-pdf.md#convert-markdown-to-pdf-in-vs-code)
 
 ## Continue locally
