@@ -83,6 +83,7 @@ With Pandoc you can [print Word and Markdown files with the same CSS](guides/pan
 
     Using React? [Print a component with JSX and CSS](guides/react-pdf.md#print-an-existing-react-component),
     [use Tailwind CSS](guides/tailwind-pdf.md) or [edit the workshop ticket](https://fullbleed-engine.github.io/fullbleed-node/react/).
+    [Export a Tiptap draft](guides/tiptap-pdf.md) in the browser or from saved JSON.
     [Export a TanStack table](guides/tanstack-table-pdf.md), [print a Recharts graph](guides/recharts-pdf.md) or [edit the TypeScript invoice in StackBlitz](assets/react-starter/edit-online.html).
 
     Using Vue? [Edit the complete Vue project online](assets/vue-starter/edit-online.html)
