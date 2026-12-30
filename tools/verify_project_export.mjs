@@ -26,7 +26,7 @@ const fonts = Object.fromEntries(await Promise.all([
   'Inter-Variable.ttf', 'DMSerifDisplay-Regular.ttf', 'DMSerifDisplay-Italic.ttf', 'BebasNeue-Regular.ttf',
 ].map(async name => [name, await load(`fonts/${name}`)])));
 const cases = [];
-const fixtures = [['invoice', 1], ['report', 3], ['notice', 1], ['invoice-edited', 1]].map(([name, pages]) => ({ name, pages }));
+const fixtures = [['invoice', 1], ['report', 3], ['notice', 1], ['ticket', 1], ['invoice-edited', 1]].map(([name, pages]) => ({ name, pages }));
 fixtures.push(...gradientFixtures);
 fixtures.push(standardFontFixture);
 const editorCases = (await Promise.all(['2.5.22', '2.5.24'].map(async version =>

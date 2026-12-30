@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 // v1 is a UTF-8 JSON pair [html, css], zlib-compressed and base64url encoded.
 // It deliberately contains no PDF, local assets, project settings or earlier edits.
+const { builtInExamples } = await import(`./examples.js${new URL(import.meta.url).search}`);
 const prefix = '#code-v1-';
 const maxLink = 8000;
 const maxBytes = 48 * 1024;
@@ -21,7 +22,7 @@ export async function sourceLink(page, { html, css, example, hasAssets }) {
   url.username = url.password = '';
   url.search = '';
   url.hash = '';
-  if (['invoice', 'report', 'notice'].includes(example)) {
+  if (builtInExamples.includes(example)) {
     url.hash = example;
     return url.href;
   }

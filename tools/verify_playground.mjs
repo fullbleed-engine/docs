@@ -93,7 +93,7 @@ async function fixture(name, html, css, expectedPages, gradient, standardFonts =
 }
 
 let invoice;
-for (const [name, pages] of [['invoice', 1], ['report', 3], ['notice', 1]]) {
+for (const [name, pages] of [['invoice', 1], ['report', 3], ['notice', 1], ['ticket', 1]]) {
   const { html, css } = prepareExample(name,
     await readFile(join(assets, exampleSourcePath(name, 'html')), 'utf-8'),
     await readFile(join(assets, exampleSourcePath(name, 'css')), 'utf-8'));

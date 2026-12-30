@@ -123,7 +123,7 @@ try:
             check('playground retains its bounded runtime', manifest['limits'] ==
                   {'source_bytes': 200000, 'pages': 6, 'wasm_memory_bytes': 268435456, 'render_seconds': 30,
                    'local_assets': 16, 'local_asset_bytes': 8388608, 'local_assets_total_bytes': 20971520})
-            for name, pages in [('invoice', 1), ('report', 3), ('notice', 1)]:
+            for name, pages in [('invoice', 1), ('report', 3), ('notice', 1), ('ticket', 1)]:
                 if name != 'invoice':
                     page.locator('#pg-example').select_option(name)
                     ready()

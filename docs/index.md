@@ -18,6 +18,8 @@ hide:
 
 Python, Java, Kotlin, Go, Rust, Node.js, C#, PHP and browser JavaScript.
 [Find a guide by language or framework →](guides/index.md)
+
+[Edit a workshop ticket](playground.md#ticket) and take the design into Python or Node.js.
 </div>
 <figure markdown>
 [![Northstar Studio invoice with editorial typography, vermilion rules, and a forest-green total panel.](assets/showcase/invoice-1.png)](assets/showcase/invoice.pdf)

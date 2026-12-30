@@ -14,11 +14,14 @@ search:
   <div class="pg-intro">
     <p class="pg-eyebrow">A little code. A finished page.</p>
     <h1>Make it your own.</h1>
-    <p>Edit an example or open your own files. Runs on your device. <a id="pg-walkthrough-link" href="../guides/playground-walkthrough/" target="_blank" rel="noopener" aria-label="Watch a short walkthrough (opens in a new tab)">Watch a short walkthrough ↗</a></p>
+    <p>
+      <span id="pg-start-hint">Edit an example or open your own files. Runs on your device. <a id="pg-walkthrough-link" href="../guides/playground-walkthrough/" target="_blank" rel="noopener" aria-label="Watch a short walkthrough (opens in a new tab)">Watch a short walkthrough ↗</a></span>
+      <span id="pg-seat-hint" hidden><button id="pg-edit-seat" type="button" aria-controls="pg-html">Select seat 08</button> Type a new number, then choose <strong>Render PDF</strong>. <a href="../guides/playground-walkthrough/#edit-a-workshop-ticket" target="_blank" rel="noopener">Ticket guide ↗</a></span>
+    </p>
   </div>
   <p id="pg-incoming" class="pg-status" role="status" hidden>Keep your work in this tab. <a id="pg-incoming-link" target="_blank" rel="noopener noreferrer">Open the new shared source in another tab ↗</a></p>
   <div class="pg-toolbar">
-    <div class="pg-picker"><label for="pg-example">Start with</label><select id="pg-example" disabled><option value="invoice">Northstar invoice</option><option value="report">Common Ground report</option><option value="notice">Riverton notice</option></select>
+    <div class="pg-picker"><label for="pg-example">Start with</label><select id="pg-example" disabled><option value="invoice">Northstar invoice</option><option value="report">Common Ground report</option><option value="notice">Riverton notice</option><option id="ticket" value="ticket">Workshop ticket</option></select>
       <button id="pg-share" aria-haspopup="dialog" disabled><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7L12 5M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19"/></svg>Share</button>
     </div>
     <div class="pg-actions"><button id="pg-render" class="pg-primary" disabled>Render PDF <span aria-hidden="true">↗</span></button><button id="pg-cancel" hidden>Cancel</button><a id="pg-download" aria-disabled="true">Download PDF</a></div>
@@ -77,7 +80,7 @@ search:
 
 ## Share an editable example
 
-[Try an editable event ticket](guides/playground-walkthrough.md#share-a-ticket)
+[Try the workshop ticket](guides/playground-walkthrough.md#edit-a-workshop-ticket)
 or start with your own example. Choose **Share** to see what the link will contain. **Copy link** gives you a
 snapshot of the current HTML and CSS. The recipient can review the code,
 choose **Render PDF**, edit it and send a new link. An unchanged built-in
@@ -237,8 +240,8 @@ python -m pip install fullbleed
 python -m fullbleed render --html fullbleed-invoice.html --css fullbleed-invoice.css --out invoice.pdf --asset fonts/Inter-Variable.ttf --asset fonts/DMSerifDisplay-Regular.ttf --asset fonts/DMSerifDisplay-Italic.ttf --asset fonts/BebasNeue-Regular.ttf
 ```
 
-For the other examples, replace `invoice` in the input filenames with `report`
-or `notice`. You can keep editing and add `--watch` to rebuild after each save.
+For the other examples, replace `invoice` in the input filenames with `report`,
+`notice` or `ticket`. You can keep editing and add `--watch` to rebuild after each save.
 
 [Use Fullbleed in Python](getting-started/quickstart.md){ .md-button .md-button--primary }
 [Use Fullbleed in Node.js](getting-started/node.md){ .md-button }
@@ -271,7 +274,7 @@ fictional.
 · [Release upgrade checks](assets/playground/upgrade-verification-084.json)
 · [Third-party licenses](assets/playground/LICENSES.txt)
 
-<script type="module" src="../assets/playground/app.js?v=source-links-1"></script>
+<script type="module" src="../assets/playground/app.js?v=workshop-ticket-1"></script>
 
 Build this into your own web app: [download the browser SDK starter](guides/browser-pdf.md),
 with editable templates and local PDF downloads.

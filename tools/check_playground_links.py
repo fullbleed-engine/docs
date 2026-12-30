@@ -154,6 +154,40 @@ def exercise(browser, base, out):
     expect(broken.locator('#pg-share-url')).to_have_value(home + '#invoice')
     oversized = open_page(home + fragment(['X' * 49152, '']))
     expect(oversized.locator('#pg-status')).to_contain_text('invalid')
+    # Built-in links render on arrival. Even a one-character change must
+    # switch sharing back to a source snapshot and require review on open.
+    workshop = open_page(home + '#ticket')
+    expect(workshop.locator('#pg-example')).to_have_value('ticket')
+    expect(workshop.locator('#pg-download')).to_have_attribute('href', re.compile('^blob:'), timeout=65000)
+    download(workshop, '#pg-download', 'workshop.pdf')
+    original, = PdfReader(out / 'workshop.pdf').pages
+    assert (original.mediabox.width, original.mediabox.height) == (432, 180)
+    assert '08' in original.extract_text()
+    workshop.locator('#pg-share').click()
+    expect(workshop.locator('#pg-share-url')).to_have_value(home + '#ticket')
+    workshop.keyboard.press('Escape')
+    source = workshop.locator('#pg-html')
+    value = source.input_value()
+    assert value.count('>08<') == 1
+    workshop.locator('#pg-css-tab').click()
+    workshop.set_viewport_size({'width': 375, 'height': 812})
+    workshop.locator('#pg-edit-seat').click()
+    expect(source).to_be_focused()
+    assert source.evaluate('(el) => el.scrollTop > 0 && el.value.slice(el.selectionStart, el.selectionEnd) === "08"')
+    fits(workshop)
+    source.press_sequentially('09')
+    expect(source).to_have_value(value.replace('>08<', '>09<'))
+    expect(workshop.locator('#pg-edit-seat')).to_be_hidden()
+    workshop.locator('#pg-share').click()
+    snapshot = workshop.locator('#pg-share-url')
+    expect(snapshot).to_have_value(re.compile(r'#code-v1-'))
+    opened = open_page(snapshot.input_value())
+    expect(opened.locator('#pg-status')).to_contain_text('Review')
+    assert opened.locator('#pg-download').get_attribute('href') is None
+    render(opened, 'workshop-edited.pdf')
+    changed, = PdfReader(out / 'workshop-edited.pdf').pages
+    assert '09' in changed.extract_text() and '08' not in changed.extract_text()
+    fits(opened)
     assert not errors, errors
     assert all(method == 'GET' and marker not in url + ref and '#code-' not in ref
                for method, url, ref in requests)

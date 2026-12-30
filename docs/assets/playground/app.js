@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: MIT
-import { exampleSourcePath, prepareExample } from './examples.js?v=page-fonts-2548';
-
 const assetGeneration = new URL(import.meta.url).search;
+const { builtInExamples, exampleSourcePath, prepareExample } = await import(`./examples.js${assetGeneration}`);
 const { buildProject } = await import(`./project-export.js${assetGeneration}`);
 const { readProject } = await import(`./project-import.js${assetGeneration}`);
 const { readSelection, validateSource } = await import(`./local-files.js${assetGeneration}`);
@@ -223,7 +222,7 @@ el('share').addEventListener('click', async () => {
   const request = ++shareRequest;
   const original = originals.get(current);
   const unedited = html.value === sourceValue(original.html) && css.value === sourceValue(original.css);
-  const example = unedited && ['invoice', 'notice', 'report'].includes(current) ? current : null;
+  const example = unedited && builtInExamples.includes(current) ? current : null;
   const snapshot = { html: html.value, css: css.value, example, hasAssets: localAssets.length > 0 };
   shareStatus.textContent = 'Preparing a link on this device…';
   el('share-fields').hidden = true;
@@ -306,6 +305,7 @@ el('files').addEventListener('change', async () => {
       const previousSaved = sourceSaves(current);
       edits.set(current, { html: html.value, css: css.value });
       current = 'custom';
+      showEditHint();
       originals.set(current, { html: nextHtml, css: nextCss });
       // A CSS-only import must not mark retained, edited HTML as saved.
       savedSources.set(current, {
@@ -351,6 +351,7 @@ el('project-file').addEventListener('change', async () => {
     if (worker) finish();
     edits.set(current, { html: html.value, css: css.value });
     current = 'custom';
+    showEditHint();
     originals.set(current, { html: project.html, css: project.css });
     savedSources.delete(current);
     edits.delete(current);
@@ -389,6 +390,7 @@ for (const language of ['html', 'css']) {
   });
   el(language).addEventListener('input', () => {
     edits.set(current, { html: html.value, css: css.value });
+    showEditHint();
     updateLeaveGuard();
     setDownload(!changedSinceRender());
     if (!worker) status(changedSinceRender() ? 'You have changes. Render to update the PDF.' : 'Your PDF matches the current source.');
@@ -437,7 +439,34 @@ el('project').addEventListener('click', async () => {
     button.textContent = 'Download project';
   }
 });
+function showEditHint() {
+  const pristineTicket = current === 'ticket' && html.value === sourceValue(originals.get('ticket').html);
+  el('seat-hint').hidden = !pristineTicket;
+  el('start-hint').hidden = pristineTicket;
+}
+
+el('edit-seat').addEventListener('click', () => {
+  const offset = html.value.indexOf('>08</p>');
+  if (current !== 'ticket' || offset < 0) return;
+  selectTab('html');
+  selectView('source');
+  html.setSelectionRange(offset + 1, offset + 3);
+  // Selecting a range can leave it off-screen in a wrapped textarea.
+  // Measure just the prefix at the same width without touching the edit history.
+  const prefix = html.cloneNode();
+  prefix.removeAttribute('id');
+  prefix.style.cssText = 'position:fixed; visibility:hidden; overflow:hidden; height:0; padding-block:0';
+  prefix.style.width = html.clientWidth + 'px';
+  prefix.value = html.value.slice(0, html.selectionEnd);
+  html.after(prefix);
+  html.scrollTop = prefix.scrollHeight - html.clientHeight / 2;
+  prefix.remove();
+  html.focus({ preventScroll: true });
+  html.scrollIntoView({ block: 'nearest' });
+});
+
 function openSource(error = null) {
+  showEditHint();
   clearOutput();
   if (error || current === 'shared') {
     selectTab('html');
@@ -479,7 +508,7 @@ window.addEventListener('hashchange', () => {
 });
 
 try {
-  await Promise.all(['invoice', 'report', 'notice'].map(async name => {
+  await Promise.all(builtInExamples.map(async name => {
     const parts = await Promise.all(['html', 'css'].map(async extension => {
       const response = await fetch(new URL(exampleSourcePath(name, extension), import.meta.url));
       if (!response.ok) throw new Error('Could not load the examples. Reload this page to try again.');
@@ -506,5 +535,6 @@ try {
   html.value = originals.get(current).html; css.value = originals.get(current).css;
   for (const control of [html, css, picker, el('reset'), el('render'), el('share'), el('project'), el('open-files'), el('open-project'), projectLanguage].filter(Boolean)) control.disabled = false;
   for (const language of ['html', 'css']) { el(`save-${language}`).href = '#'; el(`save-${language}`).setAttribute('aria-disabled', 'false'); }
+  if (current === 'ticket') el('tools').open = false;
   openSource(linkError);
 } catch (error) { status(error.message, true); document.querySelector('.pg-output').setAttribute('aria-busy', 'false'); }
