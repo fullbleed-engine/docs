@@ -430,7 +430,8 @@ with the bundled compiler.
 
 Have a Markdown file? [Open a public GitHub file](../guides/markdown-pdf.md#print-a-github-readme-as-a-pdf),
 [print your README](../guides/markdown-pdf.md#print-a-readme-from-the-terminal)
-in one command, [convert it in JavaScript](../guides/markdown-pdf.md#convert-markdown-in-javascript)
+in one command, [convert it in JavaScript](../guides/markdown-pdf.md#convert-markdown-in-javascript),
+[print TeX equations](../guides/markdown-pdf.md#print-tex-from-the-terminal)
 or [preview the PDF in VS Code](../guides/markdown-pdf.md#convert-markdown-to-pdf-in-vs-code).
 
 For pull requests, [download a GitHub Actions workflow](../guides/markdown-pdf.md#print-on-github-actions)

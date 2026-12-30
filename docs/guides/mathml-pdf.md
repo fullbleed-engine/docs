@@ -11,7 +11,7 @@ to calculate the times. Change one length to print a new experiment.
 
 [Open the worksheet](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.67/pendulum.pdf){ .md-button .md-button--primary }
 [Get the Python project](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.67/fullbleed-2.5.67-pendulum.zip){ .md-button }
-[Try Markdown](markdown-pdf.md#print-markdown-with-tex-equations){ .md-button }
+[Print TeX with Node.js](markdown-pdf.md#print-tex-from-the-terminal){ .md-button }
 
 [![Pendulum worksheet with a swing diagram, two equations and predicted times for 25 cm and 100 cm](https://raw.githubusercontent.com/fullbleed-engine/fullbleed-official/v2.5.67/examples/mathml/pendulum.png){ width="480" }](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.67/pendulum.pdf)
 

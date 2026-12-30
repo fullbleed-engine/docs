@@ -1,6 +1,6 @@
 ---
 title: Markdown to PDF from GitHub, VS Code, npx or Python
-description: Print Markdown with TeX math and Mermaid diagrams in your browser. Export a Node.js project or convert a README with VS Code, npx or Python.
+description: Print Markdown with TeX equations in Node.js and the browser. Download an editable worksheet, print a README or convert Markdown with VS Code and Python.
 ---
 
 # Markdown to PDF
@@ -47,7 +47,8 @@ Save your work before leaving the tab.
 ## Print Markdown with TeX equations
 
 [Edit the pendulum handout](https://fullbleed-engine.github.io/fullbleed-node/#math){ .md-button .md-button--primary }
-[View the Markdown source](https://github.com/fullbleed-engine/fullbleed-node/blob/main/examples/markdown/math/sample.md){ .md-button }
+[Open the PDF](https://github.com/fullbleed-engine/fullbleed-node/releases/download/v0.23.0/physics.pdf){ .md-button }
+[Get the Node.js project](https://github.com/fullbleed-engine/fullbleed-node/releases/download/v0.23.0/math-starter.zip){ .md-button }
 
 In the first equation, change `L` to `2L` under the square root. The preview
 updates the fraction while the table stays on the same page.
@@ -68,27 +69,62 @@ T = 2\pi \sqrt{\frac{L}{g}}
 $$
 ```
 
-Choose **Download PDF** for the finished page. To change the numbers later,
-choose **Export project** and extract the ZIP. In that folder, with Node.js
-22 or later, run
+Choose **Download PDF** for the finished page. Choose **Export project**
+to keep your browser edits and rebuild them in [Node.js](#generate-the-next-pdf-in-nodejs).
+
+### Print TeX from the terminal
+
+With Node.js 22 or newer, save [the worksheet source](https://github.com/fullbleed-engine/fullbleed-node/releases/download/v0.23.0/physics.md)
+as `physics.md`. Run this command in the same folder.
 
 ```sh
-npm install --ignore-scripts
-npm run render
+npx fullbleed@0.23.0 markdown physics.md --math
 ```
 
-Open `document.pdf`. Edit `document.md` and run `npm run render` again to
-print a new copy. The project includes the same MathJax converter as the
-editor. You can use it without installing a TeX distribution.
+Open `physics.pdf`. You should see the period equation above a three-row
+table and a second formula below it. The CLI keeps existing files by
+default. To try another theme, add `--theme ink -o ink.pdf` or
+`--theme studio -o studio.pdf` to the command. Leave out `--math` to
+print the TeX source as ordinary Markdown.
 
-The [converter](https://github.com/fullbleed-engine/fullbleed-node/tree/main/examples/markdown#print-equations-from-markdown)
+### Use TeX in a JavaScript app
+
+In your project folder, run `npm install --save-exact fullbleed@0.23.0`.
+Save this as `physics.mjs` beside `physics.md` and run `node physics.mjs`.
+The script writes `worksheet.pdf` and leaves any existing copy untouched.
+
+```js
+import { readFile, writeFile } from 'node:fs/promises';
+import { prepareMarkdownWithMath } from 'fullbleed/markdown';
+import { renderPdf } from 'fullbleed';
+
+const source = await readFile('physics.md', 'utf8');
+const { document } = await prepareMarkdownWithMath(source);
+const { pdf } = await renderPdf(document);
+await writeFile('worksheet.pdf', pdf, { flag: 'wx' });
+```
+
+The helper accepts the same paper, theme, font, image and CSS options as
+[`prepareMarkdown`](#convert-markdown-in-javascript). It loads the bundled
+MathJax converter on demand. You can pass `document` to the
+[browser renderer](browser-pdf.md) too.
+
+The [editable project](https://github.com/fullbleed-engine/fullbleed-node/releases/download/v0.23.0/math-starter.zip) includes the original
+Markdown and a reference PDF and PNG. Extract it in a new folder, then run
+`npm install --ignore-scripts` and `npm run render` there. Compare
+`worksheet.pdf` and `worksheet.png` with the originals. Rename both outputs
+before running again.
+
+### Equation limits
+
+The [converter](https://github.com/fullbleed-engine/fullbleed-node/tree/v0.23.0/examples/markdown/math)
 supports common TeX and AMS expressions. Keep each file within 80 equations
-and each expression within 1,024 characters. If the editor flags a formula,
-check its braces and commands or split it into shorter blocks.
+and each expression within 1,024 characters. If a formula fails, check
+the reported equation number, braces and commands. Split wide expressions
+into shorter blocks. Use backticks for code and `\$` for a literal dollar sign.
 
 Equations print as vector outlines. Keep the Markdown for copying formulas
 and explain important results in words for readers who use assistive technology.
-The **TeX math** setting applies to the browser editor and its exported project.
 
 ## Print Mermaid diagrams from Markdown
 
@@ -199,6 +235,8 @@ Markdown file still prints as text.
 
 ## Print a README from the terminal
 
+For a README with equations, [use the `--math` flag in 0.23.0](#print-tex-from-the-terminal).
+
 With Node.js 22 or newer, open a terminal beside your UTF-8 `README.md`.
 The first command makes `README.pdf`. The second makes a monochrome
 US Letter copy called `handout.pdf`.
@@ -238,6 +276,8 @@ Links print their text and HTML appears literally.
 See [pipes, limits and print styles](https://github.com/fullbleed-engine/fullbleed-node/blob/v0.12.1/docs/cli.md#convert-markdown).
 
 ### Convert Markdown in JavaScript
+
+For TeX equations, use [the async helper in 0.23.0](#use-tex-in-a-javascript-app).
 
 For an existing Node.js app, run `npm install --save-exact fullbleed@0.12.1`.
 Save the following as `print.mjs` and run `node print.mjs` beside `README.md`.
