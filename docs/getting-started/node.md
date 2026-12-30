@@ -445,7 +445,7 @@ The [0.24.0 release report](https://github.com/fullbleed-engine/fullbleed-node/r
 covers the published package on Node.js 22, 24 and 26 on Windows, Linux and macOS.
 
 The [download manifest](../assets/node/project.json) records file hashes and
-the npm integrity value. The [guide verification](../assets/node/guide-verification.json)
+the npm integrity value. The [0.24.0 guide verification](../assets/node/guide-verification.json)
 covers installation, both invoices, the Common Ground report and the code
 examples on this page.
 The original `npx` demo has its own HTML and expected PDF. The browser editor
