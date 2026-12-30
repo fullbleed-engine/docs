@@ -17,6 +17,8 @@ The ZIP includes the same fictional bicycle count in DOCX, ODT and Markdown,
 the chart and its HTML source, a second stylesheet, and three rendered PDFs.
 Open the `rendered` folder to compare how the titles, images and tables flow.
 
+For a Word draft, you can also [convert DOCX to PDF in the browser or Node.js](docx-to-pdf.md).
+
 Working with a `.qmd` file? [Render HTML and PDF together with Quarto](quarto-pdf.md).
 
 ## Print the Word draft

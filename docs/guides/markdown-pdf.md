@@ -21,6 +21,8 @@ browser and keeps your edits on your device.
 For a multi-page documentation site, [build one PDF with a linked table of contents](mkdocs-pdf.md).
 Keep the whole navigation or choose a shorter reading list.
 
+Have a `.docx` file? [Convert Word to PDF in your browser](docx-to-pdf.md).
+
 Working with Word and Markdown together? [Print both with Pandoc and a shared stylesheet](pandoc-pdf.md).
 
 Already writing in a repository? [Attach a PDF to each GitHub Actions run](#print-on-github-actions).
