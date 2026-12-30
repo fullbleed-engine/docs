@@ -1,10 +1,10 @@
 {
-  "package_version": "0.20.0",
+  "package_version": "0.24.0",
   "engine_version": "2.5.51",
   "source_commit": "c5513fe4f7d0c82cfef084d76ff6df7ab3b0c710",
-  "package_url": "https://registry.npmjs.org/fullbleed/-/fullbleed-0.20.0.tgz",
-  "package_integrity": "sha512-mzwG1AA6orKFvEnKPv3e+49vNkCMg0tmsG34+WowKOeOTS86fOBgO81PtxViwtuU9Qwa85b61JdDanSRzkN8fQ==",
-  "package_sha256": "c2d5b814c8bd69b1f36364a3e3bf422532cb7c2fb79c029051f1509d1692d3ba",
+  "package_url": "https://registry.npmjs.org/fullbleed/-/fullbleed-0.24.0.tgz",
+  "package_integrity": "sha512-uUXd66SqoYNAB92be/OeRARsxcIjm9woyi9b8ReGvbJZKrhOXc5MgQCiCRLyRkOYLkaT0o7yeLlvv8L3K1N90w==",
+  "package_sha256": "a5ceab983c33a6f4e2e3aacea75a75c3464513a5cfc2dce3de541e4ba71136e9",
   "rendered": {
     "invoice.pdf": "85c991aff1d8c5f846e7a7ec218e26c2a9c818f2436aba218f7eb665d6120db0",
     "invoice.png": "06a968aee07f77fa11a8d8f417953fb62eeecee2eb76c43b246ae1a5aff75894"
@@ -20,9 +20,9 @@
     "report.pdf": "80fc4306db1898688d846cfea4fb1b4ef5bf07713fe9301662143619441205b5",
     "report-2.png": "9e883a04ab32392aa87ef5931761285b8dc15f8fd642b4f9bbea582c044bcdbe"
   },
-  "report_package_version": "0.20.0",
+  "report_package_version": "0.24.0",
   "report_engine_version": "2.5.51",
-  "package_source_commit": "7337eac818cbe84032541f3e72ec95ec38a9329a",
+  "package_source_commit": "d2fd8125b3dfbd419fe925b00351d27669197df5",
   "report_source": {
     "repository": "https://github.com/fullbleed-engine/fullbleed-node",
     "commit": "4f94363b7de7bf46f037c779809ad8bfd4d4bf15",
@@ -55,7 +55,7 @@
     },
     "README.md": {
       "bytes": 2487,
-      "sha256": "0c7721cd7c09b32b6979d1317dc4104fa2eeaf9c93b67c0841c880af333476bd"
+      "sha256": "de157bd41551c63af4975b316c14e48f8d748201fd2e21e802f4ebf73746b5d0"
     },
     "invoice.html": {
       "bytes": 2182,
@@ -82,12 +82,12 @@
       "sha256": "96620d5c68e68abbab36130d1c35b239e9b6160507e682194aa1099cd50e723a"
     },
     "package-lock.json": {
-      "bytes": 1572,
-      "sha256": "2acc79c7bb7644edf37898bb969c17fbeef5dc9840eaf2e481a7a34b7b245c08"
+      "bytes": 1695,
+      "sha256": "e97f3c296d284f24efcbc781e123796e1d88654521164a2cc8e12558be18dea7"
     },
     "package.json": {
       "bytes": 353,
-      "sha256": "ca0c8dce54ad91ba0b99177039df2101d9b46c5acbe87fb1d0d1248acc9c7266"
+      "sha256": "6ac48048878104107a08cb082b077f38c082b70b3510929aeabacab68ec3a56d"
     },
     "render.mjs": {
       "bytes": 833,
@@ -106,5 +106,5 @@
       "sha256": "9b7dc35c1dd3a5562c3e86ccad114bc11803ac69eccf606bd8b857367a5579b8"
     }
   },
-  "zip_sha256": "537f2c4dc8a157da5e83ead1f06c1aceb03af93d91469fb815aecbf5e1aec4bc"
+  "zip_sha256": "47f3c0f5f278bd8b5cec9bf4ae706d8959f543f441fd1e0c2ffeaa92aeae0fc6"
 }

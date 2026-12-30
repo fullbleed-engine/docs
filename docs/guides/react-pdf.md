@@ -10,8 +10,8 @@ Node.js server. Both paths accept ordinary JSX and a print stylesheet. The
 [TypeScript invoice starter](#build-an-invoice-with-document-components) below
 also shows how to build a dedicated template with Fullbleed UI.
 
-Working with rich text? [Print a Tiptap draft](tiptap-pdf.md) from the editor
-or reprint saved JSON in Node.js.
+Working with rich text? [Open and edit Tiptap JSON](tiptap-pdf.md) in a React editor
+or reprint a saved draft in Node.js.
 
 Printing a dashboard? [Export a Recharts graph](recharts-pdf.md),
 [save an MUI Data Grid as a PDF](mui-data-grid-pdf.md) or

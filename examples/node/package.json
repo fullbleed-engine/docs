@@ -12,6 +12,6 @@
     "node": ">=22"
   },
   "dependencies": {
-    "fullbleed": "0.20.0"
+    "fullbleed": "0.24.0"
   }
 }

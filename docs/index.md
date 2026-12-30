@@ -83,7 +83,7 @@ With Pandoc you can [print Word and Markdown files with the same CSS](guides/pan
 
     Using React? [Print a component with JSX and CSS](guides/react-pdf.md#print-an-existing-react-component),
     [use Tailwind CSS](guides/tailwind-pdf.md) or [edit the workshop ticket](https://fullbleed-engine.github.io/fullbleed-node/react/).
-    [Export a Tiptap draft](guides/tiptap-pdf.md) in the browser or from saved JSON.
+    [Open a Tiptap draft](guides/tiptap-pdf.md) in the browser or print saved JSON in Node.js.
     [Export a TanStack table](guides/tanstack-table-pdf.md), [print a Recharts graph](guides/recharts-pdf.md) or [edit the TypeScript invoice in StackBlitz](assets/react-starter/edit-online.html).
 
     Using Vue? [Edit the complete Vue project online](assets/vue-starter/edit-online.html)
@@ -153,7 +153,7 @@ With Pandoc you can [print Word and Markdown files with the same CSS](guides/pan
     With Node.js 22 or newer, generate the Northstar invoice and its editable project in one command.
 
     ```sh
-    npx fullbleed@0.20.0 demo
+    npx fullbleed@0.24.0 demo
     ```
 
     Open `fullbleed-demo/invoice.pdf`. [Edit the HTML and CSS](getting-started/node.md#try-the-invoice)
@@ -164,7 +164,7 @@ With Pandoc you can [print Word and Markdown files with the same CSS](guides/pan
     It includes the WebAssembly engine, fonts and TypeScript declarations.
 
     ```bash
-    npm install --save-exact fullbleed@0.20.0
+    npm install --save-exact fullbleed@0.24.0
     ```
 
     Save as `invoice.mjs`:

@@ -8,7 +8,8 @@ search:
 
 With **Node.js 22 or newer**, you can make your first PDF from the terminal.
 Fullbleed renders static HTML and CSS locally using a bundled WebAssembly engine
-and fonts. This guide uses **Node package 0.20.0** and **Fullbleed 2.5.51**.
+and fonts. The commands and the downloadable invoice
+and report project use **Node package 0.24.0** with **Fullbleed 2.5.51**.
 
 [Edit an invoice in the browser](../assets/json-invoice/index.html){ .md-button .md-button--primary }
 [Download the Node invoice project](../assets/node/project.zip){ .md-button }
@@ -18,20 +19,22 @@ and click **Render invoice**. Choose **Node.js ZIP** to keep your changes,
 then [run the project](#start-with-a-designed-invoice). The direct download
 uses the three-item sample. Both projects include the [Common Ground report](#style-a-report-with-gradients).
 
+Using a rich text editor? [Open a Tiptap draft and print it in React or Node.js](../guides/tiptap-pdf.md).
+
 Working in the browser? [Add a PDF download button with Vite or webpack](../guides/javascript-pdf-download.md)
-using the browser entry point in `fullbleed@0.22.0`.
+using the browser entry point in `fullbleed@0.22.0` or newer.
 
 ## Try the invoice
 
 ```sh
-npx fullbleed@0.20.0 demo
+npx fullbleed@0.24.0 demo
 ```
 
-If npm asks to install `fullbleed@0.20.0`, confirm to continue.
-Open `fullbleed-demo/invoice.pdf` or [view the demo PDF](https://github.com/fullbleed-engine/fullbleed-node/releases/download/v0.20.0/northstar.pdf).
+If npm asks to install `fullbleed@0.24.0`, confirm to continue.
+Open `fullbleed-demo/invoice.pdf` or [view the demo PDF](https://github.com/fullbleed-engine/fullbleed-node/releases/download/v0.24.0/northstar.pdf).
 The new directory also contains a PNG preview, HTML, CSS, a Node script and
 `package.json`. If the directory already exists, give the demo a new name
-with `npx fullbleed@0.20.0 demo my-invoice`.
+with `npx fullbleed@0.24.0 demo my-invoice`.
 
 Replace `Maple` with `Pine` in `invoice.html` or change the green background of
 `.invoice .total` in `invoice.css`. From the directory where you ran the demo,
@@ -39,11 +42,11 @@ save a second PDF for comparison.
 
 ```sh
 cd fullbleed-demo
-npx fullbleed@0.20.0 render invoice.html --css invoice.css -o revised.pdf
+npx fullbleed@0.24.0 render invoice.html --css invoice.css -o revised.pdf
 ```
 
 To regenerate the original filenames after editing, run `npm install` once
-inside `fullbleed-demo`, then `npm start`. The [Node script](https://github.com/fullbleed-engine/fullbleed-node/blob/v0.20.0/examples/invoice.mjs)
+inside `fullbleed-demo`, then `npm start`. The [Node script](https://github.com/fullbleed-engine/fullbleed-node/blob/v0.24.0/examples/invoice.mjs)
 writes `invoice.pdf` and one `page-N.png` per page. Use this script as a starting
 point for passing in your own data.
 
@@ -54,7 +57,7 @@ checkout, run the demo in a separate project with its own `package.json`.
 ### Render your own HTML
 
 ```sh
-npx fullbleed@0.20.0 render letter.html
+npx fullbleed@0.24.0 render letter.html
 ```
 
 This writes `letter.pdf` beside the input. Use `-o` to pick a different filename.
@@ -64,7 +67,7 @@ Pass a stylesheet with `--css print.css` or put the CSS inside a `<style>` block
 Use `--asset logo.svg=brand.svg` for `<img src="assets/logo.svg">` and
 `--font Brand.ttf` for a local font. Paths on the command line start at the
 working directory. The renderer does not download images or execute page scripts.
-See [the CLI options](https://github.com/fullbleed-engine/fullbleed-node/blob/v0.20.0/docs/cli.md)
+See [the CLI options](https://github.com/fullbleed-engine/fullbleed-node/blob/v0.24.0/docs/cli.md)
 for pipes and [the HTML migration guide](../guides/node-html-to-pdf.md)
 for a long table and a Puppeteer comparison.
 
@@ -79,7 +82,7 @@ before sending the file. From inside `fullbleed-demo`, try the same invoice
 with a one-page limit and a 30-second deadline.
 
 ```sh
-npx fullbleed@0.20.0 render invoice.html --css invoice.css --isolation process --max-pages 1 --timeout-ms 30000 -o checked.pdf
+npx fullbleed@0.24.0 render invoice.html --css invoice.css --isolation process --max-pages 1 --timeout-ms 30000 -o checked.pdf
 ```
 
 The CLI writes `checked.pdf` only after the child exits successfully. Try
@@ -97,11 +100,11 @@ resource limits and sandbox the job. See [process isolation in the Node API](#co
 To generate PDFs in an application, install the [npm package](https://www.npmjs.com/package/fullbleed) in that project.
 
 ```bash
-npm install --save-exact fullbleed@0.20.0
+npm install --save-exact fullbleed@0.24.0
 ```
 
 This pins the version used below. The npm tarball contains the same verified
-bytes as the [0.20.0 GitHub release](https://github.com/fullbleed-engine/fullbleed-node/releases/tag/v0.20.0).
+bytes as the [0.24.0 GitHub release](https://github.com/fullbleed-engine/fullbleed-node/releases/tag/v0.24.0).
 
 Save this as `invoice.mjs` and run `node invoice.mjs`.
 
@@ -133,7 +136,7 @@ TypeScript declarations are included for both module styles.
     It produces the same PDF and PNG as the HTML/CSS example above; React and a
     JSX compiler are not required.
 
-    ```javascript title="invoice.mjs · fullbleed 0.20.0"
+    ```javascript title="invoice.mjs · fullbleed 0.24.0"
     import { writeFile } from 'node:fs/promises';
     import { renderPdf } from 'fullbleed';
     import { Document, Heading, Paragraph, StyleSheet } from 'fullbleed/ui';
@@ -171,15 +174,14 @@ TypeScript declarations are included for both module styles.
     reusable functions, tables, layouts and the HTML export options.
 
 For Angular 20.3–22, [download a PDF from a template](../guides/angular-pdf.md)
-with `fullbleed/angular` in Node package 0.21.0. The examples on this page
-remain pinned to 0.20.0.
+with `fullbleed/angular` in Node package 0.21.0 or newer.
 
 For React, [print an existing component](../guides/react-pdf.md#print-an-existing-react-component)
 with `PdfDownloadButton` in a browser or `renderReactPdf` on Node.js.
 For a plain HTML page, [add a PDF download button with one script](../guides/browser-pdf.md#add-a-pdf-download-button-to-an-html-page).
 For a bundled web app, [use the browser entry and starter](../guides/browser-pdf.md#try-the-browser-starter).
 For Cloudflare Workers, [use the Workers adapter and invoice endpoint](../guides/cloudflare-pdf.md)
-introduced in package 0.8.0 and included in 0.20.0.
+introduced in package 0.8.0 and included in 0.24.0.
 
 For many records sharing one design, [generate a combined PDF batch](../guides/node-pdf-batches.md).
 That guide uses package 0.9.0 and covers variable page counts and per-record reports.
@@ -293,7 +295,7 @@ in CSS. Pass images through `assets`, mapping relative names to `Buffer` or
 
 The engine uses an in-memory filesystem for the supplied inputs and does not
 fetch remote URLs. Data URIs also work for document images. The
-[package API reference](https://github.com/fullbleed-engine/fullbleed-node/tree/v0.20.0#fonts-and-assets)
+[package API reference](https://github.com/fullbleed-engine/fullbleed-node/tree/v0.24.0#fonts-and-assets)
 includes a complete font and asset example.
 
 With **package 0.8.5 or newer**, you can preserve the filename used by a CSS
@@ -318,11 +320,11 @@ names automatically.
 ### Fonts in page headers and footers
 
 Custom `@font-face` aliases in page headers and footers require **Node package
-0.9.1 or newer** (first included with engine **2.5.48**). The **0.20.0** installation
+0.9.1 or newer** (first included with engine **2.5.48**). The **0.24.0** installation
 above includes that fix. When upgrading an older project, use:
 
 ```sh
-npm install --save-exact fullbleed@0.20.0
+npm install --save-exact fullbleed@0.24.0
 ```
 
 Register the named font bytes as above, then use `font-family: Brand` in a
@@ -416,7 +418,7 @@ are rejected. For JavaScript execution or live website behavior, use a browser.
 ## More ways to start
 
 Starting with a spreadsheet? [Print selected columns from CSV or TSV](../guides/csv-to-pdf.md)
-with `npx fullbleed@0.20.0 csv orders.csv` or the `prepareCsv` API.
+with `npx fullbleed@0.24.0 csv orders.csv` or the `prepareCsv` API.
 For an address list, [print mailing labels from CSV](../guides/mailing-labels.md).
 For a class list, [generate one certificate per person](../guides/bulk-certificates.md) and keep the Node.js project.
 With a `resume.json` file, [generate a résumé PDF from Node.js](../guides/json-resume-pdf.md#run-the-same-project-with-nodejs).
@@ -439,13 +441,13 @@ that prints your README or an HTML invoice and attaches the PDF for review.
 
 ## Verification and source
 
-The [0.20.0 release report](https://github.com/fullbleed-engine/fullbleed-node/releases/download/v0.20.0/release-verification.json)
+The [0.24.0 release report](https://github.com/fullbleed-engine/fullbleed-node/releases/download/v0.24.0/release-verification.json)
 covers the published package on Node.js 22, 24 and 26 on Windows, Linux and macOS.
 
 The [download manifest](../assets/node/project.json) records file hashes and
-the npm integrity value. See the [0.20.0 guide verification](../assets/node/guide-verification.json)
-for results. The checks install the downloaded project, compare the short and long invoices with the
-browser samples, render the report and run the code examples on this page.
+the npm integrity value. The [guide verification](../assets/node/guide-verification.json)
+covers installation, both invoices, the Common Ground report and the code
+examples on this page.
 The original `npx` demo has its own HTML and expected PDF. The browser editor
 and the HTML playground each keep their own runtime versions.
 
@@ -455,7 +457,7 @@ for the earlier release fixtures.
 
 [Package source and API](https://github.com/fullbleed-engine/fullbleed-node) ·
 [npm package](https://www.npmjs.com/package/fullbleed) ·
-[Versioned release and evidence](https://github.com/fullbleed-engine/fullbleed-node/releases/tag/v0.20.0) ·
+[Versioned release and evidence](https://github.com/fullbleed-engine/fullbleed-node/releases/tag/v0.24.0) ·
 [CSS coverage](../css-coverage.md) · [Examples](../examples.md)
 
 Ask a question or share a document in [GitHub Discussions](https://github.com/fullbleed-engine/fullbleed-official/discussions/6).
