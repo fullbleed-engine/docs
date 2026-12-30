@@ -11,7 +11,7 @@ search:
 <link rel="stylesheet" href="../assets/playground/playground.css?v=source-links-1">
 
 <div class="fb-playground" id="playground">
-  <div class="pg-intro">
+  <div class="pg-intro" id="ticket">
     <p class="pg-eyebrow">A little code. A finished page.</p>
     <h1>Make it your own.</h1>
     <p>
@@ -21,10 +21,10 @@ search:
   </div>
   <p id="pg-incoming" class="pg-status" role="status" hidden>Keep your work in this tab. <a id="pg-incoming-link" target="_blank" rel="noopener noreferrer">Open the new shared source in another tab ↗</a></p>
   <div class="pg-toolbar">
-    <div class="pg-picker"><label for="pg-example">Start with</label><select id="pg-example" disabled><option value="invoice">Northstar invoice</option><option value="report">Common Ground report</option><option value="notice">Riverton notice</option><option id="ticket" value="ticket">Workshop ticket</option></select>
+    <div class="pg-picker"><label for="pg-example">Start with</label><select id="pg-example" disabled><option value="invoice">Northstar invoice</option><option value="report">Common Ground report</option><option value="notice">Riverton notice</option><option value="ticket">Workshop ticket</option></select>
       <button id="pg-share" aria-haspopup="dialog" disabled><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7L12 5M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19"/></svg>Share</button>
     </div>
-    <div class="pg-actions"><button id="pg-render" class="pg-primary" disabled>Render PDF <span aria-hidden="true">↗</span></button><button id="pg-cancel" hidden>Cancel</button><a id="pg-download" aria-disabled="true">Download PDF</a></div>
+    <div class="pg-actions"><button id="pg-render" class="pg-primary" disabled>Render PDF <span aria-hidden="true">↗</span></button><button id="pg-cancel" hidden>Cancel</button><a id="pg-download" tabindex="0" aria-disabled="true">Download PDF</a></div>
   </div>
   <dialog id="pg-share-dialog" aria-labelledby="pg-share-title" aria-describedby="pg-share-help">
     <form method="dialog"><button autofocus aria-label="Close share dialog">Close</button></form>
