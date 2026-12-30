@@ -103,6 +103,7 @@ Choose a language or search by task. For finished designs, [browse the gallery](
 - [**JSON to PDF invoices** <span>Edit line items and download the PDF or the complete offline project.</span>](javascript-invoice.md){ data-for="javascript browser" data-search="invoice orders money json react vue template" }
 - [**Angular templates** <span>Print a workshop pass from a template reference with a standalone button directive.</span>](angular-pdf.md){ data-for="node browser javascript" data-search="typescript angular cli pdf download fullbleedDownload ticket" }
 - [**React components** <span>Turn JSX and CSS into a ticket with a live preview.</span>](react-pdf.md){ data-for="node browser" data-search="typescript" }
+- [**Tiptap to PDF** <span>Export a rich text draft or reprint its saved JSON.</span>](tiptap-pdf.md){ data-for="browser node" data-search="react editor prosemirror document rich text" }
 - [**React form previews** <span>Debounce updates, cancel stale work and keep downloads in sync.</span>](react-pdf-preview-lifecycle.md){ data-for="browser" data-search="typescript" }
 - [**Vue 3 editor** <span>Build an editable template with a reusable TypeScript composable.</span>](vue-pdf.md){ data-for="browser" data-search="vite" }
 - [**Next.js downloads** <span>Return PDFs from an App Router route handler.</span>](nextjs-pdf.md){ data-for="node" data-search="nextjs react" }
