@@ -9,9 +9,27 @@ Give someone a PDF to read and keep the editable draft as Tiptap JSON.
 You can print from a live editor in the browser or use that saved JSON
 to generate the document again on a server.
 
-[Edit the field notes](https://fullbleed-engine.github.io/fullbleed-node/tiptap/){ .md-button .md-button--primary }
+[Open Tiptap JSON or try the sample](https://fullbleed-engine.github.io/fullbleed-node/tiptap/){ .md-button .md-button--primary }
 [Download the React starter](https://fullbleed-engine.github.io/fullbleed-node/tiptap/tiptap-starter.zip){ .md-button }
 [View the PDF](https://fullbleed-engine.github.io/fullbleed-node/tiptap/garden.pdf){ .md-button }
+
+## Open your own Tiptap JSON
+
+Choose **Open JSON** and select a file containing the document returned by
+`editor.getJSON()`. The editor checks the file and tries printing it before
+replacing the current draft. If you have edits to keep, choose **Cancel** and
+then **Save JSON**. Starting a document gives it a fresh undo history.
+
+To try this without an existing project, choose **New**, type a heading and a
+paragraph, then **Save JSON**. Choose **Sample** to bring the field notes back.
+**Open JSON** reopens your saved `draft.json`. Style and paper are separate
+settings, so select the same ones when you return.
+
+The hosted editor reads files in this tab. It accepts UTF-8 JSON up to 1 MiB,
+5,000 nodes and marks, 32 levels of nesting and 12 printed pages. It uses the
+[starter’s extensions](https://github.com/fullbleed-engine/fullbleed-node/blob/main/examples/tiptap/editor.mjs)
+and its only picture is `garden.png`. For other images, use the
+[Node.js example](#print-saved-json-in-nodejs) with local image bytes.
 
 ## Try one edit in both places
 

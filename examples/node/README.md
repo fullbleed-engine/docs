@@ -1,7 +1,7 @@
 # Northstar invoices and the Common Ground report
 
 Run these commands in the extracted folder with Node.js 22 or later. The first
-command installs Fullbleed 0.20.0 and its dependencies from the npm lockfile.
+command installs Fullbleed 0.24.0 and its dependencies from the npm lockfile.
 Rendering runs locally with the bundled 2.5.51 engine and fonts.
 
 ```sh
