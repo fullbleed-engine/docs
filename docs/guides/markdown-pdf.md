@@ -72,6 +72,8 @@ $$
 Choose **Download PDF** for the finished page. Choose **Export project**
 to keep your browser edits and rebuild them in [Node.js](#generate-the-next-pdf-in-nodejs).
 
+[Print this worksheet in VS Code](vscode-pdf.md#print-markdown-with-tex-equations) to edit formulas beside a live preview.
+
 ### Print TeX from the terminal
 
 With Node.js 22 or newer, save [the worksheet source](https://github.com/fullbleed-engine/fullbleed-node/releases/download/v0.23.0/physics.md)
@@ -196,13 +198,16 @@ the section are omitted. The picker lists up to 500 headings.
 ## Convert Markdown to PDF in VS Code
 
 Keep the printed pages beside your draft. The preview follows unsaved edits.
-Compare the [one-page field guide](https://github.com/fullbleed-engine/fullbleed-node/releases/download/vscode-v0.2.0/field.pdf)
-with its [Markdown source](https://github.com/fullbleed-engine/fullbleed-node/releases/download/vscode-v0.2.0/field-guide.md).
+For equations, open **Fullbleed: Try the TeX PDF Sample** or check **TeX math**
+in a Markdown preview. [Print the worksheet and set your defaults](vscode-pdf.md#print-markdown-with-tex-equations).
+
+Compare the [one-page field guide](https://github.com/fullbleed-engine/fullbleed-node/releases/download/vscode-v0.3.0/field.pdf)
+with its [Markdown source](https://github.com/fullbleed-engine/fullbleed-node/releases/download/vscode-v0.3.0/field-guide.md).
 To print the same file in a terminal, use the [npx command below](#print-a-readme-from-the-terminal)
 with `field-guide.md` in place of `README.md`.
 
-[Download the VSIX](https://github.com/fullbleed-engine/fullbleed-node/releases/download/vscode-v0.2.0/fullbleed-markdown-pdf.vsix){ .md-button .md-button--primary }
-[Release notes](https://github.com/fullbleed-engine/fullbleed-node/releases/tag/vscode-v0.2.0)
+[Download the 0.3.0 VSIX](https://github.com/fullbleed-engine/fullbleed-node/releases/download/vscode-v0.3.0/fullbleed-markdown-pdf.vsix){ .md-button .md-button--primary }
+[Release notes](https://github.com/fullbleed-engine/fullbleed-node/releases/tag/vscode-v0.3.0)
 
 1. In desktop VS Code 1.101 or newer, open **Extensions**. Use the **…**
    menu to choose **Install from VSIX…** and select the downloaded file.
@@ -226,7 +231,7 @@ separate Node installation.
 
 The extension supports up to 50 pages, 200 KiB of Markdown, 32 KiB of
 custom CSS and 20 MiB of selected files including up to 12 images.
-[See the panel controls](https://github.com/fullbleed-engine/fullbleed-node/releases/download/vscode-v0.2.0/preview-dark.png) or
+[See the panel controls](https://github.com/fullbleed-engine/fullbleed-node/releases/download/vscode-v0.3.0/preview-dark.png) or
 [read the extension guide](https://github.com/fullbleed-engine/fullbleed-node/tree/main/extensions/vscode).
 
 The same extension can [preview HTML with a live CSS editor](playground-walkthrough.md#edit-the-ticket-in-vs-code).
