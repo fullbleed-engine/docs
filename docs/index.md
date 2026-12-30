@@ -40,6 +40,8 @@ or [explore automated delivery](guides/woocommerce.md#evaluate-an-automated-work
 Prefer the terminal? [Install Fullbleed Print](guides/html-to-pdf-cli.md#install-fullbleed-print)
 with Homebrew, Scoop or a direct download. Run `fullbleed-print report.html`
 to save `report.pdf` beside it.
+[Convert Word to PDF in the browser or Node.js](guides/docx-to-pdf.md) with an editable itinerary and three print styles.
+
 With Pandoc you can [print Word and Markdown files with the same CSS](guides/pandoc-pdf.md).
 
 === "Browser"
