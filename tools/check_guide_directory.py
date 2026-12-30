@@ -81,6 +81,10 @@ def check(browser, origin, out):
         ("WeasyPrint", "guides/weasyprint-to-fullbleed"),
         ("Django", "guides/web-frameworks"),
         ("CSV to PDF", "guides/csv-to-pdf"),
+        ("Word to PDF", "guides/docx-to-pdf"),
+        ("Kotlin", "guides/java-pdf"),
+        ("Spring Boot", "guides/java-pdf"),
+        ("Gradle", "guides/java-pdf"),
     ]:
         search.fill(query)
         assert "/" + expected + "/" in matches(), query
