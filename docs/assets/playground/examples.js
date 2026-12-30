@@ -1,9 +1,16 @@
 // SPDX-License-Identifier: MIT
+export const builtInExamples = Object.freeze(['invoice', 'report', 'notice', 'ticket']);
+
+export function isProjectName(name) {
+  return name === 'custom' || builtInExamples.includes(name);
+}
+
 export function exampleSourcePath(name, extension) {
-  if (!['invoice', 'report', 'notice'].includes(name) || !['html', 'css'].includes(extension)) {
+  if (!builtInExamples.includes(name) || !['html', 'css'].includes(extension)) {
     throw new Error('Unknown playground example source.');
   }
-  return name === 'invoice' ? `./invoice.${extension}` : `../showcase/${name}.${extension}`;
+  const folder = name === 'invoice' || name === 'ticket' ? '.' : '../showcase';
+  return `${folder}/${name}.${extension}`;
 }
 
 export function prepareExample(name, html, css) {

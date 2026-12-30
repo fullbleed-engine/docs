@@ -11,11 +11,15 @@ const assets = new URL('../docs/assets/playground/', import.meta.url);
 const fragment = bytes => '#code-v1-' + deflateSync(bytes).toString('base64url');
 const results = {};
 
-for (const example of ['invoice', 'report', 'notice']) {
+for (const example of ['invoice', 'report', 'notice', 'ticket']) {
   assert.equal(await sourceLink(page, { example }), home + '#' + example);
   assert.equal(isSourceLink('#' + example), false);
   const [html, css] = await Promise.all(['html', 'css'].map(type =>
     readFile(new URL(exampleSourcePath(example, type), assets), 'utf8')));
+  if (example === 'ticket') {
+    assert.match(html, /Paper &amp; Ink/);
+    assert.match(css, /size: 6in 2.5in/);
+  }
   const edited = prepareExample(example, html + '\n<p>№ 5 · Café · شرح · 漢字 🧾</p>', css);
   const link = await sourceLink(page, { ...edited, assets: ['not included'] });
   assert.ok(link.startsWith(home + '#code-v1-') && link.length <= 8000);

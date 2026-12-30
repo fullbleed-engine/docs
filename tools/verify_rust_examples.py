@@ -115,7 +115,7 @@ for fixture in playground["fixtures"]:
     })
 layout_cases = [case for release in ['2.5.22', '2.5.24']
                 for case in json.loads((ROOT / f'tools/starter-engine-{release}.json').read_text(encoding='utf-8'))['cases']]
-expected_names = {'invoice', 'invoice-edited', 'report', 'notice', 'linear-gradient',
+expected_names = {'invoice', 'invoice-edited', 'report', 'notice', 'ticket', 'linear-gradient',
                   'translucent-gradient', 'hard-radial-gradient', 'standard-fonts'} | {case['name'] for case in layout_cases}
 pagination = json.loads((ROOT / 'tools/playground-fixtures/pagination.json').read_text(encoding='utf-8'))
 expected_names |= {case['name'] for case in pagination['cases']}
@@ -128,15 +128,15 @@ expected_names |= {'decoration-' + case['name'] for case in decorations['cases']
 radial = json.loads((ROOT / 'tools/playground-fixtures/radial-gradient-endpoints-2.5.43.json').read_text(encoding='utf-8'))
 assert radial['referenceVersion'] == '2.5.43' and len(radial['cases']) == 12
 expected_names |= {'radial-endpoint-' + case['name'] for case in radial['cases']}
-assert len(expected_names) == 98
+assert len(expected_names) == 99
 counters = json.loads((ROOT / 'tools/playground-fixtures/generated-counters-2.5.50.json').read_text(encoding='utf-8'))
 assert len(counters['cases']) == 5
 expected_names |= {case['name'] for case in counters['cases']}
-assert len(expected_names) == 103
+assert len(expected_names) == 104
 font_cascade = json.loads((ROOT / 'tools/playground-fixtures/font-cascade-2.5.51.json').read_bytes())
 assert len(font_cascade['cases']) == 13
 expected_names |= {case['name'] for case in font_cascade['cases']}
-assert len(expected_names) == 116
+assert len(expected_names) == 117
 assert {fixture['name'] for fixture in report['fixtures']} == expected_names
 preformatted = json.loads((ROOT / 'tools/playground-fixtures/preformatted-whitespace-2.5.41.json').read_text(encoding='utf-8'))
 excluded_names = {'preformatted-' + case['name'] for case in preformatted['cases']}

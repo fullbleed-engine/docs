@@ -34,6 +34,27 @@ The recording uses the fictional **Northstar invoice** example.
 6. Expand **Files and projects**, select **Node.js**, and choose **Download project**.
    You can also choose Python when exporting your own project.
 
+## Edit a workshop ticket
+
+[Open Paper & Ink](../playground.md#ticket){ .md-button .md-button--primary }
+[View the PDF](../assets/playground/ticket.pdf){ .md-button }
+
+[![Workshop pass for Paper & Ink, Saturday at 10:30 AM in Studio 4, seat 08.](../assets/playground/ticket.png)](../playground.md#ticket)
+
+The ticket prints on a **6 × 2½ inch** page. It uses a small inline SVG for
+the flower and a dashed border to separate the seat stub.
+
+1. Open the ticket. The preview appears as soon as Fullbleed finishes rendering.
+2. Choose **Select seat 08** and type `09`. In **CSS**, change the
+   orange `aside` background from `#ff6b43` to `#ffc65b`.
+3. Choose **Render PDF** or press Ctrl+Enter (⌘+Enter on Mac).
+   Check the yellow stub and seat number, then choose **Download PDF**.
+
+To reuse your design, expand **Files and projects**. Choose Python or Node.js
+and select **Download project**. Extract the ZIP and follow `README.txt`.
+The print files are `input.html` and `style.css`. To keep editing in the
+browser, use **Open saved project** with the original ZIP.
+
 ## Share a ticket
 
 <a id="pg-ticket" href="https://docs.fullbleed.dev/playground/#code-v1-eJxlUttu00AQ_ZVRKlEJNdibtGniWBZBMdQoTUqSPiDKw9q7G6_qei3bpS2I7-KdL2P24pDAi707c2bmnDP7pRc-UFlGdyVA2PCslcpe8JpzyngdbZN5fLNaLWD26Xa2Tm6v4VWZNtUUvO6wmG1j2MTrJN6EnqvqepBoJlpew5V6rBvMki5TRQtaYqaEFlOgBLQ5h3teVCBUzZs29KoOK5RCZPR-nYA_gY-3i27y71_diUyCof9_eLlab6_gJonXoee6GKneodaQNpJxN2w2v062sFrGbjaT3yJ_HHr6b0MfZotFvP5s-3Sloed87J313lZ0x-EHNPI7D-B84FctkDF-p_BA650sA_CnkNLsflerx5IFcOKPhux8MIWfd-VrrEzVcx-rZbkL8FyjoX0MHZUjMlXsBcFClW0ARE9JtKNTyFShauwqhLhkqcFqdohlsqkK-hKAKPizSTgjMPckWZsHMCQDzbSijJn5A3NFpN3sGVgfz8BId_P7VutYQ839ictdjrRGF8i14C1W9JuKZqYl-adjTrBNR5oycZFxmyd7eefIwiNvCJzOr2HDaylgbrWc_rWFjNADH4auvSVq7DQWtqoys6FRhWRwMhpMBuO0K3fp8YF4F_JdPydYL955RXwN14Hc6bV71pGj_QqRDsfMxi2ZgguEoypgtMk5278Bjem8OAi1_Lnt00LuUGfGzZ51-Ijp0M7eU8U3uzfw0hgIp-94ShtY8kd-aJzmYR9V7-sfuKhOJA"><img src="../../assets/playground/aquarium.png" alt="After Hours aquarium ticket with a peach stub for gallery 08" width="560" height="240"><br><strong>Open the editable ticket in the playground →</strong></a>

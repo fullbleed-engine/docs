@@ -3,7 +3,7 @@ import { storeZip } from './zip-store.js';
 
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
-const examples = new Set(['invoice', 'report', 'notice', 'custom']);
+const { isProjectName } = await import(`./examples.js${new URL(import.meta.url).search}`);
 const { validateAssets, isFont } = await import(`./local-files.js${new URL(import.meta.url).search}`);
 
 async function fetchBytes(path) {
@@ -22,7 +22,7 @@ async function sha256(bytes) {
 }
 
 export async function buildProject({ name, html, css, language = 'python', assets = [] }, load = fetchBytes) {
-  if (!examples.has(name) || typeof html !== 'string' || typeof css !== 'string') {
+  if (!isProjectName(name) || typeof html !== 'string' || typeof css !== 'string') {
     throw new Error('Choose a playground example before downloading a project.');
   }
   if (!['python', 'node'].includes(language)) throw new Error('Choose Python or Node.js for your project.');

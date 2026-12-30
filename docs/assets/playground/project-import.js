@@ -2,6 +2,7 @@
 // Read only the stored, single-volume ZIP format produced by Download project.
 // ZIP fields: https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT
 const generation = new URL(import.meta.url).search;
+const { isProjectName } = await import(`./examples.js${generation}`);
 const { crc32 } = await import(`./zip-store.js${generation}`);
 const { assetKey, isFont, validateName, validateAssets, validateSource } = await import(`./local-files.js${generation}`);
 const decoder = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true });
@@ -74,7 +75,7 @@ export async function readProject(file) {
   const files = storedFiles(bytes);
   const manifest = metadata(files.get('project.json'), 'project.json');
   require(manifest?.format === 1 && manifest.source === 'https://docs.fullbleed.dev/playground/'
-    && ['invoice', 'report', 'notice', 'custom'].includes(manifest.example)
+    && isProjectName(manifest.example)
     && manifest.engine?.name === 'fullbleed' && /^\d{1,5}\.\d{1,5}\.\d{1,5}$/.test(manifest.engine.version), invalidManifest);
   const node = manifest.runtime !== undefined;
   require(!node || (manifest.runtime?.name === 'node' && manifest.runtime.package?.name === 'fullbleed'
