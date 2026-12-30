@@ -13,7 +13,7 @@ Generate a sample invoice on Windows, macOS or Linux with
 [uv](https://docs.astral.sh/uv/). Run this in an empty folder.
 
 ```sh
-uvx fullbleed@2.5.66 demo
+uvx --default-index https://docs.fullbleed.dev/simple fullbleed@2.5.67 demo
 ```
 
 Open `fullbleed-demo/output/invoice.pdf`.
@@ -29,17 +29,17 @@ Choose **HTML/CSS** to bring a template, or **Python components** to compose
 a document with functions. Both examples below use the stable API, embed
 the bundled Inter font, and write the same one-page invoice.
 
-Install [Fullbleed from PyPI](installation.md#python-stable) in
+Install [Fullbleed from the wheel index](installation.md#wheel-index) in
 your [virtual environment](installation.md#use-a-virtual-environment).
 If you [created the Conda environment](../conda.md), activate
 it and skip this pip command.
 
 ```bash
-python -m pip install fullbleed==2.5.66
+python -m pip install -i https://docs.fullbleed.dev/simple fullbleed==2.5.67
 ```
 
 Choose one tab and save its complete example as `hello.py`. These examples are
-checked with Fullbleed **2.5.66**.
+checked with Fullbleed **2.5.67**.
 
 === "HTML/CSS"
 
@@ -233,20 +233,12 @@ adds embedded stylesheet support, including print-media rules and page settings.
 Printing labels or signs? [Set custom paper sizes in CSS](../guides/custom-paper-sizes.md)
 with a complete shelf-card project and checks of the actual PDF dimensions.
 
-## Install from GitHub Releases
+## Other installation options { #install-from-github-releases }
 
-If your Python index is missing 2.5.66, use the [Fullbleed wheel index](installation.md#wheel-index).
-Choose one of the following commands. For a project in a virtual environment, run
-
-```sh
-python -m pip install -i https://docs.fullbleed.dev/simple fullbleed==2.5.66
-```
-
-To try the invoice in an empty folder with uv, run
-
-```sh
-uvx --default-index https://docs.fullbleed.dev/simple fullbleed@2.5.66 demo
-```
+The commands above use the 2.5.67 GitHub wheels. To keep using PyPI,
+[install 2.5.66](installation.md#python-stable). Both releases can print
+this invoice. Use 2.5.67 to [print fractions and an answer key](../guides/fraction-worksheet.md)
+or [write equations with MathML](../guides/mathml-pdf.md).
 
 [Examples and generated PDFs](../examples.md) · [Web framework examples](../guides/web-frameworks.md) · [Python API](../engine/pdf-engine.md) · [CLI reference](../cli/commands.md)
 

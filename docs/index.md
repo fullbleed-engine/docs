@@ -112,6 +112,10 @@ With Pandoc you can [print Word and Markdown files with the same CSS](guides/pan
     [try it with uv in one command](cli/commands.md#demo) or
     [restyle the invoice in VS Code, Codex or Claude Code](guides/ai-agents.md#editor-setup).
 
+    **Printing equations?** [Install 2.5.67](getting-started/installation.md#wheel-index)
+    to [make a fraction worksheet and answer key](guides/fraction-worksheet.md)
+    or [print MathML from KaTeX](guides/mathml-pdf.md).
+
     Save the following as `hello.py` to call the API directly.
 
     ```python

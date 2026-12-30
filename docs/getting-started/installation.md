@@ -1,6 +1,6 @@
 ---
 title: Install Fullbleed for Python
-description: Install Fullbleed 2.5.66 on Windows, macOS or Linux with pip, uv or Conda. Download a pinned environment or try a PDF without creating a project.
+description: Install Fullbleed for Python on Windows, macOS or Linux. Use PyPI, the 2.5.67 wheel index or Conda. Pin a version with hashes or download offline.
 ---
 # Install Fullbleed for Python
 
@@ -11,7 +11,11 @@ third-party Python dependencies.
 Use [Conda or Micromamba](../conda.md) for a separate environment with its own
 Python interpreter, or install into an existing Python project below.
 
-## Install 2.5.66 { #python-stable }
+For [MathML equations](../guides/mathml-pdf.md) and the
+[printable fraction worksheet](../guides/fraction-worksheet.md), use
+[2.5.67 from the wheel index](#wheel-index) or [Conda](#conda).
+
+## Install from PyPI { #python-stable }
 
 <span id="installing-from-pypi"></span>
 
@@ -25,7 +29,7 @@ python -m fullbleed --version
 python -m fullbleed doctor --strict --json
 ```
 
-To install the latest stable release in a new environment, use
+To install the latest release available on PyPI in a new environment, use
 `python -m pip install fullbleed`. To upgrade an existing installation,
 run `python -m pip install --upgrade fullbleed`.
 
@@ -49,16 +53,27 @@ For the matching Python version, run
 `python -m pip install -r https://docs.fullbleed.dev/install/2.5.57.txt`
 in a fresh environment and then run `python print_island.py`.
 
-### Install from GitHub Releases { #wheel-index }
+### Install 2.5.67 from the wheel index { #wheel-index }
 
-If your package index is missing 2.5.66, [Fullbleed’s wheel index](https://docs.fullbleed.dev/simple/fullbleed/)
-links to the same 16 wheels on [GitHub](https://github.com/fullbleed-engine/fullbleed-official/releases/tag/v2.5.66).
-Pip checks the SHA-256 digest of the selected wheel. The `-i` option applies
-only to this command.
+The [Fullbleed wheel index](https://docs.fullbleed.dev/simple/fullbleed/)
+lists 16 wheels for [2.5.67 on GitHub](https://github.com/fullbleed-engine/fullbleed-official/releases/tag/v2.5.67).
+This release adds MathML fractions, roots and scripts. It is available here
+ahead of PyPI. Pip checks the selected wheel's SHA-256 hash. The `-i` option
+applies only to this command.
 
 ```sh
-python -m pip install -i https://docs.fullbleed.dev/simple fullbleed==2.5.66
+python -m pip install -i https://docs.fullbleed.dev/simple fullbleed==2.5.67
+python -m fullbleed --version
 ```
+
+Look for `fullbleed-cli 2.5.67`. To try it without changing an existing
+environment, run the invoice demo in an empty directory with uv.
+
+```sh
+uvx --default-index https://docs.fullbleed.dev/simple fullbleed@2.5.67 demo
+```
+
+[Print a worksheet](../guides/fraction-worksheet.md) · [Pin hashes for CI](#pin-a-release-for-ci)
 
 ## Python integrations
 
@@ -104,7 +119,7 @@ from an empty folder to create the example invoice. Keep `--solver libmamba`
 so Conda follows the package links to GitHub Releases.
 
 ```sh
-conda create --solver libmamba -n fullbleed-demo --override-channels -c https://docs.fullbleed.dev/conda -c conda-forge python=3.12 fullbleed=2.5.66
+conda create --solver libmamba -n fullbleed-demo --override-channels -c https://docs.fullbleed.dev/conda -c conda-forge python=3.12 fullbleed=2.5.67
 conda run -n fullbleed-demo fullbleed demo
 ```
 
@@ -114,19 +129,19 @@ for the available architectures and how to use Micromamba.
 
 ## Pin a release for CI
 
-The [2.5.66 requirements file](https://docs.fullbleed.dev/install/2.5.66.txt)
+The [2.5.67 requirements file](https://docs.fullbleed.dev/install/2.5.67.txt)
 pins the version and lists the allowed SHA-256 hashes for all 16 wheels.
 Review it and commit a copy for repeatable builds. Run it in a separate
 pip command because it disables other package indexes and source builds.
 
 ```sh
-python -m pip install -r https://docs.fullbleed.dev/install/2.5.66.txt
+python -m pip install -r https://docs.fullbleed.dev/install/2.5.67.txt
 ```
 
-To install offline, run `python -m pip download -r https://docs.fullbleed.dev/install/2.5.66.txt -d wheels`
+To install offline, run `python -m pip download -r https://docs.fullbleed.dev/install/2.5.67.txt -d wheels`
 on a connected computer with the same operating system, processor and Python
 as your destination. Copy the `wheels` folder and install with
-`python -m pip install --no-index --find-links wheels fullbleed==2.5.66`.
+`python -m pip install --no-index --find-links wheels fullbleed==2.5.67`.
 
 ## Add Fullbleed to a uv project
 
@@ -139,7 +154,7 @@ uv run fullbleed --version
 
 Commit `pyproject.toml` and `uv.lock` to share the resolved version with your team.
 
-If you prefer the [Fullbleed wheel index](#wheel-index), add these entries to
+For 2.5.67 from the [wheel index](#wheel-index), add these entries to
 `pyproject.toml` before running `uv add`. Merge them with any existing tables.
 The [explicit index](https://docs.astral.sh/uv/concepts/indexes/#pinning-a-package-to-an-index)
 applies only to Fullbleed. Other dependencies keep their normal sources.
@@ -153,6 +168,8 @@ name = "fullbleed"
 url = "https://docs.fullbleed.dev/simple"
 explicit = true
 ```
+
+Then run `uv add fullbleed==2.5.67` and `uv run fullbleed --version`.
 
 ## Windows wheels for 2.5.56 { #windows-256 }
 

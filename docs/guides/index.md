@@ -146,6 +146,7 @@ Choose a language or search by task. For finished designs, [browse the gallery](
 
 - [**Complete HTML documents** <span>Use embedded styles and print settings from an HTML file.</span>](complete-html.md){ data-for="python" data-search="css" }
 - [**Chinese and English text** <span>Use local fonts for a bilingual invoice.</span>](chinese-pdf.md){ data-for="python" data-search="cjk simplified" }
+- [**Printable fraction worksheets** <span>Generate 12 sets with illustrated answer keys for A4 or US Letter.</span>](fraction-worksheet.md){ data-for="python cli" data-search="fractions school mathml equations teachers education classroom worksheets" }
 - [**MathML and KaTeX** <span>Typeset fractions and square roots in a Python worksheet.</span>](mathml-pdf.md){ data-for="python" data-search="mathml katex equations algebra physics scientific worksheet fractions square roots" }
 - [**Hindi and English text** <span>Edit a bilingual event programme and check searchable Devanagari text.</span>](hindi-pdf.md){ data-for="python" data-search="devanagari noto sans hindi unicode" }
 - [**Arabic and English text** <span>Set right-to-left layout and fonts for an invoice.</span>](arabic-pdf.md){ data-for="python" data-search="rtl" }

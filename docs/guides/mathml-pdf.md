@@ -18,12 +18,12 @@ to calculate the times. Change one length to print a new experiment.
 ## Run the experiment
 
 Use Python 3.10 or newer. Extract the project and run these commands in
-the folder containing `pendulum.py`. This feature needs the
-[2.5.67 GitHub release](https://github.com/fullbleed-engine/fullbleed-official/releases/tag/v2.5.67).
-The 2.5.66 package on PyPI predates it.
+the folder containing `pendulum.py`. Install 2.5.67 from the
+[wheel index](../getting-started/installation.md#wheel-index). If you
+already have [2.5.67 through Conda](../conda.md), skip the pip step.
 
 ```sh
-python -m pip install --no-index --only-binary=:all: --find-links https://github.com/fullbleed-engine/fullbleed-official/releases/expanded_assets/v2.5.67 fullbleed==2.5.67
+python -m pip install -i https://docs.fullbleed.dev/simple fullbleed==2.5.67
 python pendulum.py
 ```
 
@@ -33,6 +33,9 @@ it again. The rows now compare 40 cm with 160 cm. The script replaces
 both `pendulum.pdf` and `pendulum.png` in the working directory.
 
 ## Start with a fraction
+
+[Print a fraction worksheet and answer key](fraction-worksheet.md)
+or use this smaller example to put a fraction in your own document.
 
 Put `math` directly in a sentence. The first child of `mfrac` is the
 numerator. The second is the denominator. Use `mrow` to group a sum,
