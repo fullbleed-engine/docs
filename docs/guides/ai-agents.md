@@ -1,22 +1,97 @@
 ---
-title: Generate PDFs in VS Code, Codex and Claude Code with Fullbleed MCP
-description: Connect a local Fullbleed MCP server, restyle a sample invoice in chat and check the PDF and PNG. Includes VS Code, Codex, Claude Code and Agent Skill setup.
+title: Fullbleed PDF plugin for Codex and Claude Code, plus MCP for VS Code
+description: Print HTML, Markdown or an editable invoice with the Fullbleed plugin for Codex and Claude Code. Connect VS Code through MCP and check a restyled PDF.
 ---
 # Use Fullbleed with a coding agent
 
-Render an invoice in **VS Code, Codex or Claude Code**, change its design,
-then check the PDF and preview. The [Agent Skill](#install-the-bundled-agent-skill)
-is optional. If you already have a Python environment, you can
-[connect it directly](#connect-through-mcp).
+Choose the [PDF plugin](#pdf-plugin) to run local commands in Codex or
+Claude Code. For VS Code or an agent that uses MCP tools, go to
+[Connect your editor](#editor-setup). For a project with Fullbleed already
+installed, you can [add just the engine skill](#install-the-bundled-agent-skill).
+
+## Install the PDF plugin { #pdf-plugin }
+
+The plugin contains three skills and editable examples. It uses your
+agent's terminal and file tools. It adds no startup hooks or server.
+Rendering happens locally. Your agent's data-sharing settings still apply.
+
+With Git and a recent client installed, review the
+[plugin files](https://github.com/fullbleed-engine/fullbleed-manifest/tree/master/plugins/fullbleed)
+and run the commands for your client once.
+
+=== "Codex"
+
+    ```sh
+    codex plugin marketplace add fullbleed-engine/fullbleed-manifest
+    codex plugin add fullbleed@fullbleed-engine
+    ```
+
+=== "Claude Code"
+
+    ```sh
+    claude plugin marketplace add https://github.com/fullbleed-engine/fullbleed-manifest.git
+    claude plugin install fullbleed@fullbleed-engine
+    ```
+
+Start a new session in a writable folder. Choose one request below.
+The first run downloads the pinned renderer for that workflow.
+
+### HTML and CSS
+
+Use [uv](https://docs.astral.sh/uv/) and Python 3.11. Try the included
+[one-page handout](https://github.com/fullbleed-engine/fullbleed-manifest/releases/download/plugin-v0.1.0/brief.pdf).
+
+```text
+Use Fullbleed's HTML to PDF skill to render the Night ferry sample.
+Keep the HTML and CSS. Show me the PDF and check the page preview.
+```
+
+### Markdown
+
+Use Node.js 22 with npm. Start with the bundled
+[field notes](https://github.com/fullbleed-engine/fullbleed-manifest/releases/download/plugin-v0.1.0/notes.pdf)
+or give the agent a local Markdown file.
+
+```text
+Use Fullbleed to print the sample field notes on A4. Check that the
+listening log and the export settings fit on one page.
+```
+
+### Editable invoice
+
+Use uv and Python 3.11. The [example invoice](https://github.com/fullbleed-engine/fullbleed-manifest/releases/download/plugin-v0.1.0/invoice.pdf)
+uses fictional data.
+
+```text
+Use Fullbleed to make a sample invoice for Harbor Sound. Bill two hours of
+field recording at USD 150 per hour and apply 5% sample tax. Verify the
+USD 315 total and keep the editable project next to the PDF.
+```
+
+### Install one skill with GitHub CLI { #single-skill }
+
+If your client reads `.agents/skills`, you can install an individual workflow
+in your project. This [GitHub CLI](https://cli.github.com/manual/gh_skill_install)
+command includes the sample field notes.
+
+```sh
+gh skill install fullbleed-engine/fullbleed-manifest markdown-to-pdf --pin plugin-v0.1.0 --dir .agents/skills
+```
+
+Use `html-to-pdf` or `invoice` in place of `markdown-to-pdf` for the other
+workflows. Review the installed files before using them.
+
+[Download the plugin ZIP](https://github.com/fullbleed-engine/fullbleed-manifest/releases/download/plugin-v0.1.0/fullbleed-plugin-0.1.0.zip)
+to inspect the instructions or run each skill's example commands yourself.
 
 ## Connect your editor { #editor-setup }
 
 In an empty project folder, use [uv](https://docs.astral.sh/uv/) to create
 a sample invoice with fictional data. Stay in this folder for the setup.
-The `--find-links` option lets uv use the [Windows wheels on GitHub](../getting-started/installation.md#windows-256).
+The first run downloads Fullbleed from PyPI.
 
 ```sh
-uvx --find-links https://github.com/fullbleed-engine/fullbleed-official/releases/expanded_assets/v2.5.56 fullbleed@2.5.56 demo
+uvx --no-config fullbleed@2.5.66 demo
 ```
 
 Open `fullbleed-demo/output/invoice.pdf`. Pick **one** setup below.
@@ -29,7 +104,7 @@ Your agent's other tools and data-sharing settings still apply.
     Open the folder **containing** `fullbleed-demo` in VS Code.
     Review the command and document folder before installing.
 
-    [Install in VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522fullbleed%2522%252C%2522type%2522%253A%2522stdio%2522%252C%2522command%2522%253A%2522uvx%2522%252C%2522args%2522%253A%255B%2522--no-config%2522%252C%2522--find-links%2522%252C%2522https%253A%252F%252Fgithub.com%252Ffullbleed-engine%252Ffullbleed-official%252Freleases%252Fexpanded_assets%252Fv2.5.56%2522%252C%2522--with%2522%252C%2522fullbleed%253D%253D2.5.56%2522%252C%2522fullbleed-mcp%25400.2.0%2522%252C%2522--root%2522%252C%2522%2524%257BworkspaceFolder%257D%252Ffullbleed-demo%2522%255D%257D){ .md-button .md-button--primary }
+    [Install in VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522fullbleed%2522%252C%2522type%2522%253A%2522stdio%2522%252C%2522command%2522%253A%2522uvx%2522%252C%2522args%2522%253A%255B%2522--no-config%2522%252C%2522--with%2522%252C%2522fullbleed%253D%253D2.5.66%2522%252C%2522fullbleed-mcp%25400.2.0%2522%252C%2522--root%2522%252C%2522%2524%257BworkspaceFolder%257D%252Ffullbleed-demo%2522%255D%257D){ .md-button .md-button--primary }
 
     If the link doesn't open, use this workspace configuration in
     `.vscode/mcp.json`. If you already have a `servers` object, add just the
@@ -42,9 +117,8 @@ Your agent's other tools and data-sharing settings still apply.
           "type": "stdio",
           "command": "uvx",
           "args": [
-            "--no-config", "--find-links",
-            "https://github.com/fullbleed-engine/fullbleed-official/releases/expanded_assets/v2.5.56",
-            "--with", "fullbleed==2.5.56",
+            "--no-config",
+            "--with", "fullbleed==2.5.66",
             "fullbleed-mcp@0.2.0", "--root", "${workspaceFolder}/fullbleed-demo"
           ]
         }
@@ -61,7 +135,7 @@ Your agent's other tools and data-sharing settings still apply.
     It keeps pointing at this demo folder even in other projects.
 
     ```sh
-    codex mcp add fullbleed -- uvx --no-config --find-links https://github.com/fullbleed-engine/fullbleed-official/releases/expanded_assets/v2.5.56 --with fullbleed==2.5.56 fullbleed-mcp@0.2.0 --root "$PWD/fullbleed-demo"
+    codex mcp add fullbleed -- uvx --no-config --with fullbleed==2.5.66 fullbleed-mcp@0.2.0 --root "$PWD/fullbleed-demo"
     codex mcp get fullbleed
     ```
 
@@ -74,7 +148,7 @@ Your agent's other tools and data-sharing settings still apply.
     saves the server for you in this project.
 
     ```sh
-    claude mcp add --scope local --transport stdio fullbleed -- uvx --no-config --find-links https://github.com/fullbleed-engine/fullbleed-official/releases/expanded_assets/v2.5.56 --with fullbleed==2.5.56 fullbleed-mcp@0.2.0 --root "$PWD/fullbleed-demo"
+    claude mcp add --scope local --transport stdio fullbleed -- uvx --no-config --with fullbleed==2.5.66 fullbleed-mcp@0.2.0 --root "$PWD/fullbleed-demo"
     claude mcp get fullbleed
     ```
 
@@ -115,8 +189,8 @@ and `fullbleed-demo/review/pages/preview_page1.png` if the chat doesn't
 show the files. [How file retrieval works](#create-your-first-pdf-through-mcp).
 
 The inline CSS loads before the template stylesheet. `!important` keeps these
-two overrides in effect. Fullbleed 2.5.56 checks the ink in the original bold
-heading, so you can keep the template's font weight. To check the invoice
+two overrides in effect. Keep the template's original bold heading.
+To check the invoice
 without an agent, [run the CLI check](../cli/commands.md#check-the-invoice).
 
 To change the customer or prices, [edit the sample data and rerun the report](../cli/commands.md#demo)
@@ -145,10 +219,10 @@ With a [GitHub CLI release that includes `gh skill`](https://cli.github.com/manu
 run this from your project directory:
 
 ```bash
-gh skill install fullbleed-engine/fullbleed-official fullbleed --pin v2.5.56 --dir .agents/skills
+gh skill install fullbleed-engine/fullbleed-official fullbleed --pin v2.5.66 --dir .agents/skills
 ```
 
-This installs the Skill and its reference files from the `v2.5.56` release into
+This installs the Skill and its reference files from the `v2.5.66` release into
 `.agents/skills/fullbleed`. Check the installed source and version with:
 
 ```bash
