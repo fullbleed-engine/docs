@@ -328,6 +328,9 @@ use the same Markdown converter with `markdown-it` 15.1.0 and Fullbleed Node
 0.12.1 (engine 2.5.51). For an existing application, see the
 [Node.js guide](../getting-started/node.md).
 
+For a report that starts in an automation, [import the self-hosted n8n workflow](n8n-pdf.md#map-your-data)
+and map the Markdown text to `{{ $json.output }}`. The next node can read the PDF from `data`.
+
 ## Print on GitHub Actions
 
 Give reviewers a PDF of your README with every pull request. The
