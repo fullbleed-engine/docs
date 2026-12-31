@@ -8,8 +8,7 @@ search:
 
 With **Node.js 22 or newer**, you can make your first PDF from the terminal.
 Fullbleed renders static HTML and CSS locally using a bundled WebAssembly engine
-and fonts. The commands and the downloadable invoice
-and report project use **Node package 0.24.0** with **Fullbleed 2.5.51**.
+and fonts. The invoice and report examples use **Node package 0.24.0** with **Fullbleed 2.5.51**.
 
 [Edit an invoice in the browser](../assets/json-invoice/index.html){ .md-button .md-button--primary }
 [Download the Node invoice project](../assets/node/project.zip){ .md-button }
@@ -18,6 +17,9 @@ To use your own order, choose **Open JSON** in the editor or paste your data
 and click **Render invoice**. Choose **Node.js ZIP** to keep your changes,
 then [run the project](#start-with-a-designed-invoice). The direct download
 uses the three-item sample. Both projects include the [Common Ground report](#style-a-report-with-gradients).
+
+Have an HTML template? [Print it with linked CSS and local images](../guides/node-html-to-pdf.md)
+using `fullbleed@0.27.0`.
 
 Using a rich text editor? [Open a Tiptap draft and print it in React or Node.js](../guides/tiptap-pdf.md).
 
@@ -55,6 +57,18 @@ check which project npm found. If it points to the `fullbleed-node` source
 checkout, run the demo in a separate project with its own `package.json`.
 
 ### Render your own HTML
+
+Run the command inside a trusted project directory. The `--asset-root .`
+option loads linked stylesheets, images and fonts from that directory.
+
+```sh
+npx fullbleed@0.27.0 render reservation.html --asset-root .
+```
+
+[Try the editable trip pass](https://github.com/fullbleed-engine/fullbleed-node/releases/download/v0.27.0/trip-pass.zip)
+or substitute your own filename. Each relative URL starts in the folder of
+the file that uses it. To automate this step, [call `renderFile` from Node.js](../guides/node-html-to-pdf.md#call-it-from-nodejs).
+For a self-contained document, the invoice project's pinned CLI also works.
 
 ```sh
 npx fullbleed@0.24.0 render letter.html

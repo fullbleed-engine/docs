@@ -5,24 +5,62 @@ description: Move a static HTML document to Fullbleed with local fonts, print CS
 
 # HTML to PDF in Node.js without Puppeteer
 
-Already have a **PDF**? [Place styled HTML on a page or append a section with pdf-lib](pdf-lib-html.md).
+Use Node.js 22 or later to print a static template with local images and fonts.
+If your app builds HTML from records, [start with the order example](#generate-orders-from-data).
 
-Already have a local HTML file? With Node.js 22 or newer, run this in its
-directory to create `order.pdf`.
+## Print a folder of HTML and CSS
+
+Open a trusted project folder and replace `reservation.html` with your filename.
+The `--asset-root .` option lets Fullbleed read linked files in that folder.
 
 ```sh
-npx fullbleed@0.12.0 render order.html --css print.css
+npx fullbleed@0.27.0 render reservation.html --asset-root .
 ```
 
-Omit `--css print.css` for a self-contained document. For images and fonts,
-[pass your local assets explicitly](../getting-started/node.md#render-your-own-html).
-The downloadable project below demonstrates the same workflow from JavaScript.
+[Download the editable trip pass](https://github.com/fullbleed-engine/fullbleed-node/releases/download/v0.27.0/trip-pass.zip){ .md-button .md-button--primary }
+[View the PDF](https://github.com/fullbleed-engine/fullbleed-node/releases/download/v0.27.0/reservation.pdf){ .md-button }
+
+To try the example, unzip it, open the `trip-pass` folder and run the command above.
+Open `reservation.pdf` beside the HTML. Change **Mira Reed** to a different
+guest and add `-o revised.pdf` to the command to keep both copies.
+
+The template links to `styles/print.css` and embeds `art/inlet.svg`.
+The stylesheet imports `type.css` from its own directory. Edit `h1` there to
+change the title. Relative URLs in `@font-face` also start in the folder
+containing the stylesheet. The example uses two fonts bundled with Fullbleed.
+
+## Call it from Node.js
+
+In the same folder, run `npm install fullbleed@0.27.0`. Save this as `trip.mjs`
+and run `node trip.mjs` to write `trip.pdf`.
+
+```js
+import { writeFile } from 'node:fs/promises';
+import { renderFile } from 'fullbleed';
+
+const { pdf } = await renderFile('reservation.html');
+await writeFile('trip.pdf', pdf);
+```
+
+`renderFile` defaults to the HTML file's directory. For a template under
+`pages/` that shares a sibling `styles/` directory, run from their parent
+and pass `{ assetRoot: '.' }` as the second argument. To change styles in
+memory or enqueue a job, [use `prepareFile`](https://github.com/fullbleed-engine/fullbleed-node/blob/v0.27.0/docs/local-files.md).
+
+Use a trusted folder containing just the template and resources. The CLI
+loads links only with `--asset-root`. Remote resource URLs and symbolic links
+inside the tree are rejected. For stdin or an explicit list of approved files,
+[pass assets individually](../getting-started/node.md#render-your-own-html).
+
+Already have a **PDF**? [Place HTML on an existing page with pdf-lib](pdf-lib-html.md).
+
+## Generate orders from data
 
 If your Node application already turns records into HTML, you can pass that HTML
 to Fullbleed to generate a PDF. The example below keeps the template, stylesheet,
 two font files and logo together, with a short order and a longer order to check
-page breaks. The main project installs **Fullbleed 0.9.0**, which contains
-**engine 2.5.46**; rendering does not launch a browser.
+page breaks. This separate order project pins **Fullbleed 0.9.0** with
+**engine 2.5.46**.
 
 Use this path for static documents such as invoices, order summaries, statements
 and reports. Keep Puppeteer when the required output depends on JavaScript running
