@@ -1,21 +1,88 @@
 ---
-title: Generate PDF invoices in n8n workflows
-description: Import a complete n8n workflow that turns invoice JSON into an HTML/CSS PDF attachment. Includes a local Docker kit, editable templates, and explicit error branches.
+title: Generate PDFs in n8n from HTML, Markdown or invoice JSON
+description: Download a self-hosted n8n PDF node and three workflows. Create a binary PDF from HTML, Markdown or invoice data, or return a PDF from a webhook.
 ---
 
-# Generate PDF invoices in n8n
+# Generate PDFs in n8n
 
-Send invoice data to a webhook and receive a PDF attachment. This example keeps
-automation in n8n and document layout in editable HTML/CSS. Fullbleed renders the
-PDF in a separate container using explicit fonts and the published Python wheel.
+Turn each workflow item into a PDF that an email or storage node can use.
+For self-hosted n8n, install **Fullbleed PDF** and render on the same host.
+If you prefer built-in nodes, [try the invoice webhook](#return-an-invoice-from-a-webhook)
+with a separate renderer.
 
-[Download the complete n8n kit](../assets/n8n-starter/project.zip){ .md-button .md-button--primary }
+[Download the node and workflows](https://github.com/fullbleed-engine/fullbleed-node/releases/download/n8n-v0.1.0/fullbleed-n8n-0.1.0.zip){ .md-button .md-button--primary }
+[View the source](https://github.com/fullbleed-engine/fullbleed-node/tree/n8n-v0.1.0/extensions/n8n){ .md-button }
+
+## Try the PDF node
+
+The ZIP includes a [custom node for self-hosted n8n](https://docs.n8n.io/integrations/creating-nodes/deploy/install-private-nodes/),
+its runtime and three workflows with fictional data. The examples run manually
+and send nothing. The node is unavailable on n8n Cloud.
+
+1. Check the ZIP against [SHA256SUMS](https://github.com/fullbleed-engine/fullbleed-node/releases/download/n8n-v0.1.0/SHA256SUMS) and extract it.
+   For a fresh local demo, open a terminal in `fullbleed-n8n-0.1.0`.
+   With Docker Compose v2, run `docker compose -p fullbleed-n8n-demo up -d`.
+2. Open [localhost:5678](http://localhost:5678) and finish local setup.
+   Create a workflow. In its menu, choose **Import** then **From file**.
+   Open `workflows/invoice.json` and skip the optional connector prompt.
+3. Run the workflow. Select **Fullbleed PDF**, open **Binary** and download
+   `data`. The invoice total is **$434.50**.
+4. Open **Sample data**, change the first quantity from 12 to 2 and run it
+   again. Check for **$249.50** in the new PDF.
+5. Stop the demo with `docker compose -p fullbleed-n8n-demo down`. Your demo
+   account and workflows stay in the local volume.
+
+[View the workflow](https://github.com/fullbleed-engine/fullbleed-node/releases/download/n8n-v0.1.0/workflow.png) · [See the download panel](https://github.com/fullbleed-engine/fullbleed-node/releases/download/n8n-v0.1.0/attachment.png)
+
+The demo uses loopback HTTP with secure cookies disabled. Keep it private.
+For an existing instance, [install the extension](https://github.com/fullbleed-engine/fullbleed-node/tree/n8n-v0.1.0/extensions/n8n#install-in-an-existing-instance)
+on the n8n host and each worker, then restart them. Review the source first.
+A custom node runs with the permissions of your n8n process.
+
+## Map your data
+
+Import another workflow or replace **Sample data** with your own input.
+In **Fullbleed PDF**, choose a **Document** type and map its input.
+
+- **Invoice (USD)** · [A4 invoice](https://github.com/fullbleed-engine/fullbleed-node/releases/download/n8n-v0.1.0/invoice.pdf)<br>
+  Open `invoice.json` and set **Invoice JSON** to `{{ $json.invoice }}`.
+- **Markdown** · [Letter report](https://github.com/fullbleed-engine/fullbleed-node/releases/download/n8n-v0.1.0/markdown.pdf)<br>
+  Open `markdown.json` and set **Markdown** to `{{ $json.output }}`.
+- **HTML** · [4 × 6 inch pass](https://github.com/fullbleed-engine/fullbleed-node/releases/download/n8n-v0.1.0/html.pdf)<br>
+  Open `html.json` and set **HTML** to `{{ $json.html }}`.
+
+For the [USD invoice](https://github.com/fullbleed-engine/fullbleed-node/tree/n8n-v0.1.0/extensions/n8n#choose-what-to-print), use integer quantities and
+decimal strings such as `"18.50"` for unit prices. The template sums up to
+100 lines in cents. For other currencies, taxes or discounts, supply your
+own totals in a trusted HTML template. Use **Print CSS** to style HTML or
+Markdown. The pass sets `@page { size: 4in 6in }`. Remote assets are not fetched.
+
+Set **File Name** to `{{ $json.fileName }}` or a name like `report.pdf`.
+Each successful item keeps its JSON and existing files. Choose an unused
+**Output Binary Field** and enter the same name in the next node's attachment
+field. The default is `data`. With **Continue** enabled, route `json.error`
+items away from delivery and check that the file exists. Review n8n's execution
+history and file retention before processing private data.
+
+[Verification results](https://github.com/fullbleed-engine/fullbleed-node/releases/download/n8n-v0.1.0/verification.json) cover n8n 2.50.22 and 3.7.8.
+The checks import and execute the workflows in disconnected containers, read
+the files with **Extract From File**, check an edited invoice and reject a
+fractional cent. The node uses `fullbleed@0.25.0` with engine 2.5.51.
+
+## Return an invoice from a webhook
+
+This separate example uses built-in n8n nodes and a Python renderer. Send
+invoice JSON in a POST request and get the PDF in the response. The webhook
+kit has its own input format and uses `pdf` as the binary field. Stop the
+node demo first to free port 5678.
+
+[Download the webhook kit](../assets/n8n-starter/project.zip){ .md-button .md-button--primary }
 [Download workflow JSON](../assets/n8n-starter/invoice-webhook.json){ .md-button download="invoice-webhook.json" }
 [Open the sample PDF](../assets/n8n-starter/invoice.pdf){ .md-button }
 
 [![A Northstar Studio invoice with cream paper, green typography, an orange accent, and a total of USD 1,870.00.](../assets/n8n-starter/invoice.png)](../assets/n8n-starter/invoice.pdf)
 
-## Run the complete example
+### Run the complete example
 
 Use Docker with Linux containers and Docker Compose v2. Extract the ZIP, open
 `fullbleed-n8n-starter`, and start the two services:
@@ -46,7 +113,7 @@ An owner-account login does not authenticate an unprotected webhook.
 Stop the services with `docker compose down`. n8n's account and workflow settings
 remain in its named volume for your next session.
 
-## Follow the binary data
+### Follow the binary data
 
 The workflow uses built-in nodes:
 
@@ -72,7 +139,7 @@ branch and select **pdf** as its binary input. Configure its credentials in your
 n8n instance. No email, storage account, or other destination is configured by
 this example.
 
-## Customize the invoice
+### Customize the invoice
 
 Edit `renderer/templates/invoice.html` and `invoice.css`, then rebuild with the
 same Compose command. Fonts and licenses are included under `renderer/fonts`.
@@ -98,7 +165,7 @@ The renderer escapes input text, validates dates and field types, accepts up to
 limit. This sample calculates line totals and their sum; it has no tax, discounts,
 currency conversion, or payment processing.
 
-## Connect an existing installation
+### Connect an existing installation
 
 Import the workflow JSON and set the renderer URL to an endpoint reachable from
 your n8n server. An n8n Cloud instance cannot reach the kit's private local network.
@@ -115,7 +182,7 @@ For durable background jobs, add persistent job/output storage, retries, and
 idempotency based on the invoice and template version. A repeated webhook call
 renders again. It does not prevent duplicate downstream delivery.
 
-## What is checked
+### What is checked
 
 The [download verifier](https://github.com/fullbleed-engine/docs/blob/main/tools/verify_n8n_starter.py)
 imports the exact workflow into n8n 2.42.5, publishes it, and sends synthetic

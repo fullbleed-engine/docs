@@ -125,7 +125,7 @@ Choose a language or search by task. For finished designs, [browse the gallery](
 - [**AWS Lambda** <span>Package a Python invoice function in a container.</span>](aws-lambda-pdf.md){ data-for="python" data-search="serverless docker" }
 - [**Docker and FastAPI** <span>Run a PDF service in Debian slim or Alpine.</span>](python-docker.md){ data-for="python" data-search="container" }
 - [**WooCommerce** <span>Import a template and test order document delivery in WordPress.</span>](woocommerce.md){ data-for="php" data-search="commerce" }
-- [**n8n workflows** <span>Convert invoice JSON into a PDF attachment.</span>](n8n-pdf.md){ data-for="python" data-search="automation" }
+- [**n8n workflows** <span>Attach PDFs from HTML, Markdown or invoice data.</span>](n8n-pdf.md){ data-for="python node javascript" data-search="automation binary json webhook self hosted custom node" }
 - [**Coding agents and MCP** <span>Install the PDF plugin or restyle an invoice through MCP.</span>](ai-agents.md){ data-for="python node cli" data-search="claude codex plugin markdown GitHub CLI skills" }
 - [**Community projects** <span>Explore external tools, bindings and their rendering code.</span>](community-projects.md){ data-for="python rust" data-search="ruby django" }
 
