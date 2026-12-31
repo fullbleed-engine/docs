@@ -100,6 +100,7 @@ The last command reads both batches, checks their contents and compares
 the SHA-256 hashes. Review the layout separately when changing `print.css`
 or adding longer product names.
 
+To stop a slow job after a deadline, [run each PDF in a separate Python process](python-pdf-timeout.md).
 For one PDF that combines many records, see [statements and notices](bank-statements.md).
 For details on concurrent reads and overlapping configuration changes, see the
 [regression tests](https://github.com/fullbleed-engine/fullbleed-official/blob/v2.5.64/tests/test_fullbleed_concurrent_rendering.py).

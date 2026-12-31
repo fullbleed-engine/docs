@@ -101,6 +101,7 @@ nav:
       - Matplotlib chart reports: guides/matplotlib-pdf.md
       - Variable-data documents: guides/bank-statements.md
     - Complete HTML documents: guides/complete-html.md
+    - Set a Python PDF timeout: guides/python-pdf-timeout.md
     - Print PDFs with Python threads: guides/python-concurrency.md
     - Render with images in memory: guides/bundled-assets.md
     - PNG contact sheet in Python: guides/png-contact-sheet.md

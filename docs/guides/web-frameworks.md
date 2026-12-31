@@ -314,6 +314,7 @@ framework's deployment setup for a public app. For large jobs, render in your jo
 store the finished PDF for download. The [variable-data guide](bank-statements.md)
 covers compiled document families when many records share a template.
 
+[FastAPI with a PDF timeout](python-pdf-timeout.md) ·
 [Invoice data examples](invoices.md) · [Python API](../engine/pdf-engine.md) ·
 [Ask a usage question in Q&A](https://github.com/fullbleed-engine/fullbleed-official/discussions/new?category=q-a)
 
