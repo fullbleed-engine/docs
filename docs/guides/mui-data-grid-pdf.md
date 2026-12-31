@@ -19,6 +19,9 @@ To run the project locally, extract the ZIP, run `npm ci --ignore-scripts`,
 Node 22.13+, React 19.3.1, MUI X Data Grid Community 9.20.0 and Fullbleed 0.16.0.
 It runs the renderer in a browser worker using local fonts.
 
+For other grids, see [AG Grid Community](ag-grid-pdf.md)
+and [TanStack Table](tanstack-table-pdf.md).
+
 ## Add a button to an existing grid
 
 Download [gridPdf.ts](https://fullbleed-engine.github.io/fullbleed-node/mui/gridPdf.ts){ download="gridPdf.ts" }

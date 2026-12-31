@@ -111,6 +111,7 @@ Choose a language or search by task. For finished designs, [browse the gallery](
 - [**Next.js downloads** <span>Return PDFs from an App Router route handler.</span>](nextjs-pdf.md){ data-for="node" data-search="nextjs react" }
 - [**Tailwind CSS** <span>Print styled HTML or a React component with utility classes.</span>](tailwind-pdf.md){ data-for="browser node" data-search="tailwindcss" }
 - [**TanStack Table** <span>Export sorted, filtered or selected rows from a React table.</span>](tanstack-table-pdf.md){ data-for="browser node" data-search="react" }
+- [**AG Grid Community** <span>Print selected rows across pages and choose which fields reach the PDF.</span>](ag-grid-pdf.md){ data-for="browser" data-search="aggrid javascript typescript column export filter pagination valueFormatter" }
 - [**MUI Data Grid** <span>Add a print button to a React grid and keep its sort order.</span>](mui-data-grid-pdf.md){ data-for="browser" data-search="material ui react typescript" }
 - [**Recharts** <span>Print a React chart with vector marks and searchable labels.</span>](recharts-pdf.md){ data-for="browser node" data-search="react svg" }
 - [**HTML with pdf-lib** <span>Overlay text on a page or append a report to an existing PDF.</span>](pdf-lib-html.md){ data-for="browser node" data-search="pdflib merge" }
