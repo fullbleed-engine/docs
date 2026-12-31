@@ -85,6 +85,10 @@ def check(browser, origin, out):
         ("Kotlin", "guides/java-pdf"),
         ("Spring Boot", "guides/java-pdf"),
         ("Gradle", "guides/java-pdf"),
+        ("Chart.js", "guides/javascript-pdf-download"),
+        ("webpack receipt", "guides/javascript-pdf-download"),
+        ("running headers", "guides/running-headers-and-footnotes"),
+        ("landscape footnotes", "guides/running-headers-and-footnotes"),
     ]:
         search.fill(query)
         assert "/" + expected + "/" in matches(), query
