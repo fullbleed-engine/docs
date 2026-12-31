@@ -14,6 +14,8 @@ fonts. Try the invoice below or use a local HTML file you trust.
 
 [Open the PNG preview](https://github.com/fullbleed-engine/fullbleed-official/releases/download/fullbleed-print-v0.3.1/invoice.png) or [print your first copy](#make-your-first-pdf).
 
+If you already use npm, [print a folder of HTML, CSS and images with Node.js](node-html-to-pdf.md).
+
 ## Install Fullbleed Print
 
 Using Linux containers? [Pipe HTML through the Docker image](docker-html-to-pdf.md)
