@@ -1,6 +1,6 @@
 ---
 title: PDF guides by language, framework and task
-description: Find a Fullbleed quickstart or working PDF example for Python, JavaScript, Java, Kotlin, Go, Rust, PHP, C# and the command line. Browse by framework or document type.
+description: Find a Fullbleed quickstart or working PDF example for Python, JavaScript, Java, Kotlin, Go, Rust, PHP, Ruby, C# and the command line. Browse by framework or document type.
 hide:
   - toc
 search:
@@ -30,6 +30,7 @@ Choose a language or search by task. For finished designs, [browse the gallery](
     <button type="button" data-stack="rust">Rust</button>
     <button type="button" data-stack="dotnet">C# / .NET</button>
     <button type="button" data-stack="php">PHP</button>
+    <button type="button" data-stack="ruby">Ruby</button>
     <button type="button" data-stack="cli">CLI</button>
   </div>
   <div class="guide-summary">
@@ -57,6 +58,7 @@ Choose a language or search by task. For finished designs, [browse the gallery](
 - [**Go quickstart** <span>Run a sample invoice and create PDF bytes and PNG previews.</span>](../getting-started/go.md){ data-for="go" data-search="go run" }
 - [**Rust quickstart** <span>Print an invoice with Cargo offline or add the library to an app.</span>](../getting-started/rust.md){ data-for="rust" data-search="crate offline cargo invoice" }
 - [**C# and .NET quickstart** <span>Install the NuGet package and run an example with HTML or components.</span>](../getting-started/dotnet.md){ data-for="dotnet" data-search="asp" }
+- [**Ruby and Rails** <span>Print an ERB pass, download it in Rails or attach it in Action Mailer.</span>](ruby-rails-pdf.md){ data-for="ruby" data-search="rubygems gemfile bundler html css controller email send_data" }
 - [**PHP quickstart** <span>Print a repair ticket, then try a Laravel Blade view.</span>](php-pdf.md){ data-for="php" data-search="composer" }
 - [**Install Python wheels** <span>Choose pip, uv or Conda for Windows, macOS or Linux.</span>](../getting-started/installation.md){ data-for="python cli" data-search="anaconda conda forge" }
 - [**Fonts and previews** <span>Add a font to a Python document and preview the result.</span>](../getting-started/first-pdf.md){ data-for="python" data-search="png" }

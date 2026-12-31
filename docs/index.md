@@ -1,6 +1,6 @@
 ---
-title: PDF generation for Python, Java, Go, Rust, JavaScript, PHP and C#
-description: Generate PDFs from HTML and CSS in Python, Java, Go, Rust, JavaScript, PHP and C#. Try editable invoices and reports with bundled fonts and local rendering.
+title: PDF generation for Python, Java, Go, Rust, JavaScript, PHP, Ruby and C#
+description: Generate PDFs from HTML and CSS in Python, Java, Go, Rust, JavaScript, PHP, Ruby and C#. Try editable invoices and reports with bundled fonts and local rendering.
 hide:
   - toc
 ---
@@ -16,7 +16,7 @@ hide:
 [Choose your language](#choose-your-language){ .md-button .md-button--primary }
 [Try the PDF playground](playground.md){ .md-button }
 
-Python, Java, Kotlin, Go, Rust, Node.js, C#, PHP and browser JavaScript.
+Python, Java, Kotlin, Go, Rust, Node.js, C#, PHP, Ruby and browser JavaScript.
 [Find a guide by language or framework →](guides/index.md)
 
 [Edit a workshop ticket](playground.md#ticket) and take the design into Python or Node.js.
@@ -334,6 +334,23 @@ With Pandoc you can [print Word and Markdown files with the same CSS](guides/pan
     Use trusted templates and local assets.
 
     [PHP and Laravel guide →](guides/php-pdf.md) · [View the ticket](https://github.com/fullbleed-engine/fullbleed-php/releases/download/v0.1.0/service-ticket.pdf) · [Queue a Blade view](guides/php-pdf.md#queue-a-blade-view)
+
+=== "Ruby"
+
+    **Print an ERB event pass with Ruby 3.2+ and Bundler.** Extract the
+    [editable project](https://github.com/fullbleed-engine/fullbleed-ruby/releases/download/v0.1.0/observatory-pass.zip) and open a terminal
+    in the folder containing `pass.rb`.
+
+    ```sh
+    bundle install
+    bundle exec ruby pass.rb
+    ```
+
+    Open `pass.pdf`. Change the names in `pass.rb` or edit the illustration in
+    `views/orders/pass.html.erb`. Run `bundle exec ruby pass.rb edited.pdf`
+    to keep the original.
+
+    [Ruby and Rails guide →](guides/ruby-rails-pdf.md) · [View the pass](https://github.com/fullbleed-engine/fullbleed-ruby/releases/download/v0.1.0/pass.pdf) · [Action Mailer](guides/ruby-rails-pdf.md#attach-the-same-view-in-action-mailer)
 
 <span id="compose-pdfs-with-python-components"></span>
 
