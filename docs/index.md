@@ -112,8 +112,9 @@ With Pandoc you can [print Word and Markdown files with the same CSS](guides/pan
     [try it with uv in one command](cli/commands.md#demo) or
     [restyle the invoice in VS Code, Codex or Claude Code](guides/ai-agents.md#editor-setup).
 
-    **Printing equations?** [Install 2.5.67](getting-started/installation.md#wheel-index)
-    to [make a fraction worksheet and answer key](guides/fraction-worksheet.md)
+    **Printing longer reports?** [Give each section a running header](guides/running-headers-and-footnotes.md)
+    and turn the last page sideways. The same [2.5.68 wheels](getting-started/installation.md#wheel-index)
+    can [make a fraction worksheet and answer key](guides/fraction-worksheet.md)
     or [print MathML from KaTeX](guides/mathml-pdf.md).
 
     Save the following as `hello.py` to call the API directly.
@@ -460,7 +461,7 @@ Fullbleed uses static HTML/CSS as its layout language. Read the [CSS coverage](c
 
 ## Open source, with inspectable evidence
 
-Fullbleed is [MIT licensed](https://github.com/fullbleed-engine/fullbleed-official/blob/master/LICENSE). The [2.5.66 release](https://github.com/fullbleed-engine/fullbleed-official/releases/tag/v2.5.66) includes fixes for inline flex boxes, table widths and [Hindi text in PDFs](guides/hindi-pdf.md). [Render a ticket with images supplied as bytes](guides/bundled-assets.md). [Print a contact sheet from a folder](guides/png-contact-sheet.md) or [edit a ride itinerary](guides/printable-itinerary.md). Rust users can [keep PNG logos and scans compressed](guides/photos-to-pdf.md#png-streams). [Print 300 jobs on one invoice](getting-started/quickstart.md#long-invoice) or [print a 4 × 6 inch pickup ticket](getting-started/quickstart.md#pickup-ticket). [Print a work order](guides/python-components.md#print-a-work-order) with Python components or edit the HTML and CSS in the same download. See the [smaller-PDF before/after check](guides/pdf-size.md) and the [performance report](guides/performance.md) for measured workloads and their limits.
+Fullbleed is [MIT licensed](https://github.com/fullbleed-engine/fullbleed-official/blob/master/LICENSE). The [2.5.68 release](https://github.com/fullbleed-engine/fullbleed-official/releases/tag/v2.5.68) keeps [headings and footnotes](guides/running-headers-and-footnotes.md) with long tables. You can also [print Hindi text](guides/hindi-pdf.md). [Render a ticket with images supplied as bytes](guides/bundled-assets.md). [Print a contact sheet from a folder](guides/png-contact-sheet.md) or [edit a ride itinerary](guides/printable-itinerary.md). Rust users can [keep PNG logos and scans compressed](guides/photos-to-pdf.md#png-streams). [Print 300 jobs on one invoice](getting-started/quickstart.md#long-invoice) or [print a 4 × 6 inch pickup ticket](getting-started/quickstart.md#pickup-ticket). [Print a work order](guides/python-components.md#print-a-work-order) with Python components or edit the HTML and CSS in the same download. See the [smaller-PDF before/after check](guides/pdf-size.md) and the [performance report](guides/performance.md) for measured workloads and their limits.
 
 [Browse the CSS comparison](guides/css-explorer.md) to inspect printed pages and
 download PDFs from all 1,662 fixtures, including failures and disputed references.
