@@ -12,6 +12,7 @@ search:
 
 <div class="fb-playground" id="playground">
   <div class="pg-intro" id="ticket">
+    <span id="invoice"></span><span id="report"></span>
     <p class="pg-eyebrow">A little code. A finished page.</p>
     <h1>Make it your own.</h1>
     <p>

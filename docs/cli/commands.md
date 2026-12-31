@@ -11,14 +11,13 @@ resulting PDF from a script or terminal.
 ## Generate a PDF in one command { #demo }
 
 With [uv](https://docs.astral.sh/uv/) installed, run the Python CLI in an
-empty folder. The first run downloads the matching wheel from the
-[Fullbleed index](../getting-started/installation.md#python-stable).
+empty folder. The command uses [Fullbleed 2.5.66 from PyPI](../getting-started/installation.md#python-stable).
 
 ```sh
-uvx --default-index https://docs.fullbleed.dev/simple fullbleed@2.5.63 demo
+uvx fullbleed@2.5.66 demo
 ```
 
-Already installed **Fullbleed 2.5.63** with pip? Use `python -m fullbleed demo`
+Already installed **Fullbleed 2.5.66** with pip? Use `python -m fullbleed demo`
 instead. Both commands create a new `fullbleed-demo` folder. Open
 `fullbleed-demo/output/invoice.pdf`. Select the preview for the sample PDF.
 
@@ -36,7 +35,7 @@ instead. Both commands create a new `fullbleed-demo` folder. Open
 3. From the directory where you created the project, rerun its Python script.
 
 ```sh
-uv run --no-project --default-index https://docs.fullbleed.dev/simple --with fullbleed==2.5.63 fullbleed-demo/report.py
+uv run --no-project --with fullbleed==2.5.66 fullbleed-demo/report.py
 ```
 
 With pip, use `python fullbleed-demo/report.py`. With the original three
@@ -59,7 +58,7 @@ Run this from the directory that contains `fullbleed-demo`. It checks for
 content outside the page and missing glyphs with the bundled Inter font.
 
 ```sh
-uvx --default-index https://docs.fullbleed.dev/simple fullbleed@2.5.63 --json verify --html fullbleed-demo/output/invoice.html --css fullbleed-demo/templates/invoice.css --asset "@inter" --fail-on overflow --fail-on missing-glyphs
+uvx fullbleed@2.5.66 --json verify --html fullbleed-demo/output/invoice.html --css fullbleed-demo/templates/invoice.css --asset "@inter" --fail-on overflow --fail-on missing-glyphs
 ```
 
 With pip, start with `python -m fullbleed --json verify` and use the same options after `verify`. The
