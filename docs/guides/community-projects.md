@@ -96,6 +96,9 @@ when their bytes change. The source includes a repeated-output test.
 
 ## Ruby bindings
 
+For the Fullbleed project’s own gem with a bundled command, see
+[HTML to PDF in Ruby and Rails](ruby-rails-pdf.md).
+
 [mitsuru/fullbleed-ruby](https://github.com/mitsuru/fullbleed-ruby) wraps the
 Rust engine as a Ruby native extension using Magnus. Its rendering methods call
 Fullbleed to produce PDF bytes or write a PDF file.
