@@ -328,6 +328,6 @@ failures and disputed references. See [performance measurements](guides/performa
 and [how other projects use Fullbleed](guides/community-projects.md).
 
 [MIT license](https://github.com/fullbleed-engine/fullbleed-official/blob/master/LICENSE) ·
-[Releases](https://github.com/fullbleed-engine/fullbleed-official/releases) ·
+[2.5.68 release](https://github.com/fullbleed-engine/fullbleed-official/releases/tag/v2.5.68) ·
 [Report an issue](https://github.com/fullbleed-engine/fullbleed-official/issues/new/choose) ·
 [Support Fullbleed](support.md)
