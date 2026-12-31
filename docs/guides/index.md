@@ -110,6 +110,7 @@ Choose a language or search by task. For finished designs, [browse the gallery](
 - [**Tailwind CSS** <span>Print styled HTML or a React component with utility classes.</span>](tailwind-pdf.md){ data-for="browser node" data-search="tailwindcss" }
 - [**TanStack Table** <span>Export sorted, filtered or selected rows from a React table.</span>](tanstack-table-pdf.md){ data-for="browser node" data-search="react" }
 - [**MUI Data Grid** <span>Add a print button to a React grid and keep its sort order.</span>](mui-data-grid-pdf.md){ data-for="browser" data-search="material ui react typescript" }
+- [**Chart.js** <span>Paste weekly counts, export a chart and search the table in the PDF.</span>](javascript-pdf-download.md#export-chartjs-to-pdf){ data-for="browser node" data-search="javascript canvas charts dashboard weekly report" }
 - [**Recharts** <span>Print a React chart with vector marks and searchable labels.</span>](recharts-pdf.md){ data-for="browser node" data-search="react svg" }
 - [**HTML with pdf-lib** <span>Overlay text on a page or append a report to an existing PDF.</span>](pdf-lib-html.md){ data-for="browser node" data-search="pdflib merge" }
 - [**Server-side HTML** <span>Move a static template to Node with local fonts and flowing tables.</span>](node-html-to-pdf.md){ data-for="node" data-search="puppeteer" }

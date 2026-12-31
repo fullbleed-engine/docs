@@ -1,6 +1,6 @@
 ---
 title: Download an HTML element as a PDF in JavaScript
-description: Add a PDF button in Vite or webpack, reuse selected CSS and keep text searchable. Try the free project estimate maker or get the starter code.
+description: Add a PDF button in Vite or webpack, reuse selected CSS and keep text searchable. Export a Chart.js dashboard or make a project estimate.
 ---
 
 # Download an HTML element as a PDF
@@ -8,6 +8,9 @@ description: Add a PDF button in Vite or webpack, reuse selected CSS and keep te
 Give a customer a receipt, quote or invoice they can save. Select just that
 part of your page and let Fullbleed lay it out on paper in the browser.
 You can keep the text searchable and leave form controls and notes out.
+
+Printing a chart? [Export a Chart.js dashboard](#export-chartjs-to-pdf) or
+[make a weekly report](https://fullbleed-engine.github.io/fullbleed-node/chartjs/).
 
 [Make an estimate](https://fullbleed-engine.github.io/fullbleed-node/estimate/){ .md-button .md-button--primary }
 [Download the Vite starter](https://github.com/fullbleed-engine/fullbleed-node/releases/download/v0.22.0/estimate-starter.zip){ .md-button }
@@ -19,7 +22,7 @@ passes the same template and print CSS to the download button.
 
 ## Add a button to an existing app
 
-Install the browser helper with `npm install fullbleed@0.22.0` in your
+Install the browser helper with `npm install fullbleed@0.25.0` in your
 Vite 7, Vite 8 or webpack 5 app. Add a receipt and a button to your page.
 
 ```html
@@ -58,6 +61,7 @@ engine and fonts when you render the first document. Open the downloaded
 | Show a value from a form | Copy it into a text node with `textContent`. Inputs and buttons are omitted. |
 | Keep the same layout on mobile and desktop | Use an HTML `<template>` and pass explicit print CSS. Leave `copyStyles` off. |
 | Create a PDF from an HTML string | Call `renderPdf({ html, css })` with trusted markup. |
+| Include a finished canvas | Set `copyCanvas: true` on a live element. [See the Chart.js example](#export-chartjs-to-pdf). |
 | Add a preview | Call `renderElement` with `previewDpi`. |
 
 ### Which styles carry over?
@@ -71,6 +75,89 @@ the sheet. Web fonts, shadows and exact screen positions are outside the snapsho
 Use print CSS for page size, margins and pagination. Your rules follow
 the generated classes. Normal selector specificity still applies.
 For example, `#receipt { padding: 0 }` overrides the copied class padding.
+
+## Export Chart.js to PDF
+
+A Chart.js chart can look fine on screen and vanish from an HTML export.
+The bars live in the canvas bitmap. Copying the `<canvas>` tag alone leaves
+that bitmap behind. With `copyCanvas: true`, Fullbleed embeds a PNG of the
+chart and lays out the rest of the report as HTML.
+
+[Make a weekly report](https://fullbleed-engine.github.io/fullbleed-node/chartjs/){ .md-button .md-button--primary }
+[Download the project](https://fullbleed-engine.github.io/fullbleed-node/chartjs/chartjs-starter.zip){ .md-button }
+[See a sample PDF](https://github.com/fullbleed-engine/fullbleed-node/releases/download/v0.25.0/bayline.pdf){ .md-button }
+
+In the editor, paste seven rows of two counts from a spreadsheet. Change the
+week's start date under **Report details** and download the PDF. Try searching
+for a daily total. The table, heading and summary stay searchable. Any labels
+painted inside the chart are pixels, so include important values in HTML too.
+
+### Add a chart to a Vite or webpack app
+
+Install the two packages and add this markup to a page.
+
+```sh
+npm install fullbleed@0.25.0 chart.js@4.6.4
+```
+
+```html
+<article id="summary">
+  <h1>Returns by shop</h1>
+  <canvas class="plot" width="480" height="200" aria-label="Returns by shop"></canvas>
+  <p>North 12 · South 18</p>
+</article>
+<button id="save" type="button">Download report</button>
+<output id="status" aria-live="polite"></output>
+```
+
+In the client module, draw the bars once and export the current report on click.
+
+```js
+import Chart from 'chart.js/auto';
+import { downloadPdf } from 'fullbleed/download';
+
+const report = document.querySelector('#summary');
+new Chart(report.querySelector('canvas'), {
+  type: 'bar',
+  data: {
+    labels: ['North', 'South'],
+    datasets: [{ label: 'Returns', data: [12, 18], backgroundColor: '#146756' }],
+  },
+  options: { responsive: false, animation: false, devicePixelRatio: 2 },
+});
+
+const button = document.querySelector('#save');
+const status = document.querySelector('#status');
+button.addEventListener('click', async () => {
+  button.disabled = true;
+  status.textContent = 'Preparing PDF…';
+  try {
+    await downloadPdf(report, {
+      fileName: 'returns.pdf',
+      copyCanvas: true,
+      css: '@page { size: A4; margin: 20mm } .plot { width: 100% }',
+    });
+    status.textContent = 'Download requested.';
+  } catch (error) {
+    status.textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
+});
+```
+
+### Keep the chart sharp and current
+
+- Wait for drawing to finish. This example turns animation off. If a live
+  update changes the chart during export, pause updates and retry.
+- Use `devicePixelRatio: 2` for twice the pixels in each direction. Set the
+  printed width with a class like `.plot`. A `canvas` selector will miss
+  the exported image.
+- If export fails, check for cross-origin images that prevent the browser
+  from reading the canvas. Large charts can also exceed the
+  [pixel and document limits](https://github.com/fullbleed-engine/fullbleed-node/blob/v0.25.0/docs/browser.md#what-gets-copied).
+- Printing a React chart drawn with SVG? Follow the
+  [Recharts guide](recharts-pdf.md) for vector output.
 
 ## Preview before downloading
 

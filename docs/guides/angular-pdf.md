@@ -97,6 +97,13 @@ Inputs and buttons are omitted. For a screen-only section, add
 are not fetched. Supply image bytes with `assets` or use a supported image
 data URL, as the workshop example does for `src/bloom.svg`.
 
+### Include a canvas chart
+
+With `fullbleed@0.25.0`, set `copyCanvas: true` in the object you pass
+to `[fullbleedOptions]`. [See the Chart.js example](javascript-pdf-download.md#export-chartjs-to-pdf).
+Enable the button once the chart finishes drawing. Keep the data table
+in the template so readers can search for individual values.
+
 ## Deploy under a subdirectory
 
 The worker starts in the browser on demand. With `<base href="/shop/">`, put
