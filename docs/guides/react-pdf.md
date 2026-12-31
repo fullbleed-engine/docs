@@ -13,7 +13,10 @@ also shows how to build a dedicated template with Fullbleed UI.
 Working with rich text? [Open and edit Tiptap JSON](tiptap-pdf.md) in a React editor
 or reprint a saved draft in Node.js.
 
-Printing a dashboard? [Export a Recharts graph](recharts-pdf.md),
+Printing a dashboard? With `fullbleed@0.25.0`, add `copyCanvas` to
+`<PdfDownloadButton targetRef={reportRef} copyCanvas />` to
+[include a Chart.js chart](javascript-pdf-download.md#export-chartjs-to-pdf) from a mounted component.
+You can also [export a Recharts graph](recharts-pdf.md),
 [save an MUI Data Grid as a PDF](mui-data-grid-pdf.md) or
 [choose which TanStack Table rows to print](tanstack-table-pdf.md).
 

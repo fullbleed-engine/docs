@@ -18,6 +18,9 @@ The sample uses fictional cycling counts. The bars, line and axis labels come
 from Recharts. Fullbleed prints them with the totals, illustration and table.
 The live example prepares the PDF in a browser worker.
 
+Using Chart.js? Its charts draw on a canvas. Follow the
+[Chart.js example](javascript-pdf-download.md#export-chartjs-to-pdf) to include the bitmap and a searchable table.
+
 ## Why a chart can disappear
 
 In this example, calling React's `renderToStaticMarkup` on the chart produced a

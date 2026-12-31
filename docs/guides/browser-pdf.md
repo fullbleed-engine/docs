@@ -13,6 +13,9 @@ to manage the worker assets yourself.
 Using Vite or webpack? [Download an element as a PDF](javascript-pdf-download.md)
 with one import, or [try the estimate maker](https://fullbleed-engine.github.io/fullbleed-node/estimate/).
 
+Using Chart.js? [Include a canvas in the PDF](javascript-pdf-download.md#export-chartjs-to-pdf)
+or [try the weekly report maker](https://fullbleed-engine.github.io/fullbleed-node/chartjs/).
+
 Using Angular? [Print an Angular template](angular-pdf.md) or
 [design a workshop pass](https://fullbleed-engine.github.io/fullbleed-node/angular/).
 
