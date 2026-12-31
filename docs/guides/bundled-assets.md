@@ -113,3 +113,5 @@ text, URLs or markup.
   ordinary calls, compiled templates, batches or the CLI.
 - Escape text inserted into templates. For arbitrary input, separately
   limit document size, memory and run time and isolate the rendering process.
+  The [Python worker example](python-pdf-timeout.md) adds a timeout and
+  gives each job its own image bundle.

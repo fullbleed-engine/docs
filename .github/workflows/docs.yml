@@ -1001,6 +1001,11 @@ jobs:
           output/reference-env/bin/python -I tools/verify_quickstarts.py
       - name: Verify all 12 fraction worksheets and their answer keys
         run: output/reference-env/bin/python -I tools/verify_fraction_garden.py
+      - name: Print the Python worker starter and check the FastAPI responses
+        run: |
+          python -m venv output/worker-env
+          output/worker-env/bin/python -m pip install --only-binary=:all: fullbleed==2.5.66 fastapi==0.162.5 uvicorn==0.54.0 httpx==0.29.0
+          output/worker-env/bin/python -IB tools/verify_isolated_worker.py
       - name: Verify the downloadable Node invoice, report and guide
         run: python tools/verify_node_examples.py
       - name: Verify the Node batch guide against the public package

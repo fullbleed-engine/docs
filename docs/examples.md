@@ -699,6 +699,7 @@ also available:
 
 | Example | Output | Source or guide |
 | --- | --- | --- |
+| Python PDF worker | [Last Light](assets/isolated-worker/press-341.pdf) · [High Summer](assets/isolated-worker/press-342.pdf) | [Set a timeout](guides/python-pdf-timeout.md) · [Python and FastAPI ZIP](assets/isolated-worker/project.zip) |
 | Jupyter notebook | [Report](https://fullbleed-engine.github.io/fullbleed-node/notebook/report.pdf) · [With code](https://fullbleed-engine.github.io/fullbleed-node/notebook/review.pdf) | [Choose cells and export to PDF](guides/jupyter-notebook-to-pdf.md) |
 | Invoice from JSON | [One-page PDF](assets/examples/invoice.pdf) | [HTML](assets/examples/invoice.html) · [CSS](assets/examples/invoice.css) |
 | Acme invoice from CSV | [PDF](assets/examples/acme-invoice.pdf) | [Project source](https://github.com/fullbleed-engine/fullbleed-official/tree/v2.4.0/examples/acme_invoice) |
