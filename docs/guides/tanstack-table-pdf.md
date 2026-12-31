@@ -17,8 +17,8 @@ browser. For a file you already have, [open a CSV](https://fullbleed-engine.gith
 or [print selected columns with `prepareCsv`](csv-to-pdf.md#print-the-same-list-from-javascript).
 For an array of records on your server, [start with Node.js](#print-an-array-in-nodejs).
 
-Using Material UI? [Print a filtered MUI X Data Grid](mui-data-grid-pdf.md)
-with the Community edition.
+For other grids, [print a filtered MUI X Data Grid](mui-data-grid-pdf.md)
+or [export a selection across AG Grid Community pages](ag-grid-pdf.md).
 
 ## Choose which rows to print
 
