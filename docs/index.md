@@ -83,7 +83,7 @@ With Pandoc you can [print Word and Markdown files with the same CSS](guides/pan
 
     Using React? [Print a component with JSX and CSS](guides/react-pdf.md#print-an-existing-react-component),
     [use Tailwind CSS](guides/tailwind-pdf.md) or [edit the workshop ticket](https://fullbleed-engine.github.io/fullbleed-node/react/).
-    [Open a Tiptap draft](guides/tiptap-pdf.md) in the browser or print saved JSON in Node.js.
+    Edit [Quill](guides/quill-pdf.md) or [Tiptap](guides/tiptap-pdf.md) drafts in the browser, or print saved JSON in Node.js.
     Export [AG Grid Community](guides/ag-grid-pdf.md) or [TanStack Table](guides/tanstack-table-pdf.md) rows,
     [print a Recharts graph](guides/recharts-pdf.md) or [edit the TypeScript invoice in StackBlitz](assets/react-starter/edit-online.html).
 

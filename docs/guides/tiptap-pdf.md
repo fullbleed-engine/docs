@@ -13,6 +13,8 @@ to generate the document again on a server.
 [Download the React starter](https://fullbleed-engine.github.io/fullbleed-node/tiptap/tiptap-starter.zip){ .md-button }
 [View the PDF](https://fullbleed-engine.github.io/fullbleed-node/tiptap/garden.pdf){ .md-button }
 
+Using Quill? [Print a Quill editor or a saved Delta](quill-pdf.md).
+
 ## Open your own Tiptap JSON
 
 Choose **Open JSON** and select a file containing the document returned by
