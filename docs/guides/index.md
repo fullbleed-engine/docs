@@ -50,7 +50,7 @@ Choose a language or search by task. For finished designs, [browse the gallery](
 
 - [**Python quickstart** <span>Make your first PDF with HTML and CSS or Python functions.</span>](../getting-started/quickstart.md){ data-for="python" data-search="pip" }
 - [**Node.js quickstart** <span>Run an invoice from the terminal, then edit it in JavaScript.</span>](../getting-started/node.md){ data-for="node cli" data-search="npx" }
-- [**Download an element as a PDF** <span>Print a receipt in Vite or webpack and preview a project estimate.</span>](javascript-pdf-download.md){ data-for="browser node" data-search="javascript download html button npm vite webpack estimate receipt quote" }
+- [**Download an element as a PDF** <span>Print a receipt, preview an estimate or export a Chart.js dashboard.</span>](javascript-pdf-download.md){ data-for="browser node" data-search="javascript download html button npm vite webpack estimate receipt quote canvas charts dashboard weekly report searchable table" }
 - [**Browser JavaScript** <span>Add a download button to an HTML page with one script.</span>](browser-pdf.md){ data-for="browser" data-search="vanilla web worker receipt wasm" }
 - [**Command line** <span>Print local HTML and CSS with Fullbleed Print.</span>](html-to-pdf-cli.md){ data-for="cli" data-search="homebrew scoop standalone" }
 - [**HTML to PDF in Docker** <span>Print an itinerary or pipe your HTML through a local container.</span>](docker-html-to-pdf.md){ data-for="cli" data-search="stdin stdout linux arm64 container" }
@@ -112,7 +112,6 @@ Choose a language or search by task. For finished designs, [browse the gallery](
 - [**Tailwind CSS** <span>Print styled HTML or a React component with utility classes.</span>](tailwind-pdf.md){ data-for="browser node" data-search="tailwindcss" }
 - [**TanStack Table** <span>Export sorted, filtered or selected rows from a React table.</span>](tanstack-table-pdf.md){ data-for="browser node" data-search="react" }
 - [**MUI Data Grid** <span>Add a print button to a React grid and keep its sort order.</span>](mui-data-grid-pdf.md){ data-for="browser" data-search="material ui react typescript" }
-- [**Chart.js** <span>Paste weekly counts, export a chart and search the table in the PDF.</span>](javascript-pdf-download.md#export-chartjs-to-pdf){ data-for="browser node" data-search="javascript canvas charts dashboard weekly report" }
 - [**Recharts** <span>Print a React chart with vector marks and searchable labels.</span>](recharts-pdf.md){ data-for="browser node" data-search="react svg" }
 - [**HTML with pdf-lib** <span>Overlay text on a page or append a report to an existing PDF.</span>](pdf-lib-html.md){ data-for="browser node" data-search="pdflib merge" }
 - [**Server-side HTML** <span>Move a static template to Node with local fonts and flowing tables.</span>](node-html-to-pdf.md){ data-for="node" data-search="puppeteer" }
