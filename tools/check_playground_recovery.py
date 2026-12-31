@@ -63,6 +63,85 @@ class Handler(SimpleHTTPRequestHandler):
     def log_message(self, *_):
         pass
 
+
+def check_startup(page, url, ready):
+    """Exercise cold imports, a failed switch and an optional tool in the same tab."""
+    retry, picker = page.locator('#pg-retry'), page.locator('#pg-example')
+    download, source = page.locator('#pg-download'), page.locator('#pg-html')
+    requests, rejected = [], []
+    unavailable = {'examples.js', 'invoice.html', 'report.css', 'project-export.js', 'zip-store.js'}
+
+    def intercept(route):
+        path = urlsplit(route.request.url).path
+        name = path.rsplit('/', 1)[-1]
+        requests.append(path)
+        if name in unavailable:
+            rejected.append(name)
+            route.fulfill(status=503, content_type='text/plain', body='Controlled outage')
+        else:
+            route.continue_()
+
+    page.route('**/assets/**', intercept)
+    try:
+        page.goto(url, wait_until='domcontentloaded')
+        for name, message in [('examples.js', 'load the editor'), ('invoice.html', 'open Northstar invoice')]:
+            expect(retry).to_be_visible(timeout=30000)
+            expect(page.locator('#pg-status')).to_contain_text(message)
+            expect(page.locator('#pg-output')).to_have_attribute('aria-busy', 'false')
+            assert rejected[-1] == name
+            unavailable.remove(name)
+            retry.click()
+        ready()
+        expect(retry).to_be_hidden()
+        assert rejected == ['examples.js', 'invoice.html']
+        optional = {'report.css', 'report.html', 'notice.css', 'notice.html', 'ticket.css', 'ticket.html',
+                    'project-export.js', 'project-import.js', 'zip-store.js', 'source-link.js', 'local-files.js'}
+        initial = [path.rsplit('/', 1)[-1] for path in requests]
+        # The renderer worker also uses local-files.js. Only defer the editor's copy.
+        assert initial.count('local-files.js') <= 1
+        assert not (optional - {'local-files.js'}).intersection(initial)
+        draft = source.input_value() + '\n<!-- preserve this draft -->'
+        source.fill(draft)
+        page.locator('#pg-render').click()
+        ready()
+        href = download.get_attribute('href')
+        picker.select_option('report')
+        expect(retry).to_be_visible()
+        expect(picker).to_have_value('invoice')
+        expect(source).to_have_value(draft)
+        expect(download).to_have_attribute('href', href)
+        assert rejected[-1] == 'report.css'
+        unavailable.remove('report.css')
+        retry.click()
+        ready()
+        expect(source).to_have_value(re.compile('Common Ground'))
+        picker.select_option('invoice')
+        ready()
+        expect(source).to_have_value(draft)
+        assert sum(path.endswith('/invoice.html') for path in requests) == 2
+
+        # The second failure is a nested import, cached separately by browsers.
+        project = page.locator('#pg-project')
+        for name in ['project-export.js', 'zip-store.js']:
+            with page.expect_response(lambda response: response.status == 503 and
+                                      urlsplit(response.url).path.endswith('/' + name)):
+                project.click()
+            expect(page.locator('#pg-project-status')).to_contain_text('try again')
+            expect(project).to_be_enabled()
+            expect(download).to_have_attribute('href', re.compile('^blob:'))
+            assert rejected[-1] == name
+            unavailable.remove(name)
+        with page.expect_download() as pending:
+            project.click()
+        pending.value.save_as(out / 'retried-project.zip')
+        with ZipFile(out / 'retried-project.zip') as archive:
+            assert archive.testzip() is None and archive.read('input.html') == draft.encode()
+        assert page.url == url and page.evaluate("performance.getEntriesByType('navigation').length") == 1
+        report['startup'] = dict(retried=rejected, draftPreserved=True, firstRequests=initial)
+    finally:
+        page.unroute('**/assets/**', intercept)
+
+
 server = ThreadingHTTPServer(('127.0.0.1', 0), Handler)
 Thread(target=server.serve_forever, daemon=True).start()
 try:
@@ -101,8 +180,7 @@ try:
         def unchanged():
             return page.locator('#pg-html').input_value() == html and page.locator('#pg-css').input_value() == css and page.locator('#pg-assets li').count() == 5
         try:
-            page.goto(f'http://127.0.0.1:{server.server_port}{prefix}playground/', wait_until='domcontentloaded')
-            ready()
+            check_startup(page, f'http://127.0.0.1:{server.server_port}{prefix}playground/', ready)
             enter_source(include_assets=True)
             page.locator('#pg-render').click()
             ready()

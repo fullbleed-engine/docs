@@ -206,6 +206,7 @@ def main():
                 edit(page, 'html', source(page)['html'] + '\n<!-- invoice draft -->')
                 invoice = source(page)
                 page.locator('#pg-example').select_option('report')
+                expect(page.locator('#pg-html')).to_have_value(re.compile('Common Ground'))
                 guarded(page)
                 edit(page, 'css', source(page)['css'] + '\n/* report draft */')
                 page.locator('#pg-project-language').select_option('node')

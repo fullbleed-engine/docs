@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-import { storeZip } from './zip-store.js';
+const { storeZip } = await import(`./zip-store.js${new URL(import.meta.url).search}`);
 
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();

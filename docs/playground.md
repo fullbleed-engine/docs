@@ -37,7 +37,10 @@ search:
     </div>
     <p id="pg-share-status" role="status"></p>
   </dialog>
-  <p id="pg-status" class="pg-status" role="status" aria-live="polite">Loading the examples…</p>
+  <div id="pg-status" class="pg-status">
+    <span id="pg-message" role="status" tabindex="-1" aria-live="polite">Loading the editor… If this message stays here, reload the page.</span>
+    <button id="pg-retry" type="button" aria-describedby="pg-message" hidden>Try again</button>
+  </div>
   <details class="pg-tools" id="pg-tools" open>
   <summary>Files and projects <span class="pg-tools-marker" aria-hidden="true">+</span></summary>
   <div class="pg-local-files">
@@ -275,7 +278,7 @@ fictional.
 · [Release upgrade checks](assets/playground/upgrade-verification-084.json)
 · [Third-party licenses](assets/playground/LICENSES.txt)
 
-<script type="module" src="../assets/playground/app.js?v=workshop-ticket-1"></script>
+<script type="module" src="../assets/playground/app.js?v=on-demand-1"></script>
 
 Build this into your own web app: [download the browser SDK starter](guides/browser-pdf.md),
 with editable templates and local PDF downloads.

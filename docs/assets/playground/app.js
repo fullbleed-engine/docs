@@ -1,18 +1,36 @@
 // SPDX-License-Identifier: MIT
 const assetGeneration = new URL(import.meta.url).search;
-const { builtInExamples, exampleSourcePath, prepareExample } = await import(`./examples.js${assetGeneration}`);
-const { buildProject } = await import(`./project-export.js${assetGeneration}`);
-const { readProject } = await import(`./project-import.js${assetGeneration}`);
-const { readSelection, validateSource } = await import(`./local-files.js${assetGeneration}`);
-const { isSourceLink, readSourceLink, sourceLink } = await import(`./source-link.js${assetGeneration}`);
 const engineVersion = '2.5.51';
+
+// Browsers remember failed module imports by URL. Give a failed feature
+// a fresh URL on the next user action, keeping the site's asset version.
+const attempts = new Map();
+async function feature(file) {
+  const url = new URL(file, import.meta.url);
+  url.search = assetGeneration;
+  const attempt = attempts.get(file) || 0;
+  if (attempt) url.searchParams.set('retry', attempt);
+  let timer;
+  try {
+    return await Promise.race([
+      import(url.href),
+      new Promise((_, reject) => { timer = setTimeout(reject, 20000); }),
+    ]);
+  } catch {
+    attempts.set(file, attempt + 1);
+    throw new Error('Could not load this tool. Check your connection and try again.');
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
 const el = id => document.getElementById(`pg-${id}`);
 const html = el('html'), css = el('css'), picker = el('example');
 const projectLanguage = el('project-language');
 const originals = new Map(), edits = new Map();
 const savedSources = new Map();
-let current = 'invoice', worker = null, deadline = null, pageIndex = 0, pages = [], pdfUrl = null;
+let catalog, pending;
+let current = null, worker = null, deadline = null, pageIndex = 0, pages = [], pdfUrl = null;
 let renderedSource = null;
 let localAssets = [], assetVersion = 0;
 let savedAssets = localAssets;
@@ -47,7 +65,9 @@ narrowWorkspace.addEventListener('change', resizeWorkspace);
 resizeWorkspace();
 
 function status(message, error = false) {
-  el('status').textContent = message;
+  el('retry').hidden = true;
+  el('retry').onclick = null;
+  el('message').textContent = message;
   el('status').dataset.error = String(error);
 }
 
@@ -222,7 +242,7 @@ el('share').addEventListener('click', async () => {
   const request = ++shareRequest;
   const original = originals.get(current);
   const unedited = html.value === sourceValue(original.html) && css.value === sourceValue(original.css);
-  const example = unedited && builtInExamples.includes(current) ? current : null;
+  const example = unedited && catalog.builtInExamples.includes(current) ? current : null;
   const snapshot = { html: html.value, css: css.value, example, hasAssets: localAssets.length > 0 };
   shareStatus.textContent = 'Preparing a link on this device…';
   el('share-fields').hidden = true;
@@ -231,6 +251,7 @@ el('share').addEventListener('click', async () => {
     : 'Anyone with this link can read the full HTML and CSS, including comments and embedded data. Remove private details first. Links may stay in browser history.';
   shareDialog.showModal();
   try {
+    const { sourceLink } = await feature('./source-link.js');
     const url = await sourceLink(location.href, snapshot);
     if (request !== shareRequest) return;
     shareField.value = url;
@@ -287,11 +308,13 @@ el('open-files').addEventListener('click', () => el('files').click());
 el('files').addEventListener('change', async () => {
   const files = Array.from(el('files').files);
   if (!files.length) return;
+  picker.disabled = true;
   const snapshot = { current, html: html.value, css: css.value, assetVersion };
   el('open-files').disabled = true;
   el('open-project').disabled = true;
   status('Opening selected files on your device…');
   try {
+    const { readSelection, validateSource } = await feature('./local-files.js');
     const selected = await readSelection(files, localAssets);
     if (current !== snapshot.current || html.value !== snapshot.html || css.value !== snapshot.css || assetVersion !== snapshot.assetVersion) {
       throw new Error('Your document changed while the files were opening. Choose the files again to apply them.');
@@ -329,6 +352,7 @@ el('files').addEventListener('change', async () => {
   } catch (error) {
     status(error.message || 'Could not open the selected files.', true);
   } finally {
+    picker.disabled = false;
     el('files').value = '';
     el('open-files').disabled = false;
     el('open-project').disabled = false;
@@ -339,10 +363,12 @@ el('open-project').addEventListener('click', () => el('project-file').click());
 el('project-file').addEventListener('change', async () => {
   const file = el('project-file').files[0];
   if (!file) return;
+  picker.disabled = true;
   const snapshot = { current, html: html.value, css: css.value, assetVersion, language: projectLanguage.value };
   el('open-project').disabled = el('open-files').disabled = true;
   status('Checking the saved project on your device…');
   try {
+    const { readProject } = await feature('./project-import.js');
     const project = await readProject(file);
     if (current !== snapshot.current || html.value !== snapshot.html || css.value !== snapshot.css
         || assetVersion !== snapshot.assetVersion || projectLanguage.value !== snapshot.language) {
@@ -375,6 +401,7 @@ el('project-file').addEventListener('change', async () => {
   } catch (error) {
     status(error.message || 'Could not open the saved project.', true);
   } finally {
+    picker.disabled = false;
     el('project-file').value = '';
     el('open-project').disabled = el('open-files').disabled = false;
   }
@@ -421,6 +448,7 @@ el('project').addEventListener('click', async () => {
   message.dataset.error = 'false';
   message.textContent = `Preparing your HTML, CSS, fonts, and ${snapshot.language === 'node' ? 'Node.js' : 'Python'} renderer…`;
   try {
+    const { buildProject } = await feature('./project-export.js');
     const bytes = await buildProject(snapshot.name === 'shared' ? { ...snapshot, name: 'custom' } : snapshot);
     saveText(`fullbleed-${snapshot.name}-${snapshot.language === 'node' ? 'node-' : ''}project.zip`, bytes, 'application/zip');
     rememberSource(snapshot.name, { html: snapshot.html, css: snapshot.css });
@@ -485,56 +513,134 @@ el('reset').addEventListener('click', () => {
   updateLeaveGuard();
   openSource();
 });
-picker.addEventListener('change', () => {
-  if (worker) finish();
-  edits.set(current, { html: html.value, css: css.value });
-  current = picker.value;
-  el('reset').textContent = ['custom', 'shared'].includes(current) ? 'Reset document' : 'Reset example';
-  const source = edits.get(current) || originals.get(current);
-  html.value = source.html; css.value = source.css;
-  updateLeaveGuard();
-  openSource();
-});
+picker.addEventListener('change', () => selectExample(picker.value));
 window.addEventListener('pagehide', () => { if (worker) finish(); });
 
 // A pasted fragment can navigate inside this tab. Keep all current edits
 // and local assets intact and give the new source its own workspace.
 const initialHash = location.hash;
-window.addEventListener('hashchange', () => {
-  const incoming = isSourceLink(location.hash) && location.hash !== initialHash;
+function showIncoming() {
+  const incoming = catalog.isSourceLink(location.hash) && location.hash !== initialHash;
   el('incoming').hidden = !incoming;
   if (incoming) el('incoming-link').href = location.href;
   else el('incoming-link').removeAttribute('href');
-});
+}
 
-try {
-  await Promise.all(builtInExamples.map(async name => {
-    const parts = await Promise.all(['html', 'css'].map(async extension => {
-      const response = await fetch(new URL(exampleSourcePath(name, extension), import.meta.url));
-      if (!response.ok) throw new Error('Could not load the examples. Reload this page to try again.');
-      return response.text();
-    }));
-    originals.set(name, prepareExample(name, parts[0], parts[1]));
+function offerRetry(message, action) {
+  status(message, true);
+  el('output').setAttribute('aria-busy', 'false');
+  el('retry').onclick = () => {
+    action();
+    if (picker.disabled) el('message').focus();
+    else picker.focus();
+  };
+  el('retry').hidden = false;
+}
+
+async function loadExample(name, signal) {
+  const [markup, styles] = await Promise.all(['html', 'css'].map(async extension => {
+    const url = new URL(catalog.exampleSourcePath(name, extension), import.meta.url);
+    const response = await fetch(url, { signal });
+    if (!response.ok) throw new Error('Example unavailable.');
+    return response.text();
   }));
-  const hashExample = initialHash.slice(1);
-  let linkError = null;
-  if (originals.has(hashExample)) current = hashExample;
-  else if (isSourceLink(initialHash)) {
+  return catalog.prepareExample(name, markup, styles);
+}
+
+function loadingExample(busy) {
+  // Leave the picker available so a slow request can be superseded.
+  el('editor').inert = el('tools').inert = busy;
+  el('edit-seat').disabled = busy;
+  el('share').disabled = el('render').disabled = busy || !current;
+  el('output').setAttribute('aria-busy', String(busy));
+  setDownload(!busy && !changedSinceRender());
+}
+
+async function selectExample(name, linkError = null) {
+  if (pending) {
+    pending.abort();
+    pending = null;
+    if (originals.has(name)) loadingExample(false);
+  }
+  if (worker) finish();
+  picker.value = name;
+  if (!originals.has(name)) {
+    const request = new AbortController();
+    pending = request;
+    const label = picker.selectedOptions[0].text;
+    status(`Loading ${label}…`);
+    loadingExample(true);
+    const timer = setTimeout(() => request.abort(), 20000);
+    try {
+      const source = await loadExample(name, request.signal);
+      if (pending !== request) return;
+      originals.set(name, source);
+    } catch {
+      if (pending !== request) return;
+      request.abort();
+      picker.value = current || name;
+      picker.disabled = false;
+      offerRetry(`Could not open ${label}. Check your connection or choose another example.`,
+        () => selectExample(name, linkError));
+      return;
+    } finally {
+      clearTimeout(timer);
+      if (pending === request) {
+        pending = null;
+        loadingExample(false);
+      }
+    }
+  }
+  // Replace the current document only after both source files are available.
+  if (current) {
+    edits.set(current, { html: html.value, css: css.value });
+  } else {
+    for (const control of [html, css, picker, el('reset'), el('render'), el('share'), el('project'), el('open-files'), el('open-project'), projectLanguage]) {
+      control.disabled = false;
+    }
+    for (const language of ['html', 'css']) {
+      el(`save-${language}`).href = '#';
+      el(`save-${language}`).setAttribute('aria-disabled', 'false');
+    }
+    if (name === 'ticket') el('tools').open = false;
+  }
+  current = name;
+  el('reset').textContent = ['custom', 'shared'].includes(current) ? 'Reset document' : 'Reset example';
+  const source = edits.get(current) || originals.get(current);
+  html.value = source.html; css.value = source.css;
+  updateLeaveGuard();
+  openSource(linkError);
+}
+
+async function initialize() {
+  status('Loading the editor…');
+  el('output').setAttribute('aria-busy', 'true');
+  let shared;
+  try {
+    catalog = await feature('./examples.js');
+    window.addEventListener('hashchange', showIncoming);
+    showIncoming();
+    if (catalog.isSourceLink(initialHash)) {
+      shared = await Promise.all([feature('./source-link.js'), feature('./local-files.js')]);
+    }
+  } catch {
+    offerRetry('Could not load the editor. Check your connection and try again.', initialize);
+    return;
+  }
+  if (shared) {
+    const [{ readSourceLink }, { validateSource }] = shared;
     try {
       const source = await readSourceLink(initialHash);
       validateSource(source.html, source.css);
-      current = 'shared';
-      originals.set(current, source);
-      picker.add(new Option('Shared source', current));
-      el('reset').textContent = 'Reset document';
+      originals.set('shared', source);
+      picker.add(new Option('Shared source', 'shared'));
     } catch (error) {
-      linkError = error.message;
+      return selectExample('invoice', error.message);
     }
+    return selectExample('shared');
   }
-  picker.value = current;
-  html.value = originals.get(current).html; css.value = originals.get(current).css;
-  for (const control of [html, css, picker, el('reset'), el('render'), el('share'), el('project'), el('open-files'), el('open-project'), projectLanguage].filter(Boolean)) control.disabled = false;
-  for (const language of ['html', 'css']) { el(`save-${language}`).href = '#'; el(`save-${language}`).setAttribute('aria-disabled', 'false'); }
-  if (current === 'ticket') el('tools').open = false;
-  openSource(linkError);
-} catch (error) { status(error.message, true); document.querySelector('.pg-output').setAttribute('aria-busy', 'false'); }
+  const name = initialHash.slice(1);
+  return selectExample(catalog.builtInExamples.includes(name) ? name : 'invoice');
+}
+
+initialize();

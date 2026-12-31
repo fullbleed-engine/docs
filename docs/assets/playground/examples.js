@@ -1,6 +1,10 @@
 // SPDX-License-Identifier: MIT
 export const builtInExamples = Object.freeze(['invoice', 'report', 'notice', 'ticket']);
 
+export function isSourceLink(hash) {
+  return hash.startsWith('#code-');
+}
+
 export function isProjectName(name) {
   return name === 'custom' || builtInExamples.includes(name);
 }
