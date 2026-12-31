@@ -1,16 +1,14 @@
 // SPDX-License-Identifier: MIT
 // v1 is a UTF-8 JSON pair [html, css], zlib-compressed and base64url encoded.
 // It deliberately contains no PDF, local assets, project settings or earlier edits.
-const { builtInExamples } = await import(`./examples.js${new URL(import.meta.url).search}`);
+const { builtInExamples, isSourceLink } = await import(`./examples.js${new URL(import.meta.url).search}`);
 const prefix = '#code-v1-';
 const maxLink = 8000;
 const maxBytes = 48 * 1024;
 const tooBig = 'This source is too large for a link. Shorten it or use Download project.';
 const invalid = 'This source link is incomplete or invalid. Ask for the full link or a project ZIP.';
 
-export function isSourceLink(hash) {
-  return hash.startsWith('#code-');
-}
+export { isSourceLink };
 
 function encode(bytes) {
   return btoa(String.fromCharCode(...bytes)).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
