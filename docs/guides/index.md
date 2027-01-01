@@ -123,7 +123,7 @@ Choose a language or search by task. For finished designs, [browse the gallery](
 ## Apps and services
 
 - [**FastAPI, Flask and Django** <span>Serve a PDF response from a Python web app.</span>](web-frameworks.md){ data-for="python" data-search="http" }
-- [**ASP.NET Core** <span>Build a PDF download with a C# Minimal API.</span>](aspnet-pdf.md){ data-for="dotnet" data-search="aspnet" }
+- [**ASP.NET Core** <span>Return PDFs from MVC views, Blazor components or HTML.</span>](aspnet-pdf.md){ data-for="dotnet" data-search="aspnet razor cshtml blazor minimal api" }
 - [**Axum** <span>Post invoice JSON to a Rust endpoint and return a styled PDF.</span>](axum-pdf.md){ data-for="rust" data-search="http" }
 - [**Laravel queues** <span>Render Blade invoices with retries and private downloads.</span>](laravel-pdf.md){ data-for="php" data-search="composer" }
 - [**Cloudflare Workers** <span>Generate an invoice in a Worker with WebAssembly.</span>](cloudflare-pdf.md){ data-for="javascript" data-search="edge javascript wasm" }

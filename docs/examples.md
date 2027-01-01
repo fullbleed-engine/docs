@@ -63,7 +63,7 @@ The Python starter also includes a [tested Docker image](guides/python-docker.md
 For Node applications, download the [six-invoice queue project](guides/node-render-queue.md)
 with editable HTML/CSS and limits on active and waiting renders.
 For Cloudflare Workers, try the [invoice endpoint with local runtime checks](guides/cloudflare-pdf.md).
-For C# web applications, try the [ASP.NET Core download starter](guides/aspnet-pdf.md).
+In C#, print [an invoice and packing slip from the same order](guides/aspnet-pdf.md#print-the-same-order-two-ways) using MVC and Blazor.
 For Rust applications, use the [Axum PDF download starter](guides/axum-pdf.md)
 with an editable invoice template and bounded rendering work.
 For component authoring, the optional [Yew schedule example](getting-started/rust.md#use-yew-components)
