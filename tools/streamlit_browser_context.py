@@ -31,7 +31,8 @@ def _capture_failure(page, out, attempt, stage, error, events):
     stem.with_suffix(".json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
 
 
-def open_app_context(browser, url, *, out, attempt, browser_errors, external_requests, timeout=30000):
+def open_app_context(browser, url, *, out, attempt, browser_errors, external_requests,
+                     timeout=30000, readiness_timeout=None):
     """Use the existing readiness gate once; diagnostics never replace its error."""
     ctx = page = None
     stage = "new-context"
@@ -63,7 +64,8 @@ def open_app_context(browser, url, *, out, attempt, browser_errors, external_req
         stage = "navigation"
         page.goto(url, timeout=timeout)
         stage = "initial-control"
-        page.get_by_role("button", name="Prepare PDF", exact=True).wait_for(timeout=timeout)
+        wait = timeout if readiness_timeout is None else readiness_timeout
+        page.get_by_role("button", name="Prepare PDF", exact=True).wait_for(timeout=wait)
         return ctx, page
     except Exception as error:
         try:
