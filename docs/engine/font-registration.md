@@ -166,6 +166,10 @@ reports a difference in 2.5.53. The example passes in 2.5.54. See the
 [work order](../guides/python-components.md#print-a-work-order) to try a
 rotated, translucent stamp with a regular font file.
 
+Fullbleed 2.5.70 compresses the drawing commands for synthetic bold glyphs.
+[Compare three documents before and after compression](../guides/pdf-size.md)
+and check their text and page images.
+
 ## Check the text in a saved PDF
 
 This invoice uses the regular Noto Sans face bundled with the Python

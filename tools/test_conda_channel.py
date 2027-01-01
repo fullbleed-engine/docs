@@ -81,7 +81,7 @@ class CondaChannelTests(unittest.TestCase):
 
             with patch.object(channel, "TARGETS", targets), patch.object(channel, "load_release", release):
                 pins = []
-                versions = ("2.5.59", "2.5.60", "2.5.61", "2.5.62", "2.5.63", "2.5.64", "2.5.65", "2.5.66", "2.5.67", "2.5.68", "2.5.69")
+                versions = ("2.5.59", "2.5.60", "2.5.61", "2.5.62", "2.5.63", "2.5.64", "2.5.65", "2.5.66", "2.5.67", "2.5.68", "2.5.69", "2.5.70")
                 for version in versions:
                     (root / f"fullbleed-{version}-cp310-abi3-win_amd64.whl").write_bytes(wheel(version=version))
                     manifest = {"version": version, "timestamp": 1797952673, "build_number": 0}
