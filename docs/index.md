@@ -69,7 +69,7 @@ Open `fullbleed-demo/invoice.pdf`.
         ```
 
     [Python quickstart](getting-started/quickstart.md) ·
-    [2.5.69 wheels](getting-started/installation.md#wheel-index) ·
+    [2.5.70 wheels](getting-started/installation.md#wheel-index) ·
     [Conda](conda.md) ·
     [Wide tables](guides/portrait-and-landscape-pdf.md) ·
     [All Python guides](guides/index.md?stack=python)
@@ -325,10 +325,10 @@ The [next Python component API](guides/component-status.md) is an opt-in alpha.
 Fullbleed’s Rust engine lays out static HTML and CSS. It does not run page scripts.
 Check [CSS support](css-coverage.md) for your templates or
 [browse the 1,662 comparison cases](guides/css-explorer.md), including
-failures and disputed references. See [performance measurements](guides/performance.md)
+failures and disputed references. See [how file size changes](guides/pdf-size.md), [performance measurements](guides/performance.md)
 and [how other projects use Fullbleed](guides/community-projects.md).
 
 [MIT license](https://github.com/fullbleed-engine/fullbleed-official/blob/master/LICENSE) ·
-[2.5.69 release](https://github.com/fullbleed-engine/fullbleed-official/releases/tag/v2.5.69) ·
+[2.5.70 release](https://github.com/fullbleed-engine/fullbleed-official/releases/tag/v2.5.70) ·
 [Report an issue](https://github.com/fullbleed-engine/fullbleed-official/issues/new/choose) ·
 [Support Fullbleed](support.md)

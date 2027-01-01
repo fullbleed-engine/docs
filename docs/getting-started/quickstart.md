@@ -13,7 +13,7 @@ Generate a sample invoice on Windows, macOS or Linux with
 [uv](https://docs.astral.sh/uv/). Run this in an empty folder.
 
 ```sh
-uvx --default-index https://docs.fullbleed.dev/simple fullbleed@2.5.69 demo
+uvx --default-index https://docs.fullbleed.dev/simple fullbleed@2.5.70 demo
 ```
 
 Open `fullbleed-demo/output/invoice.pdf`.
@@ -35,11 +35,11 @@ If you [created the Conda environment](../conda.md), activate
 it and skip this pip command.
 
 ```bash
-python -m pip install -i https://docs.fullbleed.dev/simple fullbleed==2.5.69
+python -m pip install -i https://docs.fullbleed.dev/simple fullbleed==2.5.70
 ```
 
 Choose one tab and save its complete example as `hello.py`. These examples are
-checked with Fullbleed **2.5.69**.
+checked with Fullbleed **2.5.70**.
 
 === "HTML/CSS"
 
@@ -235,9 +235,10 @@ with a complete shelf-card project and checks of the actual PDF dimensions.
 
 ## Other installation options { #install-from-github-releases }
 
-The commands above use the 2.5.69 GitHub wheels. To keep using PyPI,
+The commands above use the 2.5.70 GitHub wheels. To keep using PyPI,
 [install 2.5.66](installation.md#python-stable). Both releases can print
-this invoice. Use 2.5.69 to [print a wide appendix](../guides/portrait-and-landscape-pdf.md),
+this invoice. Use 2.5.70 to [compare PDF sizes](../guides/pdf-size.md),
+[print a wide appendix](../guides/portrait-and-landscape-pdf.md),
 [print a survey with running headers](../guides/running-headers-and-footnotes.md),
 [print fractions and an answer key](../guides/fraction-worksheet.md)
 or [write equations with MathML](../guides/mathml-pdf.md).

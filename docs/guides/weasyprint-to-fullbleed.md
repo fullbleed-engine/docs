@@ -231,6 +231,13 @@ upright. With only the regular face available, Fullbleed can slant its
 glyphs. To use the type designer's italic forms, [register both
 faces](../engine/font-registration.md) and keep the explicit CSS.
 
+**Using [Fullbleed 2.5.70](../getting-started/installation.md#wheel-index)?**
+The [updated HTML](https://github.com/fullbleed-engine/fullbleed-official/blob/v2.5.70/examples/route_sheet/north-loop.html)
+uses `float: right` for the time and lets `<em>` request italics.
+[Download the editable slips](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.70/fullbleed-2.5.70-delivery-slips.zip) and change `09:30`
+to `10:15`. Only the second slip should change. If an older template needs
+an upright inline address, add `address { display: inline; font-style: normal }`.
+
 ## Choose what should fail in CI
 
 The checker returns **1** for different page counts, dimensions outside

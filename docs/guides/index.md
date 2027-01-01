@@ -181,7 +181,7 @@ Choose a language or search by task. For finished designs, [browse the gallery](
 - [**Compare three renderers** <span>Run the same HTML and inspect the PDFs and timing data.</span>](renderer-comparison.md){ data-for="python" data-search="benchmark" }
 - [**CSS explorer** <span>Look up a property and inspect its generated and reference PDFs.</span>](css-explorer.md){ data-for="browser" data-search="browser support" }
 - [**CSS comparison results** <span>Verify fixture scores, failures and disputed references.</span>](css-corpus.md){ data-for="python" data-search="parity" }
-- [**PDF file size** <span>Inspect before and after files and font checks.</span>](pdf-size.md){ data-for="python" data-search="compression" }
+- [**PDF file size** <span>Compare six PDFs and check the text and pixels.</span>](pdf-size.md){ data-for="python" data-search="compression" }
 - [**Performance measurements** <span>Review the August 2026 timing results and their scope.</span>](performance.md){ data-for="python rust" data-search="benchmark" }
 
 ## Earlier versions
