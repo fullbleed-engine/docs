@@ -23,6 +23,11 @@ body { font-family: "DM Serif Display"; font-style: normal; }
 em { font-style: italic; }
 ```
 
+For a working example with one bundled font, [download the delivery
+slips](../guides/weasyprint-to-fullbleed.md#migrating-a-fixed-header).
+The packing note uses `em { font-style: italic; }`. Compare it with the
+same note after registering an italic face for your chosen family.
+
 Use explicit `@font-face` mappings when a document needs to choose exact source
 faces, including fonts whose variant names differ from the family name:
 
