@@ -8,6 +8,7 @@ from threading import Thread
 import argparse
 import json
 import socket
+import time
 
 from playwright.sync_api import Error, TimeoutError, sync_playwright
 from streamlit_browser_context import _capture_failure, open_app_context
@@ -24,6 +25,10 @@ class Fixture(BaseHTTPRequestHandler):
             self.close_connection = True
             self.connection.shutdown(socket.SHUT_RDWR)
             return
+        # A slow response must still reach the missing-button check. Delay
+        # the document itself longer than the deliberately short button wait.
+        if not self.ready and self.path == "/":
+            time.sleep(1.5)
         if self.ready:
             if self.delayed_ready:
                 body = b'''<!doctype html><title>Ready after initialization</title>
@@ -58,7 +63,7 @@ def verify(args):
         errors, external = [], []
         try:
             open_app_context(browser, url, out=evidence_out, attempt=attempt,
-                             browser_errors=errors, external_requests=external, timeout=1000)
+                             browser_errors=errors, external_requests=external, readiness_timeout=1000)
         except expected_error as error:
             assert not external
             assert not browser.contexts, "Startup failure left a browser context open"
@@ -78,8 +83,8 @@ def verify(args):
                 ctx.close()
                 record["controls"].append({"name": "ready app returns its live context", "passed": True})
 
-                # Successful startup uses the same bounded readiness timeout as
-                # the real app. Only deliberate failure controls use 1000 ms.
+                # Keep the real navigation budget even for slow local responses.
+                # Only deliberate failures shorten the wait for the button.
                 Fixture.delayed_ready = True
                 ctx, page = open_app_context(browser, origin, out=out, attempt=5,
                                             browser_errors=[], external_requests=[])
