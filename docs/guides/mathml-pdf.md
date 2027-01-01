@@ -15,6 +15,9 @@ to calculate the times. Change one length to print a new experiment.
 
 [![Pendulum worksheet with a swing diagram, two equations and predicted times for 25 cm and 100 cm](https://raw.githubusercontent.com/fullbleed-engine/fullbleed-official/v2.5.67/examples/mathml/pendulum.png){ width="480" }](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.67/pendulum.pdf)
 
+Writing TeX in Markdown? [Print a science lesson with Python](markdown-math.md)
+without writing the MathML yourself.
+
 ## Run the experiment
 
 Use Python 3.10 or newer. Extract the project and run these commands in

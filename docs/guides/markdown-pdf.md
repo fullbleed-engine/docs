@@ -48,6 +48,10 @@ Save your work before leaving the tab.
 
 ## Print Markdown with TeX equations
 
+For Python, [print a Markdown file with equations](markdown-math.md).
+One script handles inline math, display fractions and tables. For Node.js
+or the browser, try the pendulum worksheet below.
+
 [Edit the pendulum handout](https://fullbleed-engine.github.io/fullbleed-node/#math){ .md-button .md-button--primary }
 [Open the PDF](https://github.com/fullbleed-engine/fullbleed-node/releases/download/v0.23.0/physics.pdf){ .md-button }
 [Get the Node.js project](https://github.com/fullbleed-engine/fullbleed-node/releases/download/v0.23.0/math-starter.zip){ .md-button }
@@ -584,8 +588,9 @@ selected the intended face. Inspect the previews when changing fonts, and see
 
 The selected `js-default` parser preset supports paragraphs, headings, ordered
 and unordered lists, emphasis, inline and fenced code, block quotes, links,
-pipe tables, and strikethrough. Raw HTML is escaped. It does not add task lists,
-footnotes, front matter, math rendering, or Mermaid execution, and is not a
+pipe tables, and strikethrough. Raw HTML is escaped. For equations, use the separate
+[Python math script](markdown-math.md). The illustrated starter omits task lists,
+footnotes, front matter, math rendering and Mermaid execution, and is not a
 claim of complete GitHub Markdown compatibility. The
 [parser documentation](https://markdown-it-py.readthedocs.io/en/latest/using.html)
 describes its options.

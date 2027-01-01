@@ -97,6 +97,7 @@ nav:
     - Reports and data:
       - Numbered reports: guides/numbered-reports.md
       - Markdown to PDF: guides/markdown-pdf.md
+      - Markdown with math in Python: guides/markdown-math.md
       - pandas DataFrame to PDF: guides/pandas-to-pdf.md
       - Matplotlib chart reports: guides/matplotlib-pdf.md
       - Variable-data documents: guides/bank-statements.md

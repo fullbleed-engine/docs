@@ -1,0 +1,46 @@
+{
+  "versions": {
+    "fullbleed": "2.5.69",
+    "markdown-it-py": "4.4.0",
+    "mdurl": "0.1.2",
+    "mdit-py-plugins": "0.8.0",
+    "latex2mathml": "3.81.1",
+    "pypdf": "6.19.0",
+    "pypdfium2": "5.14.0"
+  },
+  "source_sha256": "6da7d6d39d8fa4531ea623782709b5162d950e34674bd6909ebc6c048ef1cc8e",
+  "pdf_sha256": "537724e9cfe73d0d42baa8edb60bbd8c8a32a7f9522f8298590135388324fb1a",
+  "png_sha256": "80519b40e2ac14c3b7fc7082e40b227d4827c3378e3084f4df80af5358064dd6",
+  "pages": 1,
+  "bytes": 146799,
+  "concurrent_reports": [
+    {
+      "plot": "A",
+      "pages": 6,
+      "rows": 120,
+      "bytes": 60335,
+      "sha256": "b2ada7eba1e0f9937ee532519d2cd93b4aba9735236842274d1fcd2a47ccb620"
+    },
+    {
+      "plot": "B",
+      "pages": 6,
+      "rows": 120,
+      "bytes": 61566,
+      "sha256": "98b574bd44b29a120bfec7641e219a69371dfbba95b69a709fe4fdb80d878cda"
+    },
+    {
+      "plot": "C",
+      "pages": 6,
+      "rows": 120,
+      "bytes": 61831,
+      "sha256": "88875126184b0ad3ae5da3e43f3fe2100d57107ef53ac3499c438dda97416d35"
+    },
+    {
+      "plot": "D",
+      "pages": 6,
+      "rows": 120,
+      "bytes": 60844,
+      "sha256": "dbf34ceb8685dc51a81f8e410b1f93dbc660e885dcb7c7cf8e15b45e45e730e8"
+    }
+  ]
+}
