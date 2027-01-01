@@ -800,6 +800,11 @@ jobs:
           python -m pip install --only-binary=:all: -r examples/markdown/requirements.txt pypdf==6.19.0 pypdfium2==5.14.0 fonttools==4.65.0 Pillow==12.3.0
       - name: Verify the actual ZIP, CLI, fonts, images, and PDF
         run: python tools/verify_markdown_starter.py
+      - name: Check the Python math script and four simultaneous reports
+        run: |
+          python -m pip install --only-binary=:all: -i https://docs.fullbleed.dev/simple fullbleed==2.5.69
+          python -m pip install --only-binary=:all: markdown-it-py==4.4.0 mdurl==0.1.2 mdit-py-plugins==0.8.0 latex2mathml==3.81.1
+          python -IB tools/verify_math_notes.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
