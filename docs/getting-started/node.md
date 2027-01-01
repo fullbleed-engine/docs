@@ -187,6 +187,9 @@ TypeScript declarations are included for both module styles.
     [JavaScript components and JSX](../guides/javascript-components.md) for
     reusable functions, tables, layouts and the HTML export options.
 
+For SvelteKit, [reuse a Svelte component in a Node endpoint](../guides/sveltekit-pdf.md).
+The starter includes a local browser preview and a server download.
+
 For Angular 20.3–22, [download a PDF from a template](../guides/angular-pdf.md)
 with `fullbleed/angular` in Node package 0.21.0 or newer.
 
