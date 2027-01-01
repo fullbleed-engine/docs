@@ -96,6 +96,7 @@ Choose a language or search by task. For finished designs, [browse the gallery](
 
 - [**Word to PDF** <span>Open a DOCX, choose a print style and reuse the converter.</span>](docx-to-pdf.md){ data-for="browser node" data-search="docx word office javascript converter local nodejs microsoft" }
 - [**Markdown files** <span>Print a README, TeX equations or Mermaid diagrams.</span>](markdown-pdf.md){ data-for="node browser python cli" data-search="md mermaid vscode github latex mathjax math formulas fractions" }
+- [**Markdown math in Python** <span>Print equations, a Hindi heading and a table in a science worksheet.</span>](markdown-math.md){ data-for="python cli" data-search="md latex tex mathml fractions square roots seeds uv" }
 - [**VS Code PDF preview** <span>Save Markdown with TeX equations or HTML with print CSS.</span>](vscode-pdf.md){ data-for="cli" data-search="vscode vsix visual studio code editor extension math latex offline preview" }
 - [**Word and Markdown with Pandoc** <span>Style DOCX, ODT and Markdown files with CSS.</span>](pandoc-pdf.md){ data-for="cli" data-search="office libreoffice docx" }
 - [**Sphinx to PDF** <span>Turn a toctree into a handbook with links and page numbers.</span>](sphinx-pdf.md){ data-for="python cli" data-search="documentation rst restructuredtext myst latex autodoc sphinx-build" }
