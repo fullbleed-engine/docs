@@ -16,6 +16,9 @@ with one import, or [try the estimate maker](https://fullbleed-engine.github.io/
 Using Chart.js? [Include a canvas in the PDF](javascript-pdf-download.md#export-chartjs-to-pdf)
 or [try the weekly report maker](https://fullbleed-engine.github.io/fullbleed-node/chartjs/).
 
+Using Svelte? [Build a PDF from a Svelte component](sveltekit-pdf.md)
+or [make a print fair program](https://fullbleed-engine.github.io/fullbleed-node/svelte/).
+
 Using Angular? [Print an Angular template](angular-pdf.md) or
 [design a workshop pass](https://fullbleed-engine.github.io/fullbleed-node/angular/).
 

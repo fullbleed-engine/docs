@@ -9,6 +9,9 @@ Give a customer a receipt, quote or invoice they can save. Select just that
 part of your page and let Fullbleed lay it out on paper in the browser.
 You can keep the text searchable and leave form controls and notes out.
 
+Using SvelteKit? [Bind a component and download its PDF](sveltekit-pdf.md#download-from-the-browser)
+or reuse it in a Node endpoint.
+
 Printing a chart? [Export a Chart.js dashboard](#export-chartjs-to-pdf) or
 [make a weekly report](https://fullbleed-engine.github.io/fullbleed-node/chartjs/).
 
