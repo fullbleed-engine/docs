@@ -20,6 +20,10 @@ other, or **Changes** to highlight different pixels in red.
 To check your own documents, [open both PDFs in the comparison tool](compare-pdf.md).
 You can highlight changes on each page and download a review report.
 
+If the heading disappears when you move an existing template, try the
+[fixed header example](#migrating-a-fixed-header). It includes one editable
+HTML file and the three delivery slips it prints.
+
 ## Try a one-point adjustment
 
 Open **`sample/after/review.html`**. The only change to the Fullbleed render
@@ -90,6 +94,14 @@ python review.py approved.pdf --pdf proposed.pdf
 Both paths run locally. Keep the results private. The HTML report embeds
 page images and can contain extracted text. For a long report, compare
 representative sections first. The viewer holds all page images in memory.
+
+### Keep the stylesheet order
+
+When an application supplies print defaults, put them before the template's
+own rules. At equal specificity, the later rule wins. For an example in
+Django, see the independent [Care Fullbleed PDF generator](https://github.com/egovhealthcare/care_fullbleed_pdf/blob/64d0edbdf9cce2efaa27b2ac6fb060f31199c83b/src/care_fullbleed_pdf/generator.py).
+Its `build_document` function combines the styles and markup before the
+generator passes them to `render_pdf`.
 
 ## Check where the heading prints
 
@@ -164,22 +176,60 @@ default size.
 
 ### Migrating a fixed header
 
-If the old template uses `<header>DAILY ROUTE</header>` with
-`position: fixed; top: -24pt`, check the **visible** top margin. With
-Fullbleed 2.5.53, pypdf found the heading on all three route sheets even
-though it printed above the paper. Remove the fixed header when you switch
-to the margin box above, so the label appears only once.
+Keep an existing `<header>` when it carries styled text or a layout you
+want to repeat. This example prints three 6 × 4 inch delivery slips from
+one HTML file. Each slip has the same green band and a different stop,
+time and packing note.
 
-The [development build](https://github.com/fullbleed-engine/fullbleed-official/commit/64ef1c463344fce181177a49e1561282e59197b7)
-measures fixed offsets from the area inside the page margins. With this
-example’s 42pt top margin, `top: -24pt` puts the header box 18pt from the
-top of the sheet. A fixed header takes no space in the body. Leave enough
-room in the margin and inspect the first, left and right pages separately.
+[Download the HTML](../assets/route-sheet/north-loop.html){ .md-button .md-button--primary download="north-loop.html" }
+[Open all three slips](../assets/route-sheet/north-loop.pdf){ .md-button }
 
-For a heading that belongs to the table, use a `<thead>` as in
-[the transfer template](https://github.com/fullbleed-engine/fullbleed-official/blob/50960b771be08456fd0a682f7910d8e06e606afa/examples/weasyprint_migration/transfer.html).
-For an italic instruction, give `em` an explicit `font-style: italic` and
-supply the intended italic face. Inspect the result with the fonts you ship.
+[![Hill Market delivery slip with a green Row Nine Growers header, a 09:30 delivery time, 12 trays and an italic collection note](../assets/route-sheet/hill-market.png){ width="540" }](../assets/route-sheet/north-loop.pdf#page=2)
+
+Use a fresh Python environment. In the folder containing `north-loop.html`, run
+
+```sh
+python -m pip install fullbleed==2.5.66
+python -m fullbleed render --html north-loop.html --asset "@inter" --out north-loop.pdf
+```
+
+Change `09:30` to `10:15` in the HTML and run the second command again.
+Only the time on page two should change. The file uses the bundled Inter
+font and needs no external stylesheets or images.
+
+**Where does the header land?** Fixed offsets start at the edge of the
+page's content area. The top margin reserves 52pt. Moving the band up 38pt
+puts its top 14pt from the paper edge. Its height is 26pt, leaving 12pt
+before the body starts.
+
+```css
+@page { margin: 52pt 22pt 31pt; }
+header {
+  position: fixed;
+  top: -38pt;
+  left: 0;
+  right: 0;
+  height: 26pt;
+}
+```
+
+Fixed elements take no space in the body. Reserve enough margin on every
+page, including pages with different `:first`, `:left` or `:right` rules.
+If you move the label to `@top-left` instead, remove the old header so the
+label prints once. Use `<thead>` for headings that belong to a table.
+
+**Check the ink as well as the text.** With Fullbleed 2.5.53, the earlier
+route template's `top: -24pt` header could be extracted even though it sat
+above the paper. The [delivery slip test](https://github.com/fullbleed-engine/docs/blob/main/tools/verify_route_sheet.py)
+checks visible ink on every page, reads the saved values with two PDF
+readers, and edits the second stop. The slips here reproduce on 2.5.66
+and 2.5.69.
+
+**Keep emphasis when switching fonts.** The example uses
+`em { font-style: italic; }`. On these releases, a bare `<em>` can look
+upright. With only the regular face available, Fullbleed can slant its
+glyphs. To use the type designer's italic forms, [register both
+faces](../engine/font-registration.md) and keep the explicit CSS.
 
 ## Choose what should fail in CI
 

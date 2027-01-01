@@ -38,6 +38,9 @@ docs/assets/markdown-starter/** -text whitespace=cr-at-eol
 docs/assets/markdown-starter/*.pdf binary
 docs/assets/math-notes/*.py text eol=lf
 docs/assets/math-notes/*.pdf binary
+docs/assets/route-sheet/*.html text eol=lf
+docs/assets/route-sheet/*.pdf binary
+docs/assets/route-sheet/*.png binary
 examples/arabic-invoice/** text eol=lf
 examples/arabic-invoice/fonts/*.ttf binary
 examples/arabic-invoice/fonts/OFL.txt -text -whitespace
