@@ -140,6 +140,11 @@ allowed [image and font bytes](bundled-assets.md) specific to the job.
 
 ## Handle timeouts and oversized jobs
 
+If a small template times out, check whether a component adds many layers
+of block wrappers. Fullbleed 2.5.71 fixes repeated layout work for that
+case. [Try the two-page example](performance.md#nested-templates) before
+raising the timeout.
+
 The helper `render_pdf` shares four slots per Python process and defaults
 to ten seconds. To change the limits, create a renderer once and call
 `renderer.render_pdf` for each request.

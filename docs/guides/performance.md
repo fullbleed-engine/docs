@@ -1,6 +1,71 @@
-# Performance pass results: 2026-08-04
+---
+title: HTML to PDF performance in Fullbleed
+description: Measure the cost of nested HTML in Python, reproduce the two-page test and compare render times and PDF output across Fullbleed versions.
+---
 
-For a current shared-input example, see the [Fullbleed 2.5.39, WeasyPrint, and Chromium comparison](renderer-comparison.md), measured October 27, 2026. The historical report below uses different fixtures and measurement methods; its numbers should not be combined with that comparison.
+# HTML to PDF performance
+
+## Deeply nested HTML { #nested-templates }
+
+A short invoice can take a long time to render when a template wraps
+each section in several layers of `<div>` elements. Earlier releases could
+walk the same blocks repeatedly to calculate margins and page breaks.
+Fullbleed 2.5.71 reuses those calculations. You can keep your existing HTML.
+
+### What changed
+
+We put two lines inside a stack of identical blocks and forced a page break
+before the second line. Only the number of wrappers changed.
+
+| Wrappers | 2.5.70 median (ms) | 2.5.71 median (ms) |
+| ---: | ---: | ---: |
+| 1 | 2.75 | 2.51 |
+| 8 | 84.10 | 8.22 |
+| 14 | 14,475.63 | 15.27 |
+| 30 | Unmeasured | 40.95 |
+
+At 1, 8 and 14 wrappers the two versions produced byte-identical PDFs.
+All runs, including 30 wrappers on 2.5.71, produced two pages with the
+same text, character positions and pixels at 144 dpi.
+
+Each median covers five renders with CPython 3.11 on Windows x86-64.
+Each sample started in a fresh process, warmed up the engine with one
+wrapper, then timed `render_pdf`. We alternated which version went first.
+Imports and disk writes were outside the timer. These results describe
+nested blocks with almost no text. For image-heavy documents or tables,
+time a representative input from your own application.
+
+[Open the two-page PDF](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.71/nested-2.5.71-30.pdf) ·
+[Raw timings, wheel hashes and measurement code](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.71/verification.json) ·
+[Layout fix from @kaulith](https://github.com/fullbleed-engine/fullbleed-official/pull/329)
+
+### Try it on your machine
+
+[Save the Python example](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.71/deep_document.py) in an empty directory.
+In a fresh [Python environment](../getting-started/installation.md#use-a-virtual-environment),
+run these commands from that directory.
+
+```sh
+python -m pip install -i https://docs.fullbleed.dev/simple fullbleed==2.5.71
+python deep_document.py --depth 8
+python deep_document.py --depth 30
+```
+
+The script saves each PDF and prints a median of five renders in one
+process. For a quick comparison with 2.5.70, install that version in a
+second environment and run the eight-wrapper case. The script limits
+older versions to eight levels to keep the example quick.
+
+For user-submitted templates, you can also
+[set a timeout for each render](python-pdf-timeout.md).
+
+## Other measurements
+
+The [Fullbleed, WeasyPrint and Chromium comparison](renderer-comparison.md)
+uses shared inputs. The older measurements below use a different set
+of documents and a separate timing method.
+
+## August 2026 benchmark { #performance-pass-results-2026-08-04 }
 
 Reference imported from [v2.5.48](https://github.com/fullbleed-engine/fullbleed-official/blob/0997487693615434e8f3d45422ab5a89e67f4d71/docs/performance-pass-2026-08-04.md). Check the installed runtime for your exact version.
 

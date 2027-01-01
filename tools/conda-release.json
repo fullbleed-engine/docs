@@ -1,15 +1,27 @@
 {
-  "version": "2.5.70",
-  "timestamp": 1798804024,
+  "version": "2.5.71",
+  "timestamp": 1798839627,
   "build_number": 0,
   "sha256": {
-    "linux-64": "087a1acb3d553f1648ac1748dfd9946265d2577027a0c229fe1736f499c16bd7",
-    "linux-aarch64": "76cc917a5c2bc927b46081b46da64b7e38ae299cbc86c899616c673ac3be2475",
-    "osx-64": "c425d1f7955e671f0da81bf015ed81408f42397575c95d862e63d75575db88de",
-    "osx-arm64": "8d35f8bc82964ab166816cc2c9283a8437bfab9b7b233477869e8e39bf690d6f",
-    "win-64": "dd21e24b382323d93c6459c4cbea10fe99c6a3a535f887b8557440e40581600e"
+    "linux-64": "5fbb89224822e6947ebd997703dea8abc7855e27f3932c5ab974689009596fb2",
+    "linux-aarch64": "0a8a09fd140397bf5d1236d638a1ff768919b5cc5ba2b23fb47a4ba3b05638be",
+    "osx-64": "9fa1d68c2e2dee8cbc754f97dae14c30d88c76e429a42cd84ca7eb764ade2763",
+    "osx-arm64": "557d8b14a458f1c8f7ba58cf3b6bba6818dadb724d1f2e1f875e07622da05241",
+    "win-64": "be6171799a929d49e1c9e44a29e00ba4484c1bc9b5ba5d6ebdc09ece3389b301"
   },
   "previous": [
+    {
+      "version": "2.5.70",
+      "timestamp": 1798804024,
+      "build_number": 0,
+      "sha256": {
+        "linux-64": "087a1acb3d553f1648ac1748dfd9946265d2577027a0c229fe1736f499c16bd7",
+        "linux-aarch64": "76cc917a5c2bc927b46081b46da64b7e38ae299cbc86c899616c673ac3be2475",
+        "osx-64": "c425d1f7955e671f0da81bf015ed81408f42397575c95d862e63d75575db88de",
+        "osx-arm64": "8d35f8bc82964ab166816cc2c9283a8437bfab9b7b233477869e8e39bf690d6f",
+        "win-64": "dd21e24b382323d93c6459c4cbea10fe99c6a3a535f887b8557440e40581600e"
+      }
+    },
     {
       "version": "2.5.69",
       "timestamp": 1798773732,
