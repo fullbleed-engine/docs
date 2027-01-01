@@ -1,16 +1,140 @@
 ---
-title: Generate and return PDFs in ASP.NET Core with C#
-description: Create an ASP.NET Core PDF download with a complete C# Minimal API example. Render HTML/CSS in process, or download a styled invoice starter with fonts and deployment checks.
+title: ASP.NET Core PDF generation from Razor views, Blazor and HTML
+description: Return an MVC Razor view as a PDF or print a Blazor component in a C# Minimal API. Run the .NET 10 project with an invoice and packing slip.
 ---
 # Generate and return PDFs in ASP.NET Core
 
-Generate PDF bytes from HTML/CSS with `FullBleed.DotNet`, then return them from
-an ASP.NET Core endpoint with `Results.File`. Fullbleed's native Rust engine
-runs inside your .NET process. It needs no Python installation, browser renderer,
-or external PDF service.
+Use `View("Invoice", order).ToPdf()` to return an MVC view as a PDF, or
+`RazorPdf.Component<T>()` to print a Blazor component from a Minimal API.
+Both display inline by default. Pass `fileDownloadName: "invoice.pdf"` for a download.
+If you already have HTML and CSS strings, [return PDF bytes with Results.File](#quick-start-generate-and-return-a-pdf).
+All three paths render in your .NET process without a browser.
 
-[Try the complete endpoint](#quick-start-generate-and-return-a-pdf){ .md-button .md-button--primary }
-[Download the styled invoice starter](../assets/aspnet/project.zip){ .md-button }
+[Download the Razor project](https://github.com/fullbleed-engine/fullbleed-dotnet/releases/download/aspnet-v0.1.0/razor-invoice.zip){ .md-button .md-button--primary }
+[Invoice PDF](https://github.com/fullbleed-engine/fullbleed-dotnet/releases/download/aspnet-v0.1.0/invoice.pdf){ .md-button }
+[Packing slip PDF](https://github.com/fullbleed-engine/fullbleed-dotnet/releases/download/aspnet-v0.1.0/packing-slip.pdf){ .md-button }
+
+## Print the same order two ways
+
+The Tide Kiln sample prints one ceramics order for two people. The customer
+receives an invoice with line totals. The packer gets quantities and checkboxes
+without prices. Both templates use the same CSS, SVG and fonts.
+
+The ZIP includes the tested, unsigned `FullBleed.AspNetCore 0.1.0` adapter and a
+project-local NuGet configuration. It restores the base `FullBleed.DotNet 0.2.11`
+package from NuGet.org. [Check the release hashes](https://github.com/fullbleed-engine/fullbleed-dotnet/releases/download/aspnet-v0.1.0/SHA256SUMS).
+
+Extract the ZIP. In the folder containing `RazorInvoice.csproj`, run the following
+with the [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0).
+
+```sh
+dotnet run -c Release --no-launch-profile -- --urls http://127.0.0.1:5080
+```
+
+| Open on localhost | Template | Expected result |
+| --- | --- | --- |
+| [Invoice](http://127.0.0.1:5080/invoice.pdf) | [Invoice.cshtml](https://github.com/fullbleed-engine/fullbleed-dotnet/blob/aspnet-v0.1.0/samples/RazorInvoice/Views/Orders/Invoice.cshtml) | An attachment for USD 790.00 |
+| [Packing slip](http://127.0.0.1:5080/packing-slip.pdf) | [PackingSlip.razor](https://github.com/fullbleed-engine/fullbleed-dotnet/blob/aspnet-v0.1.0/samples/RazorInvoice/PackingSlip.razor) | An inline PDF for 25 pieces |
+
+Try changing the breakfast bowl quantity in `Program.cs` from 8 to 10.
+Restart the server and open both URLs again. The invoice should read
+**USD 854.00** and the slip should show **27 pieces**.
+
+## Return an MVC Razor view as a PDF
+
+In an existing .NET 10 MVC project with implicit usings, install the
+[Fullbleed .NET binding](https://www.nuget.org/packages/FullBleed.DotNet/0.2.11).
+Extract the [two adapter source files and license](https://github.com/fullbleed-engine/fullbleed-dotnet/releases/download/aspnet-v0.1.0/razor-adapter-source.zip)
+beside your project file. Keep the `FullBleed.AspNetCore` folder intact.
+The standalone Tide Kiln project above already includes the compiled adapter.
+Use only one copy in a project.
+
+```sh
+dotnet add package FullBleed.DotNet --version 0.2.11
+```
+
+Import `FullBleed.AspNetCore` in `Program.cs` and your controller.
+Register the adapter before `builder.Build()`. Keep your existing MVC registration.
+
+```csharp
+builder.Services.AddControllersWithViews();
+builder.Services.AddFullBleedPdf();
+```
+
+In an action that already loads an authorized `order`, replace
+`return View("Invoice", order);` with the following.
+
+```csharp
+return View("Invoice", order).ToPdf(
+    css: "@page { size: A4; margin: 18mm; } h1 { color: #174f56; }",
+    fileDownloadName: "invoice.pdf");
+```
+
+MVC still resolves the layout, partials, model and view data. Use a print layout
+without navigation, or set `@{ Layout = null; }` in a dedicated `.cshtml` view.
+Omit `fileDownloadName` to let the browser display the PDF inline.
+
+## Print a Blazor component from a Minimal API
+
+For a small project from scratch, create an empty web app.
+
+```sh
+dotnet new web -n PdfShop --framework net10.0
+cd PdfShop
+dotnet add package FullBleed.DotNet --version 0.2.11
+```
+
+Extract [the adapter source ZIP](https://github.com/fullbleed-engine/fullbleed-dotnet/releases/download/aspnet-v0.1.0/razor-adapter-source.zip)
+inside `PdfShop`. You should have `FullBleed.AspNetCore/RazorPdf.cs` and
+`FullBleed.AspNetCore/RazorPdfResult.cs`. Save `Receipt.razor` alongside `Program.cs`.
+
+```razor
+@using Microsoft.AspNetCore.Components
+
+<h1>Receipt @Number</h1>
+<p>Paid in full</p>
+
+@code {
+    [Parameter] public string Number { get; set; } = "";
+}
+```
+
+Replace `Program.cs` with this endpoint.
+
+```csharp
+using FullBleed.AspNetCore;
+using PdfShop;
+
+var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddFullBleedPdf();
+var app = builder.Build();
+
+app.MapGet("/receipt.pdf", () => RazorPdf.Component<Receipt>(
+    new Dictionary<string, object?> { [nameof(Receipt.Number)] = "A100" },
+    css: "@page { size: 6in 4in; margin: 18pt; } h1 { color: #174f56; }"));
+
+app.Run();
+```
+
+Stop any previous sample, run the same `dotnet run` command as above and
+open [receipt.pdf](http://127.0.0.1:5080/receipt.pdf). The six-by-four-inch
+page should read **Receipt A100** and **Paid in full**. Rendering waits for
+asynchronous component initialization. Interactive events and JavaScript never run.
+
+### Before using customer data
+
+- Authenticate the caller and authorize access to each order. Keep Razor escaping
+  enabled. Use templates, CSS and asset paths you control.
+- Pass print styles explicitly. The adapter does not load your site's stylesheets.
+  [Register fonts and the SVG](https://github.com/fullbleed-engine/fullbleed-dotnet/blob/aspnet-v0.1.0/samples/RazorInvoice/Program.cs)
+  and select each font by family in [print.css](https://github.com/fullbleed-engine/fullbleed-dotnet/blob/aspnet-v0.1.0/samples/RazorInvoice/print.css).
+  Standard PDF fonts may silently replace unsupported characters.
+- The adapter buffers HTML and PDF bytes and allows one render at a time by
+  default. Excess requests get HTTP `503` with `Retry-After`. Cancellation can stop
+  work between phases. It cannot interrupt a native render in progress.
+- Template failures, rendering failures and reported missing glyphs produce a
+  generic `500` before output begins. See the [release evidence](https://github.com/fullbleed-engine/fullbleed-dotnet/releases/download/aspnet-v0.1.0/verification.json)
+  and [HTTP tests](https://github.com/fullbleed-engine/fullbleed-dotnet/blob/aspnet-v0.1.0/tools/verify_aspnet.py).
 
 ## Quick start: generate and return a PDF
 
@@ -82,7 +206,7 @@ and returns PDF bytes with `Content-Type: application/pdf` and an attachment
 filename. One render runs at a time per process; a busy process returns `503`
 without accumulating a queue.
 
-This first example serves fixed fictional ASCII text and uses standard PDF fonts.
+This HTML example serves fixed fictional ASCII text and uses standard PDF fonts.
 With standard fonts alone, an empty `MissingGlyphs` list does **not** establish
 character coverage: unsupported characters can be substituted in the PDF. This
 [standard-font limitation is tracked here](https://github.com/fullbleed-engine/fullbleed-official/issues/163).

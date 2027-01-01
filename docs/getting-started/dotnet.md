@@ -12,9 +12,9 @@ and reports from HTML/CSS templates, or compose them with ordinary C# methods,
 named components and reusable styles. Native
 rendering needs neither Python nor a browser.
 
-Building a web application? Start with the
-[complete ASP.NET Core PDF endpoint](../guides/aspnet-pdf.md#quick-start-generate-and-return-a-pdf),
-or download its styled invoice project.
+Working in ASP.NET Core? Print a [Razor view](../guides/aspnet-pdf.md#return-an-mvc-razor-view-as-a-pdf)
+or [Blazor component](../guides/aspnet-pdf.md#print-a-blazor-component-from-a-minimal-api).
+For HTML and CSS strings, use the [Minimal API endpoint](../guides/aspnet-pdf.md#quick-start-generate-and-return-a-pdf).
 
 ## Install and render your first PDF
 
