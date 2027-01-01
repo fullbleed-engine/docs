@@ -12,7 +12,28 @@ stops the worker when its time runs out. The next job can use that slot.
 [Download the Python starter](../assets/isolated-worker/project.zip){ .md-button .md-button--primary }
 [Read the worker source](https://github.com/fullbleed-engine/fullbleed-official/blob/07d5475268cd3bc699a9a2198c2e510c2690b42a/python/fullbleed/isolated.py){ .md-button }
 
-## Print two job sheets
+## Use the built-in Python worker
+
+With [Fullbleed 2.5.69](../getting-started/installation.md#wheel-index),
+the worker comes with the engine. In a Python 3.10+ virtual environment, run
+
+```sh
+python -m pip install -i https://docs.fullbleed.dev/simple fullbleed==2.5.69
+```
+
+```python
+from pathlib import Path
+from fullbleed.isolated import render_pdf
+
+pdf = render_pdf("<h1>Proof sheet</h1>", "h1 { color: navy }", timeout=5)
+Path("proof.pdf").write_bytes(pdf)
+```
+
+For concurrent calls, import `Renderer` and `RenderError` from
+`fullbleed.isolated`. Try the [three-page report](portrait-and-landscape-pdf.md#rotate-only-the-appendix)
+for a complete example.
+
+## Print two job sheets with PyPI 2.5.66
 
 Unzip the starter. Open a terminal in the folder containing `press.py`
 and `fullbleed_worker.py`. In a Python 3.10+ virtual environment, run

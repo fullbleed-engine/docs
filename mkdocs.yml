@@ -126,6 +126,7 @@ nav:
       - Chinese text and fonts: guides/chinese-pdf.md
       - Arabic and English PDFs: guides/arabic-pdf.md
       - Hindi and English PDFs: guides/hindi-pdf.md
+      - Portrait and landscape pages: guides/portrait-and-landscape-pdf.md
       - Running headers and footnotes: guides/running-headers-and-footnotes.md
       - MathML and KaTeX: guides/mathml-pdf.md
       - Fraction worksheets: guides/fraction-worksheet.md
