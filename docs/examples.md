@@ -699,6 +699,7 @@ also available:
 
 | Example | Output | Source or guide |
 | --- | --- | --- |
+| Finch Valley report | [Portrait summary and two landscape tables](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.69/finch-valley.pdf) | [Change page orientation](guides/portrait-and-landscape-pdf.md) · [Python ZIP](https://github.com/fullbleed-engine/fullbleed-official/releases/download/v2.5.69/fullbleed-2.5.69-finch-valley.zip) |
 | Python PDF worker | [Last Light](assets/isolated-worker/press-341.pdf) · [High Summer](assets/isolated-worker/press-342.pdf) | [Set a timeout](guides/python-pdf-timeout.md) · [Python and FastAPI ZIP](assets/isolated-worker/project.zip) |
 | Jupyter notebook | [Report](https://fullbleed-engine.github.io/fullbleed-node/notebook/report.pdf) · [With code](https://fullbleed-engine.github.io/fullbleed-node/notebook/review.pdf) | [Choose cells and export to PDF](guides/jupyter-notebook-to-pdf.md) |
 | Invoice from JSON | [One-page PDF](assets/examples/invoice.pdf) | [HTML](assets/examples/invoice.html) · [CSS](assets/examples/invoice.css) |

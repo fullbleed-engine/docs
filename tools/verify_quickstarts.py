@@ -14,13 +14,15 @@ from textwrap import dedent
 import fullbleed
 
 ROOT = Path(__file__).resolve().parents[1]
-QUICKSTART_RELEASE = "2.5.68"
+QUICKSTART_RELEASE = "2.5.69"
 FIXTURES = [
     ("index.md", "invoice.pdf", [("Invoice INV-1042", "USD 1,200.00")], True),
     ("getting-started/quickstart.md", "invoice.pdf", [("Invoice INV-1042", "USD 1,200.00")], True),
     ("getting-started/first-pdf.md", "output/invoice.pdf", [("Service invoice", "INV-1042", "USD 1,200.00")], True),
     ("engine/assets.md", "registered-font.pdf", [("Quarterly statement",)], True),
     ("guides/hindi-pdf.md", "session.pdf", [("किताबें और कविता", "कवि से बातचीत", "Meet the poet")], True),
+    ("guides/portrait-and-landscape-pdf.md", "report.pdf", [("Trail counts", "Fictional readings"),
+     ("Location", "Crossings", "Site 01", "Site 18"), ("Location", "Crossings", "Site 19", "Site 36")], False),
     ("guides/bank-statements.md", "statements.pdf", [("ST-001", "Ada"), ("ST-002", "Grace")], True),
 ]
 
