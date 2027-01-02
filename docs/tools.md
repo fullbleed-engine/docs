@@ -1,6 +1,6 @@
 ---
 title: Free PDF tools for Word, Excel, images, Markdown and more
-description: Convert Word, Excel, photos and Markdown to PDF, compare two PDFs or make invoices, labels and certificates. Run these free tools in your browser without signing up.
+description: Merge, compare or extract PDF pages. Convert Word, Excel, photos and Markdown to PDF or make invoices. These free tools run in your browser without signing up.
 hide:
   - toc
 ---
@@ -11,7 +11,7 @@ hide:
 <div class="tool-intro">
   <div>
     <h1>Free PDF tools</h1>
-    <p>Convert a file, make a document or compare two PDFs. Your files stay on your device.</p>
+    <p>Merge or compare PDFs, convert a file or make a document. Your files stay on your device.</p>
   </div>
   <div class="tool-samples" aria-hidden="true">
     <img src="../assets/showcase/invoice-1.png" width="992" height="1403" alt="">
@@ -71,6 +71,18 @@ hide:
     <div class="tool-links">
       <a class="tool-open" href="https://fullbleed-engine.github.io/fullbleed-node/compare/" aria-label="Open tool for Compare PDFs">Open tool <span aria-hidden="true">↗</span></a>
       <a class="tool-guide" href="../guides/compare-pdf/" aria-label="Guide to Compare PDFs">Guide</a>
+      <span class="tool-format">PDF</span>
+    </div>
+  </li>
+  <li data-group="documents business" data-terms="combine join extract split reorder reverse arrange page range index table of contents" class="ink-green">
+    <div class="tool-detail">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v8H3zM14 3h7v8h-7zM6.5 14v2h11v-2M12 16v6m-3-3 3 3 3-3"/></svg>
+      <strong>Merge PDFs</strong>
+      <span>Combine files, extract pages and add a clickable table of contents.</span>
+    </div>
+    <div class="tool-links">
+      <a class="tool-open" href="https://fullbleed-engine.github.io/fullbleed-node/merge/" aria-label="Open tool for Merge PDFs">Open tool <span aria-hidden="true">↗</span></a>
+      <a class="tool-guide" href="../guides/merge-pdf/" aria-label="Guide to Merge PDFs">Guide</a>
       <span class="tool-format">PDF</span>
     </div>
   </li>

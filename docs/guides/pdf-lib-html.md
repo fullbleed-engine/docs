@@ -119,6 +119,9 @@ In the [complete example](https://github.com/fullbleed-engine/fullbleed-node/blo
 PDF.js draws the preview from the final PDF. The download contains the PDF
 bytes directly. Try selecting the words **west ridge** in the finished file.
 
+To assemble several finished files, [merge PDF pages and add a linked table of contents](merge-pdf.md).
+You can choose pages and reverse their order without drawing each page as an image.
+
 ## What to check before sharing
 
 - Start with a trusted, unsigned and unencrypted file. Editing can invalidate
