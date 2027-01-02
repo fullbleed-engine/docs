@@ -15,6 +15,7 @@ hide:
 
 [Edit this invoice](playground.md#invoice){ .md-button .md-button--primary }
 [Pick a language](#choose-your-language){ .md-button }
+[Free PDF tools](tools.md){ .md-button }
 
 **Node.js 22+** · Run in an empty folder.
 

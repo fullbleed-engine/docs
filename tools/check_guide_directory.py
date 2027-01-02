@@ -9,6 +9,8 @@ from urllib.parse import urljoin
 
 from playwright.sync_api import expect, sync_playwright
 
+from check_pdf_tools import check_tools
+
 
 class Handler(SimpleHTTPRequestHandler):
     def log_message(self, *_):
@@ -154,6 +156,7 @@ def main():
             with sync_playwright() as playwright:
                 browser = getattr(playwright, args.browser).launch()
                 result = check(browser, origin, args.out)
+                result["tools"] = check_tools(browser, origin, args.out)
                 browser.close()
         finally:
             server.shutdown()
