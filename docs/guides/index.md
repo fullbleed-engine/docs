@@ -50,6 +50,7 @@ Choose a language or search by task. For finished designs, [browse the gallery](
 
 - [**Python quickstart** <span>Make your first PDF with HTML and CSS or Python functions.</span>](../getting-started/quickstart.md){ data-for="python" data-search="pip" }
 - [**Node.js quickstart** <span>Run an invoice from the terminal, then edit it in JavaScript.</span>](../getting-started/node.md){ data-for="node cli" data-search="npx" }
+- [**Filled HTML forms** <span>Save live answers, checked boxes and selected labels as searchable PDF text.</span>](html-form-to-pdf.md){ data-for="browser node javascript" data-search="html form to pdf javascript export values input textarea checkbox radio select dropdown print offline react angular vite webpack" }
 - [**Download an element as a PDF** <span>Print a receipt, preview an estimate or export a Chart.js dashboard.</span>](javascript-pdf-download.md){ data-for="browser node" data-search="javascript download html button npm vite webpack estimate receipt quote canvas charts dashboard weekly report searchable table" }
 - [**Browser JavaScript** <span>Add a download button to an HTML page with one script.</span>](browser-pdf.md){ data-for="browser" data-search="vanilla web worker receipt wasm" }
 - [**Command line** <span>Print local HTML and CSS with Fullbleed Print.</span>](html-to-pdf-cli.md){ data-for="cli" data-search="homebrew scoop standalone" }

@@ -104,6 +104,13 @@ Keep inputs and private fields outside the print tree. Print form values
 as text. For custom previews and cancellation, see
 [the `usePdf` hook](https://github.com/fullbleed-engine/fullbleed-node/blob/v0.18.0/docs/react.md#custom-controls-and-previews).
 
+### Print answers from a React form
+
+Use Fullbleed 0.28.0 or later for [filled HTML forms](html-form-to-pdf.md).
+Set `data-fullbleed-value=""` on each printable control, point the ref at the
+form and pass `copyFormValues` to the button. For a custom button, pass
+`copyFormValues: true` to `usePdf`. The current answers appear as static text.
+
 ### Keep the colors from your React app
 
 Suppose the app already styles `.guest` with a theme or a CSS module.

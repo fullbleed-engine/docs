@@ -61,7 +61,7 @@ engine and fonts when you render the first document. Open the downloaded
 | --- | --- |
 | Print one section | Pass the mounted element to `downloadPdf`. |
 | Leave out a toolbar or note | Add `data-fullbleed-skip` to its outer element. Keep sensitive content outside the receipt. |
-| Show a value from a form | Copy it into a text node with `textContent`. Inputs and buttons are omitted. |
+| Show a value from a form | With 0.28.0 or later, [mark the answers to print](html-form-to-pdf.md). With older versions, put the answer in a text node with `textContent`. |
 | Keep the same layout on mobile and desktop | Use an HTML `<template>` and pass explicit print CSS. Leave `copyStyles` off. |
 | Create a PDF from an HTML string | Call `renderPdf({ html, css })` with trusted markup. |
 | Include a finished canvas | Set `copyCanvas: true` on a live element. [See the Chart.js example](#export-chartjs-to-pdf). |
