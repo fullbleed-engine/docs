@@ -171,6 +171,7 @@ Choose a language or search by task. To make a PDF now, [open a free browser too
 - [**Node.js batch rendering** <span>Generate multi-record notices and let long text reflow.</span>](node-pdf-batches.md){ data-for="node" data-search="variable data" }
 - [**Node.js render queue** <span>Set a concurrency limit and isolate individual jobs.</span>](node-render-queue.md){ data-for="node" data-search="process worker" }
 - [**Watch mode** <span>Rebuild PDFs and previews when HTML, CSS or assets change.</span>](render-watch.md){ data-for="python cli" data-search="hot reload" }
+- [**Merge PDFs** <span>Extract pages, reorder files and add a linked table of contents.</span>](merge-pdf.md){ data-for="browser node" data-search="combine join online split page range pdf-lib index" }
 - [**Compare two PDFs** <span>Find edits and inserted pages, then save a visual report.</span>](compare-pdf.md){ data-for="browser node cli" data-search="pdf diff comparison online revision changed pages inserted removed visual regression migration css wipe side by side" }
 - [**PDF regression tests** <span>Check an invoice and see the changed pages in GitHub Actions.</span>](pdf-regression-ci.md){ data-for="python cli node" data-search="ci pdf diff comparison snapshot regression visual testing pull request" }
 

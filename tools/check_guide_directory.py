@@ -84,6 +84,8 @@ def check(browser, origin, out):
         ("Django", "guides/web-frameworks"),
         ("CSV to PDF", "guides/csv-to-pdf"),
         ("Word to PDF", "guides/docx-to-pdf"),
+        ("merge PDFs", "guides/merge-pdf"),
+        ("extract pages", "guides/merge-pdf"),
         ("Kotlin", "guides/java-pdf"),
         ("Spring Boot", "guides/java-pdf"),
         ("Gradle", "guides/java-pdf"),

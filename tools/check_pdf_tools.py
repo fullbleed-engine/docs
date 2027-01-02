@@ -16,10 +16,11 @@ def check_tools(browser, origin, out):
     ])""")
     editors = "https://fullbleed-engine.github.io/fullbleed-node/"
     local = ["playground/", "invoice-generator/", "bulk-invoice-generator/", "receipt-generator/"]
-    apps = ["", "docx/", "xlsx/", "photos/", "compare/", "csv/", "labels/", "certificates/",
+    apps = ["", "docx/", "xlsx/", "photos/", "compare/", "merge/", "csv/", "labels/", "certificates/",
             "resume/", "notebook/", "estimate/", "tailwind/", "tiptap/", "quill/"]
     expected = {urljoin(origin, path) for path in local} | {editors + path for path in apps}
     assert {app for app, _ in pairs} == expected and len(pairs) == len(expected)
+    assert [editors + "merge/", urljoin(origin, "guides/merge-pdf/")] in pairs
     assert all(urlsplit(guide).netloc == urlsplit(origin).netloc for _, guide in pairs)
     expect(cards.locator("a.tool-guide:visible")).to_have_count(len(expected))
     no_js.close()
@@ -57,12 +58,17 @@ def check_tools(browser, origin, out):
         ("snapshot.JPEG", "Photos to PDF"),
         ("resume", "Résumé builder"),
         (".ipynb", "Jupyter to PDF"),
-        ("estimate.pdf", "Compare PDFs"),
+        ("combine", "Merge PDFs"),
+        ("extract pages", "Merge PDFs"),
     ]:
         search.fill(phrase)
         assert results() == [title], (phrase, results())
         expect(form.get_by_role("status")).to_have_text("1 tool")
         assert page.url == directory
+    search.fill("estimate.pdf")
+    assert results() == ["Compare PDFs", "Merge PDFs"]
+    expect(form.get_by_role("status")).to_have_text("2 tools")
+    assert page.url == directory
     form.get_by_role("button", name="Clear").click()
     expect(search).to_be_focused()
     expect(visible).to_have_count(len(pairs))

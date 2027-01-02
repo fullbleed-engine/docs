@@ -13,6 +13,8 @@ the approved PDF, or try the example estimate. The comparison runs in
 your browser. The site serves the application, fonts and example files.
 It does not upload your documents.
 
+If you want one file with pages from both versions, [merge the PDFs](merge-pdf.md).
+
 ## Find the change
 
 1. Choose the **Original** and **Revision** PDFs or drop them on their respective cards.
