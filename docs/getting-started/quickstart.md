@@ -13,7 +13,7 @@ Generate a sample invoice on Windows, macOS or Linux with
 [uv](https://docs.astral.sh/uv/). Run this in an empty folder.
 
 ```sh
-uvx --default-index https://docs.fullbleed.dev/simple fullbleed@2.5.71 demo
+uvx --default-index https://docs.fullbleed.dev/simple fullbleed@2.5.72 demo
 ```
 
 Open `fullbleed-demo/output/invoice.pdf`.
@@ -35,11 +35,11 @@ If you [created the Conda environment](../conda.md), activate
 it and skip this pip command.
 
 ```bash
-python -m pip install -i https://docs.fullbleed.dev/simple fullbleed==2.5.71
+python -m pip install -i https://docs.fullbleed.dev/simple fullbleed==2.5.72
 ```
 
 Choose one tab and save its complete example as `hello.py`. These examples are
-checked with Fullbleed **2.5.71**.
+checked with Fullbleed **2.5.72**.
 
 === "HTML/CSS"
 
@@ -235,9 +235,10 @@ with a complete shelf-card project and checks of the actual PDF dimensions.
 
 ## Other installation options { #install-from-github-releases }
 
-The commands above use the 2.5.71 GitHub wheels. To keep using PyPI,
+The commands above use the 2.5.72 GitHub wheels. To keep using PyPI,
 [install 2.5.66](installation.md#python-stable). Both releases can print
-this invoice. Use 2.5.71 to [time nested HTML](../guides/performance.md#nested-templates),
+this invoice. Use 2.5.72 to [check Hindi text](../guides/hindi-pdf.md#copy-text),
+[time nested HTML](../guides/performance.md#nested-templates),
 [compare PDF sizes](../guides/pdf-size.md),
 [print a wide appendix](../guides/portrait-and-landscape-pdf.md),
 [print a survey with running headers](../guides/running-headers-and-footnotes.md),

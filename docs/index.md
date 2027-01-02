@@ -69,8 +69,9 @@ Open `fullbleed-demo/invoice.pdf`.
         ```
 
     [Python quickstart](getting-started/quickstart.md) ·
-    [2.5.71 wheels](getting-started/installation.md#wheel-index) ·
+    [2.5.72 wheels](getting-started/installation.md#wheel-index) ·
     [Conda](conda.md) ·
+    [Hindi PDFs](guides/hindi-pdf.md) ·
     [Wide tables](guides/portrait-and-landscape-pdf.md) ·
     [All Python guides](guides/index.md?stack=python)
 
@@ -329,6 +330,6 @@ failures and disputed references. See [how file size changes](guides/pdf-size.md
 and [how other projects use Fullbleed](guides/community-projects.md).
 
 [MIT license](https://github.com/fullbleed-engine/fullbleed-official/blob/master/LICENSE) ·
-[2.5.71 release](https://github.com/fullbleed-engine/fullbleed-official/releases/tag/v2.5.71) ·
+[2.5.72 release](https://github.com/fullbleed-engine/fullbleed-official/releases/tag/v2.5.72) ·
 [Report an issue](https://github.com/fullbleed-engine/fullbleed-official/issues/new/choose) ·
 [Support Fullbleed](support.md)

@@ -158,7 +158,7 @@ Choose a language or search by task. For finished designs, [browse the gallery](
 - [**Running headers and footnotes** <span>Print 120 readings, label continuation pages and turn the summary sideways.</span>](running-headers-and-footnotes.md){ data-for="python" data-search="reports table breaks landscape running headers footnotes css string-set paged media" }
 - [**Printable fraction worksheets** <span>Generate 12 sets with illustrated answer keys for A4 or US Letter.</span>](fraction-worksheet.md){ data-for="python cli" data-search="fractions school mathml equations teachers education classroom worksheets" }
 - [**MathML and KaTeX** <span>Typeset fractions and square roots in a Python worksheet.</span>](mathml-pdf.md){ data-for="python" data-search="mathml katex equations algebra physics scientific worksheet fractions square roots" }
-- [**Hindi and English text** <span>Edit a bilingual event programme and check searchable Devanagari text.</span>](hindi-pdf.md){ data-for="python" data-search="devanagari noto sans hindi unicode" }
+- [**Hindi and English text** <span>Edit a bilingual programme and check copied words in pypdf and PDFium.</span>](hindi-pdf.md){ data-for="python" data-search="devanagari noto sans hindi unicode" }
 - [**Arabic and English text** <span>Set right-to-left layout and fonts for an invoice.</span>](arabic-pdf.md){ data-for="python" data-search="rtl" }
 - [**Clickable links** <span>Add web, email and table of contents links in the Python alpha.</span>](pdf-links.md){ data-for="python" data-search="url" }
 - [**Accessible document example** <span>Inspect the component source and checks for a community guide.</span>](accessible-showcase.md){ data-for="python" data-search="accessibility pdf ua tagged" }
