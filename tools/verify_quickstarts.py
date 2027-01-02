@@ -14,7 +14,7 @@ from textwrap import dedent
 import fullbleed
 
 ROOT = Path(__file__).resolve().parents[1]
-QUICKSTART_RELEASE = "2.5.71"
+QUICKSTART_RELEASE = "2.5.72"
 FIXTURES = [
     ("index.md", "invoice.pdf", [("Invoice INV-1042", "USD 1,200.00")], True),
     ("getting-started/quickstart.md", "invoice.pdf", [("Invoice INV-1042", "USD 1,200.00")], True),
@@ -160,8 +160,8 @@ def main():
     festival.mkdir()
     run("programme", ["-I", programme], festival)
     assert (festival / "programme.png").read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
-    titles = [("कविता पाठ", "कहानी की कार्यशाला", "कवि से बातचीत",
-               "Poetry reading", "Story workshop", "Meet the poet")]
+    titles = [("विद्यार्थी कवि सम्मेलन", "मुंबई की कहानियाँ", "कवि से बातचीत",
+               "Student poetry reading", "Stories from Mumbai", "Meet the poet")]
     snippets.append({"page": "assets/hindi/programme.py",
                      "source_sha256": hashlib.sha256(programme.read_bytes()).hexdigest(),
                      **inspect(festival / "programme.pdf", titles, True)})
