@@ -11,7 +11,7 @@ search:
 
 # Find a PDF guide { .guide-title }
 
-Choose a language or search by task. For finished designs, [browse the gallery](../examples.md).
+Choose a language or search by task. To make a PDF now, [open a free browser tool](../tools.md) or [browse finished designs](../examples.md).
 
 <form id="guide-filters" role="search" aria-label="PDF guides" hidden>
   <label for="guide-query">Search the guides</label>

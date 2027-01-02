@@ -9,7 +9,7 @@ hide:
 
 # PDFs to build on. { .example-title }
 
-Download editable projects with fictional data. [Make a résumé](guides/json-resume-pdf.md),
+Download editable projects with fictional data or [use a free PDF tool](tools.md). [Make a résumé](guides/json-resume-pdf.md),
 [print certificates](guides/bulk-certificates.md) or [find a guide by language](guides/index.md).
 
 <div class="example-filters" role="group" aria-label="Filter examples by document type" hidden>

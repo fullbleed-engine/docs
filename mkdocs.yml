@@ -73,6 +73,7 @@ extra:
 copyright: 'Fullbleed Engine · MIT licensed · <a href="https://docs.fullbleed.dev/support/">Support Fullbleed</a>'
 nav:
   - Home: index.md
+  - Free PDF tools: tools.md
   - All PDF guides: guides/index.md
   - Get started:
     - Try in your browser: playground.md

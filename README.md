@@ -35,6 +35,22 @@ The browser check compares the visible links with the Markdown files
 while JavaScript is off, then tests the filters, links and history.
 Choose a fresh output directory for each run.
 
+## Add a browser tool
+
+In `docs/tools.md`, link the working editor and a guide that explains the
+same task. Keep both links in the HTML so a visitor can reach them with
+scripts disabled. Separate the input formats with a middle dot surrounded
+by spaces. Use `data-terms` for synonyms and `data-group` for one or more
+of the existing filters.
+
+Update the editor list in `tools/check_pdf_tools.py`. The guide directory
+command above also checks these links, filters, keyboard focus and history.
+Test a download from the live editor with its sample data before adding it.
+
+To update the general and tools link previews, run the command at the top
+of `tools/render_share_cards.py` and review the PDF and PNG pairs together.
+Component pages keep their own preview.
+
 ## Update the Conda channel
 
 The two publishing workflows use `tools/prepare_conda_channel.py` after MkDocs.

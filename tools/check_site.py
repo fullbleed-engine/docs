@@ -51,7 +51,7 @@ for path, page in pages.items():
             failures.append(f"{path.relative_to(root)}: missing {url}")
         elif parsed.fragment and dest in pages and unquote(parsed.fragment) not in pages[dest].ids:
             failures.append(f"{path.relative_to(root)}: missing anchor {url}")
-for key in ["index.html", "getting-started/quickstart/index.html", "examples/index.html"]:
+for key in ["index.html", "getting-started/quickstart/index.html", "examples/index.html", "tools/index.html"]:
     page = pages.get(root / key)
     if not page or not page.canonical or not page.description:
         failures.append(f"{key}: missing canonical URL or description")
