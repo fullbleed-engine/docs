@@ -79,6 +79,13 @@ export class Receipt {
 Use `<app-receipt />` after importing `Receipt` in the parent. For a minimum
 setup, drop the `fullbleedOptions` binding. The default filename is `document.pdf`.
 
+### Print selected form values
+
+With Fullbleed 0.28.0 or later, put `data-fullbleed-value` on each printable
+input, select or textarea. Add `copyFormValues: true` to the object passed
+to `[fullbleedOptions]`. See [the field guide](html-form-to-pdf.md)
+for a working form and the rules for omitted controls.
+
 ## Style the printed element
 
 Use `css` for paper size, margins and rules scoped to the selected content.

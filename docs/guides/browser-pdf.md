@@ -22,7 +22,11 @@ or [make a print fair program](https://fullbleed-engine.github.io/fullbleed-node
 Using Angular? [Print an Angular template](angular-pdf.md) or
 [design a workshop pass](https://fullbleed-engine.github.io/fullbleed-node/angular/).
 
-To try an editable form, [print a résumé from JSON Resume](json-resume-pdf.md).
+Need the current answers from inputs, checkboxes and selects?
+[Save a filled HTML form as a PDF](html-form-to-pdf.md) or
+[edit a repair ticket](https://fullbleed-engine.github.io/fullbleed-node/forms/).
+
+To build a résumé, [print a résumé from JSON Resume](json-resume-pdf.md).
 The editor previews the PDF and downloads the source for another run in Node.js.
 
 Using html2pdf.js? [Compare two exports of the same HTML](html2pdf-js.md)
