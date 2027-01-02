@@ -1,13 +1,88 @@
 ---
 title: Check PDF changes in GitHub Actions or Python
-description: Compare generated PDFs with a reviewed baseline in CI. Download a styled invoice project with pinned fonts, a GitHub Actions workflow, and previews retained on failure.
+description: Run a PDF visual diff in GitHub Actions, review inserted pages and save annotated reports. Check exact PDF bytes or test an invoice in Python.
 ---
 
 # Catch PDF changes in pull requests
 
-Keep a reviewed PDF alongside your template, then check each new render against
-it. A change to the inputs or PDF bytes fails the check and leaves the current
-PDF and page previews available for review.
+Keep an approved PDF alongside your template. Choose a visual comparison
+to find changed pages, a [digest check](#check-the-pdf-bytes) for exact
+bytes or the [Python project](#check-the-inputs-and-pdf-with-python)
+to check fonts, templates and data as well.
+
+## Compare visible changes
+
+A due date changes on a one-page invoice. To see where, compare the new
+PDF with the one you approved. This works with PDFs from other generators
+too. The check runs on the GitHub runner.
+
+### Try the Northstar invoice
+
+1. Extract the [invoice starter](https://github.com/fullbleed-engine/pdf-action/releases/download/v1.0.0/examples.zip) at the root of a fresh repository. Keep `invoice.pdf` as your approved copy.
+2. Save the workflow below in `.github/workflows/review.yml`. Commit the files and run **Review invoice** from **Actions** on the default branch. The first comparison should pass.
+3. In a pull request, change `31 October 2026` to `30 October 2026` in `invoice.html`. The review should fail and list one changed page. Download **invoice-review** from the run to find the date in `comparison.pdf`.
+
+```yaml
+name: Review invoice
+on: [workflow_dispatch, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: fullbleed-engine/pdf-action@fb9f255d3832976bbeef1b5c62e3cc4f364f4659
+        with:
+          source: invoice.html
+          css: invoice.css
+          output: current.pdf
+          artifact: ''
+      - uses: fullbleed-engine/fullbleed-node/examples/compare@d05a65022341fd0377ff387cbe1485c2d4998977
+        id: review
+        with:
+          original: invoice.pdf
+          revision: current.pdf
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: ${{ !cancelled() && steps.review.outputs.different == 'true' }}
+        with:
+          name: invoice-review
+          path: ${{ steps.review.outputs.report-directory }}
+          retention-days: 7
+```
+
+The [working example](https://github.com/fullbleed-engine/pdf-action/blob/main/.github/workflows/visual-invoice.yml)
+runs both versions side by side. It verifies the sample invoice against
+the release checksum and expects a change in the second run.
+
+### Connect an existing project
+
+Replace the render step with your own build command. Set `original` and
+`revision` to regular PDF files inside the workspace, with forward slashes.
+Keep approved copies under review. If you change the baseline along with
+the template, the check will compare against that new baseline.
+
+The comparison uses Node.js 24 and a locked dependency install. It writes
+a table in the job summary. The final step above shares a PDF and JSON
+with people who can download artifacts. Remove that step for private
+documents. Use a runner with only the permissions you need.
+
+| Input under `with` | Behavior |
+| --- | --- |
+| `pairing: content` | Match similar pages in order. Choose `number` for fixed positions. |
+| `tolerance: '16'` | Ignore RGB differences up to 16 per channel. Choose `'0'` for strict pixels. |
+| `fail-on-change: 'false'` | Report differences without failing. File and comparison errors still fail. |
+
+The `changed` output counts edited or resized pairs. The `added` and
+`removed` outputs count whole pages. `different` is true for any of the three.
+Check the [inserted page example](compare-pdf.md#find-an-inserted-page)
+or [run the same check locally](compare-pdf.md#compare-pdfs-from-a-terminal).
+
+Compare trusted, unlocked PDFs up to 20 MiB and 25 pages each. A match
+at 108 dpi covers visible pixels and page sizes. Test reading order,
+links, text extraction and print requirements separately.
 
 ## Check the PDF bytes
 
